@@ -1,0 +1,116 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import type { GoodDayPurpose } from "@/lib/calendar/types";
+import { PURPOSE_LABELS } from "@/lib/calendar/detail";
+import { calendarService } from "@/lib/services/calendar-service";
+import { formatLunar, formatSolar } from "@/lib/calendar/format";
+import { goodDayPurposeSchema, goodDayRangeSchema } from "@/lib/validation/schemas";
+import { Badge, Button, Card, Select, StateBlock } from "@/components/ui/primitives";
+
+const PURPOSES = Object.keys(PURPOSE_LABELS) as GoodDayPurpose[];
+const RANGES = [30, 60, 90] as const;
+
+export function NgayTotTool() {
+  const [purpose, setPurpose] = useState<GoodDayPurpose>("cuoi-hoi");
+  const [range, setRange] = useState<(typeof RANGES)[number]>(60);
+  const [sortByScore, setSortByScore] = useState(false);
+
+  const results = useMemo(() => {
+    const days = calendarService.upcomingGoodDays(purpose, range);
+    return sortByScore ? [...days].sort((a, b) => b.score - a.score) : days;
+  }, [purpose, range, sortByScore]);
+
+  return (
+    <div className="space-y-5">
+      <Card className="p-5 sm:p-6">
+        <div className="flex flex-wrap gap-2" aria-label="Mục đích xem ngày">
+          {PURPOSES.map((item) => (
+            <Button
+              key={item}
+              type="button"
+              variant={purpose === item ? "primary" : "secondary"}
+              onClick={() => {
+                const parsed = goodDayPurposeSchema.safeParse(item);
+                if (parsed.success) setPurpose(parsed.data);
+              }}
+            >
+              {PURPOSE_LABELS[item]}
+            </Button>
+          ))}
+        </div>
+        <div className="mt-4 flex flex-wrap items-end gap-4">
+          <div>
+            <label htmlFor="good-day-range" className="mb-1.5 block text-sm font-semibold">
+              Khoảng thời gian
+            </label>
+            <Select
+              id="good-day-range"
+              value={range}
+              onChange={(event) => {
+                const parsed = goodDayRangeSchema.safeParse(Number(event.target.value));
+                if (parsed.success) setRange(parsed.data);
+              }}
+              className="w-auto"
+            >
+              {RANGES.map((days) => (
+                <option key={days} value={days}>{days} ngày tới</option>
+              ))}
+            </Select>
+          </div>
+          <label className="flex min-h-11 items-center gap-2 text-sm font-semibold">
+            <input
+              type="checkbox"
+              checked={sortByScore}
+              onChange={(event) => setSortByScore(event.target.checked)}
+              className="h-5 w-5 accent-[#b4232c]"
+            />
+            Sắp xếp theo điểm cao nhất
+          </label>
+        </div>
+        <p className="mt-3 text-sm text-muted">
+          Điểm số tính minh bạch từ trực ngày theo lịch vạn niên, chỉ hiển thị
+          ngày đạt từ 70 điểm. Thông tin tham khảo, không phải đảm bảo khoa học.
+        </p>
+      </Card>
+
+      {results.length === 0 ? (
+        <StateBlock
+          kind="empty"
+          title="Chưa có ngày đạt điểm trong khoảng này"
+          description="Thử mở rộng khoảng thời gian lên 90 ngày hoặc chọn mục đích khác."
+        />
+      ) : (
+        <div aria-live="polite">
+          <p className="mb-3 text-sm font-semibold">
+            {results.length} ngày tốt cho {PURPOSE_LABELS[purpose].toLowerCase()} trong {range} ngày tới
+          </p>
+          <ul className="grid gap-4 md:grid-cols-2">
+            {results.map(({ detail, score, reasons }) => (
+              <li key={formatSolar(detail.solar)}>
+                <Card className="h-full p-5">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className="font-bold">
+                        {detail.weekdayLabel}, {formatSolar(detail.solar)}
+                      </p>
+                      <p className="mt-1 text-sm text-muted">
+                        Âm lịch {formatLunar(detail.lunar)} · ngày {detail.dayCanChi.label} · trực {detail.truc}
+                      </p>
+                    </div>
+                    <Badge tone={score >= 90 ? "red" : "gold"}>{score} điểm</Badge>
+                  </div>
+                  <p className="mt-3 text-sm text-muted">{reasons.join(" · ")}</p>
+                  <p className="mt-2 text-sm">
+                    <span className="font-semibold">Giờ hoàng đạo:</span>{" "}
+                    {detail.hoangDaoHours.map((h) => `${h.chi} (${h.range})`).join(" · ")}
+                  </p>
+                </Card>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}

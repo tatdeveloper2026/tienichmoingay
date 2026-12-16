@@ -1,0 +1,6 @@
+# tienichmoingay.com — ads.txt
+# PLACEHOLDER: replace pub-XXXXXXXXXXXXXXXX with the real Google AdSense
+# Publisher ID before enabling ads, then uncomment the line below.
+# A sample ID has no effect and must not be presented as a real account.
+#
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
