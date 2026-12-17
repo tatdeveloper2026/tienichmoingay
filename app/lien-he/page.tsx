@@ -16,6 +16,7 @@ export default function LienHePage() {
       <PageHero eyebrow="Về chúng tôi" title="Liên Hệ" subtitle="Góp ý, báo lỗi dữ liệu lịch hoặc đề xuất tiện ích mới. Form dưới đây mở ứng dụng email của bạn và không lưu dữ liệu trên website." />
       <p className="mb-6 text-sm text-muted">
         Email: <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-primary">{CONTACT_EMAIL}</a>
+        {" "}· Chúng tôi thường trả lời trong vòng 2–3 ngày làm việc.
       </p>
       <ContactForm />
       <RelatedTools currentPath="/lien-he" />

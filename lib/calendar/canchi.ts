@@ -1,5 +1,6 @@
 import type { CanChi, HourInfo, LunarDate, SolarDate } from "./types";
 import { jdFromDate } from "./jd";
+import { tietMonthChiIndex } from "./solar-terms";
 
 export const CAN = [
   "Giáp", "Ất", "Bính", "Đinh", "Mậu",
@@ -130,10 +131,14 @@ export const TRUC = [
   "Phá", "Nguy", "Thành", "Thu", "Khai", "Bế",
 ] as const;
 
-/** Trực of a day: Kiến when day branch equals month branch. */
-export function trucOfDay(solar: SolarDate, lunar: LunarDate): string {
+/**
+ * Trực of a day (thập nhị trực). Trực follows the tiết-khí month, not
+ * the lunar month: Kiến is the day whose branch equals the branch of
+ * the current tiết month (Dần from Lập Xuân, Mão from Kinh Trập, …).
+ */
+export function trucOfDay(solar: SolarDate): string {
   const dayChi = dayCanChi(solar).chiIndex;
-  const monthChi = monthCanChi(lunar).chiIndex;
+  const monthChi = tietMonthChiIndex(solar);
   return TRUC[(dayChi - monthChi + 12) % 12] ?? "";
 }
 

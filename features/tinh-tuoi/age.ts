@@ -7,6 +7,7 @@ import {
   solarToLunar,
 } from "@/lib/calendar/lunar";
 import type { CanChi, LunarDate, SolarDate } from "@/lib/calendar/types";
+import { elapsedYmd } from "@/lib/calendar/duration";
 
 /**
  * Age business logic (pure functions, no UI).
@@ -49,28 +50,7 @@ export function calculateAge(birth: SolarDate, today: SolarDate): AgeResult {
   if (compare(birth, today) > 0) {
     throw new Error("Ngày sinh không thể ở tương lai");
   }
-  let years = today.year - birth.year;
-  let anchor = anniversaryInYear(birth, birth.year + years);
-  if (compare(anchor, today) > 0) {
-    years -= 1;
-    anchor = anniversaryInYear(birth, birth.year + years);
-  }
-  let months = 0;
-  let cursor = anchor;
-  for (;;) {
-    const nextMonth = cursor.month === 12 ? 1 : cursor.month + 1;
-    const nextYear = cursor.month === 12 ? cursor.year + 1 : cursor.year;
-    const day = Math.min(
-      cursor.day,
-      [31, isValidSolarDate({ day: 29, month: 2, year: nextYear }) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][nextMonth - 1] ?? 31,
-    );
-    const candidate = { day, month: nextMonth, year: nextYear };
-    if (compare(candidate, today) > 0) break;
-    cursor = candidate;
-    months += 1;
-    if (months >= 11) break;
-  }
-  const days = diffDays(cursor, today);
+  const { years, months, days } = elapsedYmd(birth, today);
 
   const lunarBirth = solarToLunar(birth);
   const lunarToday = solarToLunar(today);
@@ -83,10 +63,12 @@ export function calculateAge(birth: SolarDate, today: SolarDate): AgeResult {
 
   let nextLunarBirthday: SolarDate | null = null;
   for (const lunarYear of [lunarToday.year, lunarToday.year + 1]) {
+    // Birthdays are kept in the regular month (a leap-month birth is
+    // celebrated in the regular month of the same number); a day 30
+    // birth falls back to day 29 when that month has only 29 days.
     const candidate =
-      lunarToSolar({ ...lunarBirth, year: lunarYear }) ??
-      // Birth in a leap month: fall back to the regular month.
-      lunarToSolar({ ...lunarBirth, year: lunarYear, leap: false });
+      lunarToSolar({ ...lunarBirth, year: lunarYear, leap: false }) ??
+      lunarToSolar({ day: 29, month: lunarBirth.month, year: lunarYear, leap: false });
     if (candidate && compare(candidate, today) >= 0) {
       nextLunarBirthday = candidate;
       break;

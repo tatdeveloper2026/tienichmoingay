@@ -8,7 +8,7 @@ import { calendarService } from "@/lib/services/calendar-service";
 import { faqJsonLd, webPageJsonLd } from "@/lib/seo/jsonld";
 import { ROUTES, buildMetadata } from "@/lib/seo/site";
 import { DEM_NGUOC_FAQ, DEM_NGUOC_SEO } from "@/lib/seo/content";
-import { addDays, diffDays } from "@/lib/calendar/lunar";
+import { diffDays } from "@/lib/calendar/lunar";
 import { formatSolar } from "@/lib/calendar/format";
 import { Card } from "@/components/ui/primitives";
 import { VietLandscape } from "@/components/ui/VietLandscape";
@@ -23,11 +23,12 @@ export default function DemNguocTetPage() {
   const tet = calendarService.nextTet(today);
   const tetInfo = calendarService.lunarYear(tet.lunarYear);
   const daysLeft = diffDays(today, tet.date);
+  const tetDates = calendarService.tetMilestones(tet.lunarYear);
   const milestones = [
-    { label: "Ông Táo về trời (23 tháng Chạp)", date: addDays(tet.date, -7) },
-    { label: "Giao thừa (đêm 30 Tết)", date: addDays(tet.date, -1) },
+    { label: "Ông Táo về trời (23 tháng Chạp)", date: tetDates.ongTao },
+    { label: `Giao thừa (đêm ${tetDates.giaoThuaLunarDay} tháng Chạp)`, date: tetDates.giaoThua },
     { label: `Mùng 1 Tết ${tet.lunarYear} (${tetInfo.canChi.label})`, date: tet.date },
-    { label: "Rằm tháng Giêng", date: addDays(tet.date, 14) },
+    { label: "Rằm tháng Giêng", date: tetDates.ramThangGieng },
   ];
   const upcomingTets = Array.from({ length: 6 }, (_, i) => {
     const year = tet.lunarYear + i;

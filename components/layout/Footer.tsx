@@ -3,9 +3,10 @@ import Link from "next/link";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/seo/site";
 import { CHON_TIEN_ICH } from "@/lib/seo/tools";
 import { MoonMark } from "@/components/layout/Sections";
+import { todayInVietnam } from "@/lib/calendar/lunar";
 
 export function Footer() {
-  const year = new Date().getFullYear();
+  const year = todayInVietnam().year;
   return (
     <footer className="pattern-coins mt-16 bg-night text-ivory">
       <div aria-hidden="true" className="h-1 bg-primary" />

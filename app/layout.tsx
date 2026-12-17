@@ -3,6 +3,7 @@ import { Be_Vietnam_Pro, Playfair_Display } from "next/font/google";
 import type { ReactNode } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { ADSENSE_CLIENT } from "@/components/layout/AdSlot";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { websiteJsonLd } from "@/lib/seo/jsonld";
 import { ROUTES, SITE_NAME, SITE_URL, buildMetadata } from "@/lib/seo/site";
@@ -54,6 +55,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="vi" className={`${beVietnamPro.variable} ${playfair.variable}`}>
       <body className="flex min-h-screen flex-col">
+        {ADSENSE_CLIENT ? (
+          // Loaded only when NEXT_PUBLIC_ADSENSE_CLIENT is set.
+          <script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+            crossOrigin="anonymous"
+          />
+        ) : null}
         <JsonLd data={websiteJsonLd()} />
         <a
           href="#main-content"

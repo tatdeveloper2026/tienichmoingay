@@ -1,0 +1,9 @@
+# Cloudflare Workers static assets: cache headers for files served from
+# .open-next/assets (copied from public/ at build). Hashed Next.js
+# bundles never change -> cache forever. Images keep their names when
+# replaced, so cache 30 days (rename the file to bust the cache sooner).
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/images/*
+  Cache-Control: public, max-age=2592000

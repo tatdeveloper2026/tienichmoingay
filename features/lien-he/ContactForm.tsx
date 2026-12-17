@@ -12,7 +12,6 @@ import {
   FieldError,
   Input,
   Label,
-  StateBlock,
 } from "@/components/ui/primitives";
 
 type FieldErrors = Partial<Record<keyof ContactFormValues, string>>;
@@ -33,6 +32,7 @@ export function ContactForm() {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [copied, setCopied] = useState(false);
   const [ready, setReady] = useState(false);
+  const [addressCopied, setAddressCopied] = useState<"idle" | "ok" | "fail">("idle");
 
   function update(field: keyof ContactFormValues, value: string) {
     setValues((current) => ({ ...current, [field]: value }));
@@ -83,6 +83,17 @@ export function ContactForm() {
     }
   }
 
+  async function copyAddress() {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setAddressCopied("ok");
+    } catch {
+      // In-app browsers often block the clipboard: the address stays
+      // visible and selectable instead of claiming it was copied.
+      setAddressCopied("fail");
+    }
+  }
+
   return (
     <Card className="p-5 sm:p-6">
       <form onSubmit={submit} noValidate className="space-y-4">
@@ -129,7 +140,8 @@ export function ContactForm() {
             value={values.message}
             onChange={(e) => update("message", e.target.value)}
             aria-invalid={Boolean(errors.message)}
-            className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm placeholder:text-muted"
+            maxLength={1500}
+            className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-base placeholder:text-muted sm:text-sm"
             placeholder="Góp ý, báo lỗi dữ liệu lịch, hoặc đề xuất tiện ích mới…"
           />
           <FieldError message={errors.message} />
@@ -145,11 +157,24 @@ export function ContactForm() {
           của bạn để gửi tới {CONTACT_EMAIL}.
         </p>
         {ready ? (
-          <StateBlock
-            kind="success"
-            title="Đã mở ứng dụng email của bạn"
-            description="Nếu ứng dụng email không tự mở, hãy sao chép nội dung và gửi thủ công."
-          />
+          <div role="status" className="rounded-2xl border border-line bg-ivory p-4 text-sm leading-6">
+            <p className="font-semibold">Đang mở ứng dụng email…</p>
+            <p className="mt-1 text-muted">
+              Nếu không thấy ứng dụng email mở ra, hãy gửi thư trực tiếp tới{" "}
+              <span className="font-semibold text-ink select-all">{CONTACT_EMAIL}</span>{" "}
+              (bấm Sao chép địa chỉ), kèm nội dung bạn đã sao chép.
+            </p>
+            <div className="mt-3">
+              <Button type="button" variant="secondary" onClick={copyAddress}>
+                {addressCopied === "ok" ? "Đã sao chép địa chỉ ✓" : "Sao chép địa chỉ"}
+              </Button>
+            </div>
+            {addressCopied === "fail" ? (
+              <p className="mt-2 text-muted">
+                Không sao chép được tự động — hãy chạm giữ vào địa chỉ email ở trên để sao chép.
+              </p>
+            ) : null}
+          </div>
         ) : null}
       </form>
     </Card>

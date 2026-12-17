@@ -14,6 +14,7 @@ import { Button, Card, Select } from "@/components/ui/primitives";
 import { dayDetail } from "@/lib/calendar/detail";
 import { DayDetailCard } from "./DayDetailCard";
 import { cn } from "@/components/ui/primitives";
+import { useVietnamToday } from "@/lib/calendar/use-vietnam-today";
 
 const WEEKDAY_HEADINGS = [
   { short: "T2", full: "Thứ hai" },
@@ -38,7 +39,7 @@ function sameDate(a: SolarDate, b: SolarDate): boolean {
 export function MonthCalendar({
   initialMonth,
   initialYear,
-  today,
+  today: serverToday,
   showDetail = true,
   layout = "stack",
 }: {
@@ -50,9 +51,24 @@ export function MonthCalendar({
    * stacked on tablet/mobile. "stack": detail below the calendar. */
   layout?: "stack" | "side";
 }) {
+  // Server `today` may be stale (ISR cache, UTC server); the hook
+  // switches to the real Vietnam date after hydration.
+  const today = useVietnamToday(serverToday);
   const [view, setView] = useState({ month: initialMonth, year: initialYear });
-  const [selected, setSelected] = useState<SolarDate>(today);
+  const [selected, setSelected] = useState<SolarDate>(serverToday);
   const [error, setError] = useState<string | null>(null);
+  const [syncedToday, setSyncedToday] = useState<SolarDate>(serverToday);
+  if (!sameDate(syncedToday, today)) {
+    // "Today" moved (stale server value or midnight passed): follow it
+    // if the user is still looking at the default selection.
+    setSyncedToday(today);
+    if (sameDate(selected, syncedToday)) {
+      setSelected(today);
+      if (view.month === syncedToday.month && view.year === syncedToday.year) {
+        setView({ month: today.month, year: today.year });
+      }
+    }
+  }
 
   const cells = useMemo(() => {
     const first: SolarDate = { day: 1, month: view.month, year: view.year };

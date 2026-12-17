@@ -30,11 +30,25 @@ export const isoDateSchema = z
   })
   .pipe(solarDateSchema);
 
+const NHAP_SO = "Vui lòng nhập số";
+
 export const lunarDateInputSchema = z.object({
-  day: z.number().int().min(1).max(30),
-  month: z.number().int().min(1).max(12),
-  year: z.number().int().min(1900).max(2100),
-  leap: z.boolean(),
+  day: z
+    .number(NHAP_SO)
+    .int("Ngày âm phải là số nguyên")
+    .min(1, "Ngày âm từ 1 đến 30")
+    .max(30, "Ngày âm từ 1 đến 30"),
+  month: z
+    .number(NHAP_SO)
+    .int("Tháng âm phải là số nguyên")
+    .min(1, "Tháng âm từ 1 đến 12")
+    .max(12, "Tháng âm từ 1 đến 12"),
+  year: z
+    .number(NHAP_SO)
+    .int("Năm phải là số nguyên")
+    .min(1900, "Năm từ 1900 đến 2100")
+    .max(2100, "Năm từ 1900 đến 2100"),
+  leap: z.boolean("Giá trị tháng nhuận không hợp lệ"),
 });
 
 export const monthYearSchema = z.object({
@@ -64,14 +78,14 @@ export const dayOffsetSchema = z
   .max(36500);
 
 export const contactFormSchema = z.object({
-  name: z.string().trim().min(2, "Vui lòng nhập họ tên").max(80),
-  email: z.email("Email chưa đúng định dạng").max(120),
-  subject: z.string().trim().min(3, "Vui lòng nhập tiêu đề").max(160),
+  name: z.string().trim().min(2, "Vui lòng nhập họ tên").max(80, "Họ tên tối đa 80 ký tự"),
+  email: z.email("Email chưa đúng định dạng").max(120, "Email tối đa 120 ký tự"),
+  subject: z.string().trim().min(3, "Vui lòng nhập tiêu đề").max(160, "Tiêu đề tối đa 160 ký tự"),
   message: z
     .string()
     .trim()
     .min(10, "Nội dung cần ít nhất 10 ký tự")
-    .max(4000),
+    .max(1500, "Nội dung tối đa 1.500 ký tự"),
 });
 
 export type ContactFormValues = z.infer<typeof contactFormSchema>;

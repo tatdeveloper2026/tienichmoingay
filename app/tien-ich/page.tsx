@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { faqJsonLd, webPageJsonLd } from "@/lib/seo/jsonld";
 import { ROUTES, buildMetadata } from "@/lib/seo/site";
 import { TOOLS } from "@/lib/seo/tools";
+import { todayInVietnam } from "@/lib/calendar/lunar";
 
 export const metadata: Metadata = buildMetadata(ROUTES.tienIch!);
 
@@ -16,7 +17,7 @@ const FAQS = [
 ];
 
 export default function TienIchPage() {
-  const currentYear = new Date().getFullYear();
+  const currentYear = todayInVietnam().year;
   return (
     <>
       <JsonLd data={webPageJsonLd({ path: "/tien-ich", name: ROUTES.tienIch!.title, description: ROUTES.tienIch!.description, breadcrumbs: homeBreadcrumb("Tiện Ích", "/tien-ich") })} />

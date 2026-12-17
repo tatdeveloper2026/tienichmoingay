@@ -5,6 +5,7 @@ import {
   solarToLunar,
 } from "@/lib/calendar/lunar";
 import type { LunarDate, SolarDate } from "@/lib/calendar/types";
+import { elapsedYmd } from "@/lib/calendar/duration";
 
 /**
  * Anniversary-counting business logic (pure functions, no UI).
@@ -54,32 +55,7 @@ export function calculateAnniversary(
   const elapsedDays = diffDays(start, today);
 
   // Whole years/months/days elapsed (0 when start is in the future).
-  let years = 0;
-  let months = 0;
-  let days = 0;
-  if (elapsedDays >= 0) {
-    years = today.year - start.year;
-    let anchor = anniversaryInYear(start, start.year + years);
-    if (diffDays(anchor, today) < 0) {
-      years -= 1;
-      anchor = anniversaryInYear(start, start.year + years);
-    }
-    let cursor = anchor;
-    for (;;) {
-      const nextMonth = cursor.month === 12 ? 1 : cursor.month + 1;
-      const nextYear = cursor.month === 12 ? cursor.year + 1 : cursor.year;
-      const monthLengths = [31, isValidSolarDate({ day: 29, month: 2, year: nextYear }) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-      const candidate = {
-        day: Math.min(cursor.day, monthLengths[nextMonth - 1] ?? 31),
-        month: nextMonth,
-        year: nextYear,
-      };
-      if (diffDays(candidate, today) < 0 || months >= 11) break;
-      cursor = candidate;
-      months += 1;
-    }
-    days = diffDays(cursor, today);
-  }
+  const { years, months, days } = elapsedYmd(start, today);
 
   let nextAnniversary = anniversaryInYear(start, today.year);
   if (diffDays(today, nextAnniversary) < 0) {

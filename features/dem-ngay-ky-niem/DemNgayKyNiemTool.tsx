@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { formatLunar, formatSolar } from "@/lib/calendar/format";
 import type { SolarDate } from "@/lib/calendar/types";
+import { useVietnamToday } from "@/lib/calendar/use-vietnam-today";
 import { anniversaryDateSchema } from "@/lib/validation/schemas";
 import {
   Badge,
@@ -15,7 +16,9 @@ import {
 } from "@/components/ui/primitives";
 import { anniversaryService } from "./anniversary";
 
-export function DemNgayKyNiemTool({ today }: { today: SolarDate }) {
+export function DemNgayKyNiemTool({ today: serverToday }: { today: SolarDate }) {
+  // Server value may be stale (ISR/UTC); corrected after hydration.
+  const today = useVietnamToday(serverToday);
   const [input, setInput] = useState("");
   const [submitted, setSubmitted] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);

@@ -11,7 +11,7 @@ export function websiteJsonLd(): JsonLdObject {
       {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
-        url: `${SITE_URL}/`,
+        url: SITE_URL,
         name: SITE_NAME,
         alternateName: "tienichmoingay.com",
         description: `${SITE_TAGLINE}: tra cứu lịch âm, lịch vạn niên, ngày tốt và đổi ngày âm dương miễn phí.`,
@@ -22,7 +22,7 @@ export function websiteJsonLd(): JsonLdObject {
         "@type": "Organization",
         "@id": `${SITE_URL}/#organization`,
         name: SITE_NAME,
-        url: `${SITE_URL}/`,
+        url: SITE_URL,
         logo: {
           "@type": "ImageObject",
           url: `${SITE_URL}/logo-horizontal.png`,
@@ -64,16 +64,21 @@ export function webPageJsonLd(options: {
           }
         : {}),
     },
-    {
-      "@type": "BreadcrumbList",
-      "@id": `${url}#breadcrumb`,
-      itemListElement: options.breadcrumbs.map((item, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        name: item.name,
-        item: absoluteUrl(item.path),
-      })),
-    },
+    // Breadcrumb chỉ khi trang có hiển thị breadcrumb (≥ 2 mục) — trang chủ không có
+    ...(options.breadcrumbs.length > 1
+      ? [
+          {
+            "@type": "BreadcrumbList",
+            "@id": `${url}#breadcrumb`,
+            itemListElement: options.breadcrumbs.map((item, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: item.name,
+              item: absoluteUrl(item.path),
+            })),
+          },
+        ]
+      : []),
   ];
   return { "@context": "https://schema.org", "@graph": graph };
 }

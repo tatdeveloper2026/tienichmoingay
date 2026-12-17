@@ -2,6 +2,11 @@
 
 import { useMemo, useState } from "react";
 import type { SolarDate } from "@/lib/calendar/types";
+import {
+  sameSolarDate,
+  useVietnamHour,
+  useVietnamToday,
+} from "@/lib/calendar/use-vietnam-today";
 import { calendarService } from "@/lib/services/calendar-service";
 import { dayDetail } from "@/lib/calendar/detail";
 import {
@@ -32,14 +37,25 @@ import { ZodiacIcon, ZodiacStrip } from "@/components/ui/ZodiacIcon";
 import { zodiacOf } from "@/lib/calendar/zodiac";
 
 export function CanChiTool({
-  today,
-  currentHour,
+  today: serverToday,
+  currentHour: serverHour,
 }: {
   today: SolarDate;
   currentHour: number;
 }) {
-  const [dateInput, setDateInput] = useState(toIsoDate(today));
-  const [hour, setHour] = useState(currentHour);
+  // Server values may be stale (ISR cache, UTC server): render them
+  // first, then follow the real Vietnam date/hour after hydration.
+  const today = useVietnamToday(serverToday);
+  const currentHour = useVietnamHour(serverHour);
+  const [dateInput, setDateInput] = useState(toIsoDate(serverToday));
+  const [hour, setHour] = useState(serverHour);
+  const [synced, setSynced] = useState({ today: serverToday, hour: serverHour });
+  if (!sameSolarDate(synced.today, today) || synced.hour !== currentHour) {
+    // Keep the inputs on "now" while the user has not changed them.
+    setSynced({ today, hour: currentHour });
+    if (dateInput === toIsoDate(synced.today)) setDateInput(toIsoDate(today));
+    if (hour === synced.hour) setHour(currentHour);
+  }
   const [birthYear, setBirthYear] = useState(1990);
   const [filter, setFilter] = useState("");
   const [selectedHoaGiap, setSelectedHoaGiap] = useState<number | null>(null);
@@ -68,9 +84,9 @@ export function CanChiTool({
     if (!q) return true;
     return `${item.canChi.label} ${item.napAm}`.toLowerCase().includes(q);
   });
-  const currentYearIndex = hoaGiapIndex(calendarService.todayDetail().yearCanChi);
-
-  const currentYearChi = calendarService.todayDetail().yearCanChi.chiIndex;
+  const todayInfo = useMemo(() => dayDetail(today), [today]);
+  const currentYearIndex = hoaGiapIndex(todayInfo.yearCanChi);
+  const currentYearChi = todayInfo.yearCanChi.chiIndex;
   return (
     <div className="space-y-5">
       <Card className="double-frame p-5 sm:p-6">

@@ -135,7 +135,7 @@ export const DEM_NGUOC_FAQ: FaqItem[] = [
   {
     question: "Ông Táo về trời là ngày nào?",
     answer:
-      "Ngày 23 tháng Chạp âm lịch, tức 7 ngày trước mùng 1 Tết. Mốc này hiển thị trong lộ trình chuẩn bị Tết trên trang.",
+      "Ngày 23 tháng Chạp âm lịch, khoảng một tuần trước mùng 1 Tết. Mốc này hiển thị trong lộ trình chuẩn bị Tết trên trang.",
   },
   {
     question: "Vì sao Tết Việt Nam có năm lệch Tết Trung Quốc?",
@@ -285,5 +285,72 @@ export const KY_NIEM_FAQ: FaqItem[] = [
     question: "Đếm ngược tới một ngày kỷ niệm trong tương lai được không?",
     answer:
       "Được. Nếu nhập ngày ở tương lai, công cụ hiển thị số ngày còn lại và các mốc tính từ ngày đó.",
+  },
+];
+
+/** /lich-am — "lịch âm tháng này / lịch âm theo tháng". Distinct from
+ * the home page (which covers "lịch âm hôm nay"). */
+export const LICH_AM_THANG_SEO: SeoBlock[] = [
+  {
+    heading: "Cách đọc lịch âm theo tháng",
+    paragraphs: [
+      "Mỗi ô trong bảng là một ngày dương lịch: số lớn là ngày dương, số nhỏ là ngày âm tương ứng. Ở ngày mùng 1, số âm được ghi kèm tháng (ví dụ 1/11) để bạn biết tháng âm mới bắt đầu từ ô đó. Hàng đầu tiên bắt đầu từ thứ Hai, cột cuối là Chủ nhật.",
+      "Bấm vào một ô để xem chi tiết ngày đó: Can Chi ngày, tháng, năm, trực, tiết khí, giờ hoàng đạo và các ngày lễ nếu có. Dùng nút chuyển tháng hoặc ô chọn tháng, năm để xem tháng trước, tháng sau hay bất kỳ tháng nào từ 1900 đến 2100.",
+    ],
+  },
+  {
+    heading: "Vì sao một tháng dương luôn chứa hai tháng âm?",
+    paragraphs: [
+      "Tháng âm lịch bắt đầu vào ngày trăng non (sóc) và dài 29 hoặc 30 ngày, còn tháng dương dài 28 đến 31 ngày với ngày đầu tháng cố định. Hai loại tháng không trùng nhau, nên trong mỗi tờ lịch dương thường có phần cuối của một tháng âm và phần đầu của tháng âm kế tiếp.",
+      "Vì vậy ngày mùng 1 âm lịch mỗi tháng rơi vào một ngày dương khác nhau. Muốn biết ngày giỗ hay ngày lễ âm lịch nằm ở đâu trong tháng dương, hãy tìm ô có ngày âm tương ứng thay vì nhớ theo ngày dương năm trước.",
+    ],
+  },
+  {
+    heading: "Tháng đủ và tháng thiếu",
+    paragraphs: [
+      "Tháng âm có 30 ngày gọi là tháng đủ, có 29 ngày gọi là tháng thiếu. Độ dài phụ thuộc khoảng cách thực tế giữa hai lần trăng non, không theo quy luật xen kẽ cố định, nên có năm hai tháng đủ hoặc hai tháng thiếu đi liền nhau.",
+      "Điều này quan trọng khi hẹn việc vào ngày 30 âm lịch: tháng thiếu không có ngày 30, ngày cuối tháng là 29. Bảng tóm tắt phía trên ghi rõ tháng âm hiện tại là tháng đủ hay thiếu.",
+    ],
+  },
+  {
+    heading: "Tháng nhuận trong lịch âm",
+    paragraphs: [
+      "Một năm âm lịch có 12 tháng khoảng 354 ngày, ngắn hơn năm dương khoảng 11 ngày. Để lịch âm không trôi lệch khỏi mùa, cứ khoảng 2–3 năm lịch lại chèn thêm một tháng nhuận, khiến năm đó có 13 tháng. Tháng nhuận mang cùng số với tháng ngay trước nó, ví dụ tháng 6 nhuận nằm sau tháng 6.",
+      "Theo phép tính lịch Việt Nam, tháng nhuận là tháng đầu tiên trong năm không chứa trung khí (một trong 12 tiết khí chính). Trên lịch tháng, tháng nhuận được ghi rõ chữ \"nhuận\" ở ngày mùng 1 và trong thẻ chi tiết ngày.",
+    ],
+  },
+  {
+    heading: "Ngày Rằm và mùng 1 trong tháng",
+    paragraphs: [
+      "Mùng 1 là ngày đầu tháng âm, trùng với trăng non; Rằm là ngày 15 âm lịch, gần thời điểm trăng tròn. Hai ngày này được viền nổi bật trong lịch tháng để bạn tiện chuẩn bị cúng lễ, ăn chay. Trăng tròn thực tế có thể rơi vào ngày 14, 15 hoặc 16 âm lịch, nhưng theo phong tục, Rằm vẫn tính là ngày 15.",
+    ],
+  },
+];
+
+export const LICH_AM_THANG_FAQ: FaqItem[] = [
+  {
+    question: "Lịch âm tháng này bắt đầu và kết thúc vào ngày nào?",
+    answer:
+      "Bảng tóm tắt ở đầu trang ghi ngày mùng 1, ngày Rằm và ngày cuối của tháng âm đang diễn ra, quy đổi sang ngày dương theo múi giờ Việt Nam (UTC+7).",
+  },
+  {
+    question: "Vì sao ngày mùng 1 âm lịch mỗi tháng rơi vào ngày dương khác nhau?",
+    answer:
+      "Vì tháng âm dài 29 hoặc 30 ngày theo chu kỳ Mặt Trăng, còn tháng dương dài 28–31 ngày. Hai lịch lệch nhau dần, nên mùng 1 âm mỗi tháng trôi sang một ngày dương khác.",
+  },
+  {
+    question: "Tháng nhuận âm lịch là gì và có thường xuyên không?",
+    answer:
+      "Tháng nhuận là tháng được chèn thêm để năm âm lịch không lệch khỏi mùa, khoảng 7 lần trong 19 năm. Tháng nhuận mang cùng số với tháng trước nó; năm có tháng nhuận có 13 tháng âm.",
+  },
+  {
+    question: "Ngày giỗ rơi vào tháng nhuận thì tính thế nào?",
+    answer:
+      "Theo phong tục phổ biến, người mất vào tháng thường thì những năm có tháng nhuận trùng số vẫn làm giỗ ở tháng chính, không làm ở tháng nhuận. Người mất trong tháng nhuận thường được làm giỗ vào tháng chính cùng số ở các năm sau. Đây là tập quán tham khảo, mỗi gia đình có thể khác.",
+  },
+  {
+    question: "Tháng thiếu có ngày 30 âm lịch không?",
+    answer:
+      "Không. Tháng thiếu chỉ có 29 ngày, nên nếu một việc hẹn vào ngày 30 mà tháng đó thiếu thì thường lùi về ngày 29 (ví dụ cúng tất niên vào 29 Tết khi tháng Chạp thiếu).",
   },
 ];

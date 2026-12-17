@@ -110,10 +110,20 @@ function getLeapMonthOffset(a11: number, timeZone: number): number {
 export function solarToLunar(solar: SolarDate): LunarDate {
   const timeZone = TIME_ZONE_OFFSET;
   const dayNumber = jdFromDate(solar.day, solar.month, solar.year);
-  const k = int((dayNumber - 2415021.076998695) / 29.530588853);
-  let monthStart = getNewMoonDay(k + 1, timeZone);
-  if (monthStart > dayNumber) {
+  // Estimate the lunation index, then correct it so that
+  // monthStart ≤ dayNumber < next new moon. A single fallback step is
+  // not enough near some boundaries (e.g. 07/05/2054, 09/04/2062).
+  let k = int((dayNumber - 2415021.076998695) / 29.530588853) + 1;
+  let monthStart = getNewMoonDay(k, timeZone);
+  while (monthStart > dayNumber) {
+    k -= 1;
     monthStart = getNewMoonDay(k, timeZone);
+  }
+  let nextStart = getNewMoonDay(k + 1, timeZone);
+  while (nextStart <= dayNumber) {
+    k += 1;
+    monthStart = nextStart;
+    nextStart = getNewMoonDay(k + 1, timeZone);
   }
   let a11 = getLunarMonth11(solar.year, timeZone);
   let b11 = a11;

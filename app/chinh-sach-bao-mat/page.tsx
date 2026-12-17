@@ -7,26 +7,72 @@ import { CONTACT_EMAIL, ROUTES, buildMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = buildMetadata(ROUTES.chinhSachBaoMat!);
 
-const SECTIONS: Array<[string, string[]]> = [
+type Paragraph = string | { text: string; links: Array<{ href: string; label: string }> };
+
+const SECTIONS: Array<[string, Paragraph[]]> = [
   ["1. Dữ liệu chúng tôi thu thập", [
-    "Website không yêu cầu đăng ký tài khoản và không lưu thông tin cá nhân của bạn trên máy chủ. Các công cụ lịch hoạt động ngay trên trình duyệt hoặc tính toán từ ngày bạn nhập, không gắn với danh tính.",
-    "Form liên hệ không gửi dữ liệu về máy chủ của chúng tôi: nội dung được chuyển sang ứng dụng email của chính bạn. Chúng tôi chỉ nhận được thông tin khi bạn chủ động gửi email.",
+    "Website không có tài khoản người dùng, không yêu cầu đăng ký hay đăng nhập và không lưu thông tin cá nhân của bạn trên máy chủ.",
+    "Các công cụ (lịch âm, đổi ngày, xem ngày tốt, tính tuổi, đếm ngày…) tính toán từ ngày bạn nhập ngay trên trình duyệt hoặc trên máy chủ khi tải trang. Ngày bạn nhập không được lưu lại và không gắn với danh tính của bạn.",
+    "Website hiện không dùng localStorage, không đặt cookie riêng và không cài công cụ phân tích hành vi (như Google Analytics).",
   ]],
-  ["2. Cookie và quảng cáo", [
-    "Khi tích hợp Google AdSense và công cụ phân tích, các đối tác này có thể đặt cookie để đo lường lưu lượng và hiển thị quảng cáo, bao gồm quảng cáo cá nhân hóa dựa trên lịch sử duyệt web của bạn theo chính sách của Google.",
-    "Bạn có thể tắt quảng cáo cá nhân hóa trong cài đặt quảng cáo của Google, hoặc chặn cookie trong trình duyệt. Việc chặn cookie không ảnh hưởng chức năng tra cứu lịch.",
-    "Nếu website phục vụ người dùng tại Khu vực Kinh tế châu Âu, Vương quốc Anh hoặc Thụy Sĩ, chúng tôi sẽ triển khai nền tảng quản lý đồng ý (CMP) được Google chứng nhận trước khi bật quảng cáo cá nhân hóa cho các khu vực đó.",
+  ["2. Form liên hệ", [
+    `Form liên hệ không gửi dữ liệu về máy chủ của chúng tôi: khi bạn bấm gửi, nội dung được chuyển sang ứng dụng email trên thiết bị của bạn. Chúng tôi chỉ nhận được thông tin (tên, email, nội dung) khi bạn chủ động gửi email tới ${CONTACT_EMAIL}, và chỉ dùng thông tin đó để trả lời bạn.`,
   ]],
-  ["3. Dữ liệu kỹ thuật", [
-    "Máy chủ lưu trữ có thể ghi nhật ký truy cập tiêu chuẩn (địa chỉ IP, loại trình duyệt, trang đã xem) để vận hành và bảo mật website. Nhật ký này không được dùng để xác định danh tính cá nhân và được lưu trong thời gian giới hạn theo chính sách của nhà cung cấp hosting.",
+  ["3. Lưu trữ và nhật ký kỹ thuật", [
+    "Website được lưu trữ và phân phối qua Cloudflare. Như mọi dịch vụ lưu trữ, Cloudflare tự động ghi nhật ký truy cập tiêu chuẩn (địa chỉ IP, loại trình duyệt, trang đã xem, thời điểm truy cập) để vận hành, chống tấn công và thống kê lưu lượng tổng hợp. Chúng tôi không dùng nhật ký này để xác định danh tính cá nhân; thời gian lưu theo chính sách của Cloudflare. Cloudflare cũng có thể đặt cookie kỹ thuật ngắn hạn để phát hiện truy cập tự động (bot); cookie này không dùng cho quảng cáo.",
+    {
+      text: "Chính sách quyền riêng tư của Cloudflare:",
+      links: [{ href: "https://www.cloudflare.com/privacypolicy/", label: "cloudflare.com/privacypolicy" }],
+    },
   ]],
-  ["4. Quyền của bạn", [
+  ["4. Quảng cáo và cookie của bên thứ ba", [
+    "Trang có thể hiển thị quảng cáo Google AdSense. Khi đó, các nhà cung cấp bên thứ ba, bao gồm Google, sử dụng cookie để phân phát quảng cáo dựa trên những lần bạn truy cập trước đây vào website này hoặc các website khác.",
+    "Việc Google sử dụng cookie quảng cáo cho phép Google và các đối tác phân phát quảng cáo cho bạn dựa trên lượt truy cập của bạn vào website này và/hoặc các website khác trên Internet.",
+    {
+      text: "Tìm hiểu cách Google sử dụng dữ liệu khi bạn dùng website của đối tác:",
+      links: [{ href: "https://policies.google.com/technologies/partner-sites", label: "policies.google.com/technologies/partner-sites" }],
+    },
+    {
+      text: "Bạn có thể tắt quảng cáo được cá nhân hóa trong Cài đặt quảng cáo của Google, hoặc tắt cookie của các nhà cung cấp bên thứ ba khác dùng cho quảng cáo cá nhân hóa tại aboutads.info:",
+      links: [
+        { href: "https://adssettings.google.com", label: "adssettings.google.com" },
+        { href: "https://www.aboutads.info", label: "www.aboutads.info" },
+      ],
+    },
+    "Bạn cũng có thể chặn hoặc xóa cookie trong cài đặt trình duyệt. Việc này không ảnh hưởng đến chức năng tra cứu lịch.",
+    "Với người dùng tại Khu vực Kinh tế châu Âu, Vương quốc Anh và Thụy Sĩ, quảng cáo cá nhân hóa chỉ được bật sau khi website có nền tảng quản lý đồng ý (CMP) được Google chứng nhận và bạn đồng ý.",
+  ]],
+  ["5. Quyền của bạn", [
     "Bạn có quyền yêu cầu biết, sửa hoặc xóa thông tin cá nhân mà bạn đã chủ động gửi cho chúng tôi qua email, bằng cách liên hệ địa chỉ ở cuối trang này.",
   ]],
-  ["5. Thay đổi chính sách", [
-    "Chính sách này có thể được cập nhật khi website bổ sung tính năng hoặc đối tác mới. Phiên bản mới nhất luôn đăng tại trang này kèm ngày cập nhật.",
+  ["6. Thay đổi chính sách", [
+    "Chính sách này được cập nhật khi website bổ sung tính năng hoặc đối tác mới (ví dụ công cụ phân tích). Phiên bản mới nhất luôn đăng tại trang này kèm ngày cập nhật.",
   ]],
 ];
+
+function renderParagraph(paragraph: Paragraph) {
+  if (typeof paragraph === "string") {
+    return <p key={paragraph.slice(0, 40)}>{paragraph}</p>;
+  }
+  return (
+    <p key={paragraph.text.slice(0, 40)}>
+      {paragraph.text}{" "}
+      {paragraph.links.map((link, index) => (
+        <span key={link.href}>
+          {index > 0 ? " · " : null}
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold break-words text-primary"
+          >
+            {link.label}
+          </a>
+        </span>
+      ))}
+    </p>
+  );
+}
 
 export default function ChinhSachBaoMatPage() {
   return (
@@ -34,18 +80,18 @@ export default function ChinhSachBaoMatPage() {
       <JsonLd data={webPageJsonLd({ path: "/chinh-sach-bao-mat", name: ROUTES.chinhSachBaoMat!.title, description: ROUTES.chinhSachBaoMat!.description, breadcrumbs: homeBreadcrumb("Chính Sách Bảo Mật", "/chinh-sach-bao-mat") })} />
       <Breadcrumb items={homeBreadcrumb("Chính Sách Bảo Mật", "/chinh-sach-bao-mat")} />
       <PageHero eyebrow="Pháp lý" title="Chính Sách Bảo Mật" subtitle="Cách tienichmoingay.com xử lý dữ liệu, cookie và quảng cáo." />
-      <p className="mb-8 text-sm text-muted">Cập nhật lần cuối: 16/12/2026</p>
+      <p className="mb-8 text-sm text-muted">Cập nhật lần cuối: 17/12/2026</p>
       <div className="max-w-3xl space-y-8">
         {SECTIONS.map(([heading, paragraphs]) => (
           <section key={heading}>
             <h2 className="text-xl font-bold">{heading}</h2>
             <div className="mt-3 space-y-3 leading-7 text-muted">
-              {paragraphs.map((paragraph) => <p key={paragraph.slice(0, 40)}>{paragraph}</p>)}
+              {paragraphs.map(renderParagraph)}
             </div>
           </section>
         ))}
         <section>
-          <h2 className="text-xl font-bold">6. Liên hệ</h2>
+          <h2 className="text-xl font-bold">7. Liên hệ</h2>
           <p className="mt-3 leading-7 text-muted">
             Mọi câu hỏi về chính sách bảo mật, vui lòng gửi tới{" "}
             <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-primary">{CONTACT_EMAIL}</a>.

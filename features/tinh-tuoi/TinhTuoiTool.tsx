@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { formatLunarLong, formatSolar, toIsoDate } from "@/lib/calendar/format";
 import { diffDays } from "@/lib/calendar/lunar";
 import type { SolarDate } from "@/lib/calendar/types";
+import { useVietnamToday } from "@/lib/calendar/use-vietnam-today";
 import { birthDateSchema } from "@/lib/validation/schemas";
 import {
   Button,
@@ -17,7 +18,9 @@ import { ZodiacIcon } from "@/components/ui/ZodiacIcon";
 import { zodiacOf } from "@/lib/calendar/zodiac";
 import { ageService } from "./age";
 
-export function TinhTuoiTool({ today }: { today: SolarDate }) {
+export function TinhTuoiTool({ today: serverToday }: { today: SolarDate }) {
+  // Server value may be stale (ISR/UTC); corrected after hydration.
+  const today = useVietnamToday(serverToday);
   const [input, setInput] = useState("");
   const [submitted, setSubmitted] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);

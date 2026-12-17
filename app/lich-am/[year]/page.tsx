@@ -12,22 +12,25 @@ import {
 import { JsonLd } from "@/components/seo/JsonLd";
 import { calendarService } from "@/lib/services/calendar-service";
 import { faqJsonLd, webPageJsonLd } from "@/lib/seo/jsonld";
-import { yearMetadata } from "@/lib/seo/site";
+import { indexableYearRange, yearMetadata } from "@/lib/seo/site";
 import { yearParamSchema } from "@/lib/validation/schemas";
 import { formatSolar } from "@/lib/calendar/format";
 import { scoreDay } from "@/lib/calendar/detail";
 import { addDays, diffDays } from "@/lib/calendar/lunar";
 import { Badge, Card, buttonLinkClass } from "@/components/ui/primitives";
 
-// Year pages are static content; pre-render nearby years and generate
-// the rest on demand (1900–2100, validated — anything else 404s).
+// Pre-render the indexable window and generate the rest on demand
+// (1900–2100, validated — anything else 404s). Revalidate daily so
+// "ngày tốt sắp tới" and the noindex window follow the current date.
 export const dynamicParams = true;
+export const revalidate = 86400;
 
 export function generateStaticParams(): Array<{ year: string }> {
-  const currentYear = calendarService.today().year;
-  return [currentYear - 1, currentYear, currentYear + 1, currentYear + 2].map(
-    (year) => ({ year: String(year) }),
-  );
+  // calendarService.today() is the date in Vietnam (UTC+7).
+  const { from, to } = indexableYearRange(calendarService.today().year);
+  return Array.from({ length: to - from + 1 }, (_, i) => ({
+    year: String(from + i),
+  }));
 }
 
 function parseYear(raw: string): number {
@@ -44,7 +47,13 @@ export async function generateMetadata({
   const { year: rawYear } = await params;
   const year = parseYear(rawYear);
   const info = calendarService.lunarYear(year);
-  return yearMetadata(year, info.canChi.label, formatSolar(info.tet), info.leapMonth);
+  return yearMetadata(
+    year,
+    info.canChi.label,
+    formatSolar(info.tet),
+    info.leapMonth,
+    calendarService.today().year,
+  );
 }
 
 export default async function LichAmYearPage({
@@ -171,11 +180,9 @@ export default async function LichAmYearPage({
         </div>
       </section>
 
-      <div className="my-10">
-        <AdSlot slot={`lich-am-${year}-after-table`} variant="in-content" />
-      </div>
+      <AdSlot slot={`lich-am-${year}-after-table`} variant="in-content" className="my-10" />
 
-      <section aria-labelledby="year-stats">
+      <section aria-labelledby="year-stats" className="mt-10">
         <SectionHeading id="year-stats">Ngày tốt trong năm {year}</SectionHeading>
         <p className="mt-2 max-w-3xl leading-7 text-muted">
           Theo điểm trực ngày cho việc chung, năm {year} có {goodCount} ngày

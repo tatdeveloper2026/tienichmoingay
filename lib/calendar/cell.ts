@@ -60,7 +60,7 @@ export function dayQualityOf(score: number): DayQuality {
 
 export function calendarCellInfo(solar: SolarDate): CalendarCellInfo {
   const lunar = solarToLunar(solar);
-  const truc = trucOfDay(solar, lunar);
+  const truc = trucOfDay(solar);
   const isMung1 = lunar.day === 1;
   const isRam = lunar.day === 15;
   const score = Math.min(

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import type { SolarDate } from "@/lib/calendar/types";
 
 interface Remaining {
@@ -28,16 +29,40 @@ function remainingUntil(tet: SolarDate): Remaining {
   };
 }
 
+// Tết dates already refreshed for, so a still-stale ISR response can't
+// trigger a refresh loop.
+const refreshedForTet = new Set<string>();
+
 /** Live countdown; the server renders the initial value for SEO/no-JS. */
 export function Countdown({ tet }: { tet: SolarDate }) {
-  const [remaining, setRemaining] = useState<Remaining>(() => remainingUntil(tet));
+  const router = useRouter();
+  // The first render (server and hydration) always shows the timer;
+  // the "Tết đã đến" branch is only switched on in the effect, so a
+  // stale cached page never causes a structural hydration mismatch.
+  const [remaining, setRemaining] = useState<Remaining>(() => ({
+    ...remainingUntil(tet),
+    passed: false,
+  }));
 
   useEffect(() => {
-    const timer = window.setInterval(() => {
-      setRemaining(remainingUntil(tet));
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [tet]);
+    const tetKey = `${tet.year}-${tet.month}-${tet.day}`;
+    const tick = () => {
+      const next = remainingUntil(tet);
+      setRemaining(next);
+      if (next.passed && !refreshedForTet.has(tetKey)) {
+        // The page (milestones, next Tết) was computed for this Tết;
+        // ask the server for the version pointing at the next one.
+        refreshedForTet.add(tetKey);
+        router.refresh();
+      }
+    };
+    const first = window.setTimeout(tick, 0);
+    const timer = window.setInterval(tick, 1000);
+    return () => {
+      window.clearTimeout(first);
+      window.clearInterval(timer);
+    };
+  }, [tet, router]);
 
   const units: Array<[number, string]> = [
     [remaining.days, "ngày"],

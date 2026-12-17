@@ -8,6 +8,7 @@ import { MoonPhase } from "./MoonPhase";
 import { ZodiacIcon } from "@/components/ui/ZodiacIcon";
 import { zodiacOf } from "@/lib/calendar/zodiac";
 import { ShareTodayButton } from "./ShareTodayButton";
+import { RefreshIfStale } from "./RefreshIfStale";
 
 export function dayQuality(detail: DayDetail): { label: string; className: string } {
   const { score } = scoreDay(detail, "viec-chung");
@@ -52,6 +53,7 @@ export function TodayHero({
         : `Ngày ${detail.lunar.day}`;
   return (
     <div>
+      <RefreshIfStale renderedToday={detail.solar} />
       <div className="grid gap-4 md:grid-cols-2">
         <Card className="double-frame pattern-band relative overflow-hidden p-5 pt-7 sm:p-6 sm:pt-8">
           <div aria-hidden="true" className="calendar-perforation absolute inset-x-4 top-1.5 h-2.5 opacity-80" />

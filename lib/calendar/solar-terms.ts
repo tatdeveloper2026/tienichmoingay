@@ -1,5 +1,15 @@
 import type { SolarDate } from "./types";
-import { addDays, diffDays } from "./lunar";
+import { jdFromDate, jdToDate } from "./jd";
+
+// Local date helpers via jd.ts (not ./lunar) so canchi.ts can import
+// this module without an import cycle.
+function addDays(solar: SolarDate, amount: number): SolarDate {
+  return jdToDate(jdFromDate(solar.day, solar.month, solar.year) + amount);
+}
+
+function diffDays(from: SolarDate, to: SolarDate): number {
+  return jdFromDate(to.day, to.month, to.year) - jdFromDate(from.day, from.month, from.year);
+}
 
 /**
  * 24 tiết khí from the Sun's apparent ecliptic longitude (Meeus,
@@ -42,6 +52,24 @@ export function solarTermOf(solar: SolarDate): string {
   const longitude = sunApparentLongitude(vietnamNoonUtc(solar));
   const index = Math.floor(longitude / 15) % 24;
   return SOLAR_TERMS[index] ?? "";
+}
+
+/**
+ * Branch index (0 = Tý … 11 = Hợi) of the tiết-khí month (tháng tiết)
+ * a date belongs to. Months start at the 12 "tiết" (jie) terms:
+ * Lập Xuân (315°) → Dần, Kinh Trập (345°) → Mão, Thanh Minh (15°) →
+ * Thìn, … Tiểu Hàn (285°) → Sửu. A date belongs to the new month when
+ * the term starts at any time during that Vietnam calendar day (same
+ * convention as solarTermsOfYear), so the longitude is taken at the
+ * end of the day (24:00 Vietnam = 17:00 UTC).
+ */
+export function tietMonthChiIndex(solar: SolarDate): number {
+  const endOfDay = new Date(
+    Date.UTC(solar.year, solar.month - 1, solar.day, 17, 0, 0) - 1,
+  );
+  const longitude = sunApparentLongitude(endOfDay);
+  const offset = Math.floor((((longitude - 315) % 360) + 360) % 360 / 30);
+  return (2 + offset) % 12;
 }
 
 export interface SolarTermDate {

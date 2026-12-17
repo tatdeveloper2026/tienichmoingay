@@ -9,21 +9,30 @@ const isProduction = process.env.NODE_ENV === "production";
  *   styles, so 'unsafe-inline' is required unless a nonce-based CSP is
  *   wired through middleware. No 'unsafe-eval' is allowed.
  * - Images/fonts are self-hosted (brand assets in public/, next/font).
- * - When AdSense is enabled, extend script-src / frame-src / img-src /
- *   connect-src with the Google ad domains listed in README.md, and
- *   consider moving to a nonce-based policy.
+ * - Setting NEXT_PUBLIC_ADSENSE_CLIENT (build time) widens script-src /
+ *   frame-src / img-src / connect-src for Google ad domains below.
+ *   Re-check against Google's current CSP guidance before enabling.
  */
+const adsEnabled = Boolean(process.env.NEXT_PUBLIC_ADSENSE_CLIENT);
+const AD_SCRIPT_SRC = adsEnabled
+  ? " https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net https://*.gstatic.com https://*.adtrafficquality.google"
+  : "";
+const AD_FRAME_SRC = adsEnabled
+  ? "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google"
+  : "frame-src 'self'";
+
 const contentSecurityPolicy = [
   "default-src 'self'",
   "base-uri 'self'",
   "object-src 'none'",
   "frame-ancestors 'none'",
   "form-action 'self' mailto:",
-  "script-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline'${AD_SCRIPT_SRC}`,
+  AD_FRAME_SRC,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  `img-src 'self' data: blob:${adsEnabled ? " https:" : ""}`,
   "font-src 'self'",
-  "connect-src 'self'",
+  `connect-src 'self'${AD_SCRIPT_SRC}`,
   "media-src 'self'",
   "worker-src 'self' blob:",
   ...(isProduction ? ["upgrade-insecure-requests"] : []),
@@ -55,7 +64,10 @@ const nextConfig: NextConfig = {
   // Canonical URL convention: no trailing slash except the homepage.
   trailingSlash: false,
   images: {
-    formats: ["image/avif", "image/webp"],
+    // /_next/image does not resize on Cloudflare Workers (it returned the
+    // full original for every width). Images in public/images are
+    // pre-resized (<= 1200px) instead.
+    unoptimized: true,
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

@@ -39,7 +39,7 @@ export function dayDetail(solar: SolarDate): DayDetail {
     monthCanChi: monthCanChi(lunar),
     dayCanChi: dayCanChi(solar),
     napAm: napAmOf(dayCanChi(solar)),
-    truc: trucOfDay(solar, lunar),
+    truc: trucOfDay(solar),
     solarTerm: solarTermOf(solar),
     hours,
     hoangDaoHours: hours.filter((h) => h.hoangDao),
@@ -71,6 +71,39 @@ export function nextTet(from: SolarDate = todayInVietnam()): {
     if (!passed) return { date: tet, lunarYear: year };
   }
   throw new Error("Cannot compute next Tết");
+}
+
+export interface TetMilestones {
+  /** 23 tháng Chạp (regular month 12) of the previous lunar year. */
+  ongTao: SolarDate;
+  /** Last day of the year before Tết (29 or 30 tháng Chạp). */
+  giaoThua: SolarDate;
+  /** Lunar day number of giao thừa: 29 or 30. */
+  giaoThuaLunarDay: number;
+  tet: SolarDate;
+  ramThangGieng: SolarDate;
+}
+
+/**
+ * Key dates around Tết of a lunar year, computed from the lunar
+ * calendar (tháng Chạp can have 29 or 30 days, so Ông Táo is not
+ * always Tết − 7).
+ */
+export function tetMilestones(lunarYear: number): TetMilestones {
+  const tet = lunarToSolar({ day: 1, month: 1, year: lunarYear, leap: false });
+  const ongTao = lunarToSolar({ day: 23, month: 12, year: lunarYear - 1, leap: false });
+  const ram = lunarToSolar({ day: 15, month: 1, year: lunarYear, leap: false });
+  if (!tet || !ongTao || !ram) {
+    throw new Error(`Cannot compute Tết milestones for lunar year ${lunarYear}`);
+  }
+  const giaoThua = addDays(tet, -1);
+  return {
+    ongTao,
+    giaoThua,
+    giaoThuaLunarDay: solarToLunar(giaoThua).day,
+    tet,
+    ramThangGieng: ram,
+  };
 }
 
 /** Upcoming rằm (15) and mùng 1 (1) milestones. */

@@ -19,7 +19,7 @@
     "dev": {
       "name": "tienichmoingay-dev",
       "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "tienichmoingay-dev" }],
-      "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "10de583d5f7649f19d207101ef524e6e" }],
+      "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "3b32d6b8e43349e183b630315be138bb" }],
       "vars": { "APP_ENV": "dev" },
       "routes": []
     }

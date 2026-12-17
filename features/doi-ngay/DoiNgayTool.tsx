@@ -4,6 +4,10 @@ import { ToolIcon } from "@/components/ui/ToolIcon";
 
 import { useMemo, useState } from "react";
 import type { SolarDate } from "@/lib/calendar/types";
+import {
+  sameSolarDate,
+  useVietnamToday,
+} from "@/lib/calendar/use-vietnam-today";
 import { calendarService } from "@/lib/services/calendar-service";
 import { dayDetail } from "@/lib/calendar/detail";
 import { formatLunarLong, formatSolar, toIsoDate } from "@/lib/calendar/format";
@@ -24,19 +28,51 @@ import { DayDetailCard } from "@/features/lunar-calendar/DayDetailCard";
 
 type Mode = "am-sang-duong" | "duong-sang-am";
 
-export function DoiNgayTool({ today }: { today: SolarDate }) {
+export function DoiNgayTool({ today: serverToday }: { today: SolarDate }) {
+  // Server value may be stale (ISR cache, UTC server); corrected after
+  // hydration.
+  const today = useVietnamToday(serverToday);
   const [mode, setMode] = useState<Mode>("am-sang-duong");
-  const todayLunar = useMemo(() => calendarService.solarToLunar(today), [today]);
-  const [lunarDay, setLunarDay] = useState(todayLunar.day);
-  const [lunarMonth, setLunarMonth] = useState(todayLunar.month);
-  const [lunarYear, setLunarYear] = useState(todayLunar.year);
-  const [lunarLeap, setLunarLeap] = useState(todayLunar.leap);
-  const [solarInput, setSolarInput] = useState(toIsoDate(today));
-  const [result, setResult] = useState<SolarDate | null>(today);
+  const serverLunar = useMemo(
+    () => calendarService.solarToLunar(serverToday),
+    [serverToday],
+  );
+  const [lunarDay, setLunarDay] = useState(serverLunar.day);
+  const [lunarMonth, setLunarMonth] = useState(serverLunar.month);
+  const [lunarYear, setLunarYear] = useState(serverLunar.year);
+  const [lunarLeap, setLunarLeap] = useState(serverLunar.leap);
+  const [solarInput, setSolarInput] = useState(toIsoDate(serverToday));
+  const [result, setResult] = useState<SolarDate | null>(serverToday);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [syncedToday, setSyncedToday] = useState<SolarDate>(serverToday);
+  if (!sameSolarDate(syncedToday, today)) {
+    // Move the defaults to the real today while still untouched.
+    const previousLunar = calendarService.solarToLunar(syncedToday);
+    const todayLunar = calendarService.solarToLunar(today);
+    setSyncedToday(today);
+    if (
+      lunarDay === previousLunar.day &&
+      lunarMonth === previousLunar.month &&
+      lunarYear === previousLunar.year &&
+      lunarLeap === previousLunar.leap
+    ) {
+      setLunarDay(todayLunar.day);
+      setLunarMonth(todayLunar.month);
+      setLunarYear(todayLunar.year);
+      setLunarLeap(todayLunar.leap);
+    }
+    if (solarInput === toIsoDate(syncedToday)) setSolarInput(toIsoDate(today));
+    if (result && sameSolarDate(result, syncedToday)) setResult(today);
+  }
 
-  const leapMonth = calendarService.leapMonthOfYear(lunarYear);
+  // Only look up the leap month once the year is a complete 4-digit year
+  // in range — avoids "Năm 20 không có tháng nhuận" while typing.
+  const lunarYearComplete =
+    Number.isInteger(lunarYear) && lunarYear >= 1900 && lunarYear <= 2100;
+  const leapMonth = lunarYearComplete
+    ? calendarService.leapMonthOfYear(lunarYear)
+    : null;
 
   function convert() {
     setCopied(false);
@@ -183,9 +219,11 @@ export function DoiNgayTool({ today }: { today: SolarDate }) {
               </label>
             </div>
             <p className="text-sm text-muted sm:col-span-4">
-              {leapMonth
-                ? `Năm ${lunarYear} nhuận tháng ${leapMonth}.`
-                : `Năm ${lunarYear} không có tháng nhuận.`}
+              {!lunarYearComplete
+                ? "Nhập năm âm lịch từ 1900 đến 2100."
+                : leapMonth
+                  ? `Năm ${lunarYear} nhuận tháng ${leapMonth}.`
+                  : `Năm ${lunarYear} không có tháng nhuận.`}
             </p>
           </div>
         ) : (

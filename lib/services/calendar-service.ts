@@ -9,7 +9,9 @@ import type {
 import {
   dayDetail,
   nextTet,
+  tetMilestones,
   todayDetail,
+  type TetMilestones,
   upcomingGoodDays,
   upcomingRamMung1,
 } from "@/lib/calendar/detail";
@@ -56,6 +58,9 @@ export const calendarService = {
   },
   nextTet(from?: SolarDate): { date: SolarDate; lunarYear: number } {
     return nextTet(from);
+  },
+  tetMilestones(lunarYear: number): TetMilestones {
+    return tetMilestones(lunarYear);
   },
   upcomingRamMung1(count = 12): DayDetail[] {
     return upcomingRamMung1(todayInVietnam(), count);

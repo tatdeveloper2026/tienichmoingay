@@ -6,6 +6,7 @@ import { formatSolar } from "@/lib/calendar/format";
 import { yearCanChi } from "@/lib/calendar/canchi";
 import { ToolIcon } from "@/components/ui/ToolIcon";
 import { MoonMark } from "@/components/layout/Sections";
+import { RefreshIfStale } from "./RefreshIfStale";
 
 interface UpcomingItem {
   icon: string;
@@ -59,6 +60,7 @@ export function UpcomingStrip() {
 
   return (
     <section aria-labelledby="sap-toi" className="band-vermilion double-frame-dark mt-10 rounded-[1.6rem] p-5 text-ivory sm:p-7">
+      <RefreshIfStale renderedToday={today} />
       <p className="flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-gold uppercase">
         <MoonMark className="h-4 w-4" /> Mốc gần nhất
       </p>

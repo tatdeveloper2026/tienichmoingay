@@ -13,7 +13,7 @@ interface Env {
   [key: string]: unknown;
 }
 
-export default {
+const worker = {
   async fetch(request: Request, env: Env, ctx: unknown): Promise<Response> {
     const url = new URL(request.url);
     if (url.hostname === `www.${PROD_HOST}` || (url.hostname === PROD_HOST && url.protocol === "http:")) {
@@ -28,3 +28,5 @@ export default {
     return out;
   },
 };
+
+export default worker;
