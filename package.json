@@ -1,1 +1,40 @@
-{"dependencies":{"lucide-react":"^1.92.0","next":"16.5.1","react":"19.3.1","react-dom":"19.3.1","zod":"^4.6.7"},"devDependencies":{"@tailwindcss/postcss":"^4.3.5","@types/node":"^24.0.0","@types/react":"^19.0.0","@types/react-dom":"^19.0.0","eslint":"^9.0.0","eslint-config-next":"16.5.1","tailwindcss":"^4.3.5","typescript":"^5.0.0","vitest":"^4.0.0"},"engines":{"node":">=20.9.0"},"name":"tienichmoingay","private":true,"scripts":{"build":"next build","dev":"next dev","lint":"eslint .","start":"next start","test":"vitest run","typecheck":"tsc --noEmit"},"version":"1.0.0"}
+{
+  "dependencies": {
+    "@opennextjs/cloudflare": "^1.21.1",
+    "lucide-react": "^1.92.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "16.5.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.0.0",
+    "vitest": "^4.0.0",
+    "wrangler": "^4.173.1"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "name": "tienichmoingay",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "lint": "eslint .",
+    "start": "next start",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "cf:build": "opennextjs-cloudflare build",
+    "deploy:dev": "opennextjs-cloudflare build && wrangler deploy --env dev",
+    "deploy": "opennextjs-cloudflare build && wrangler deploy",
+    "preview": "opennextjs-cloudflare build && wrangler dev"
+  },
+  "version": "1.0.0"
+}
