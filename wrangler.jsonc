@@ -4,7 +4,7 @@
   "name": "tienichmoingay",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS", "html_handling": "none" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "tienichmoingay" }],
   // Cache ISR (trang "hôm nay" revalidate 30 phút) — KV free 1.000 lượt ghi/ngày
   "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "10de583d5f7649f19d207101ef524e6e" }],
