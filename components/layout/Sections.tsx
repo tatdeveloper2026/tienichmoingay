@@ -68,7 +68,7 @@ export function PageHero({
 }: {
   eyebrow: string;
   title: string;
-  subtitle: string;
+  subtitle: ReactNode;
   children?: ReactNode;
 }) {
   return (
@@ -185,7 +185,10 @@ export function SeoContent({
 
 export interface FaqItem {
   question: string;
+  /** Plain text, also used for FAQ JSON-LD. */
   answer: string;
+  /** Optional visible override (e.g. client-corrected "today" text). */
+  answerNode?: ReactNode;
 }
 
 export function FaqSection({ faqs }: { faqs: FaqItem[] }) {
@@ -202,7 +205,7 @@ export function FaqSection({ faqs }: { faqs: FaqItem[] }) {
               {faq.question}
               <span aria-hidden="true" className="text-gold">+</span>
             </summary>
-            <p className="mt-3 max-w-3xl leading-7 text-muted">{faq.answer}</p>
+            <p className="mt-3 max-w-3xl leading-7 text-muted">{faq.answerNode ?? faq.answer}</p>
           </details>
         ))}
       </div>

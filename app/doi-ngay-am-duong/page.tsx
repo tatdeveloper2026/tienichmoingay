@@ -8,10 +8,14 @@ import { calendarService } from "@/lib/services/calendar-service";
 import { faqJsonLd, webPageJsonLd } from "@/lib/seo/jsonld";
 import { ROUTES, buildMetadata } from "@/lib/seo/site";
 import { DOI_NGAY_FAQ, DOI_NGAY_SEO } from "@/lib/seo/content";
-import { formatLunarLong, formatSolar } from "@/lib/calendar/format";
+import { formatSolar } from "@/lib/calendar/format";
 import { Card } from "@/components/ui/primitives";
+import { TodayText } from "@/features/lunar-calendar/TodayText";
 
-export const revalidate = 3600;
+// "Today" text and tool state are recomputed on the client from the real
+// Vietnam date (TodayText, useVietnamToday), so a stale ISR page stays
+// correct. 6h keeps KV writes low.
+export const revalidate = 21600;
 export const metadata: Metadata = buildMetadata(ROUTES.doiNgay!);
 
 export default function DoiNgayPage() {
@@ -23,10 +27,10 @@ export default function DoiNgayPage() {
       <JsonLd data={webPageJsonLd({ path: "/doi-ngay-am-duong", name: ROUTES.doiNgay!.title, description: ROUTES.doiNgay!.description, breadcrumbs: homeBreadcrumb("Đổi Ngày Âm Dương", "/doi-ngay-am-duong"), application: true })} />
       <JsonLd data={faqJsonLd(DOI_NGAY_FAQ)} />
       <Breadcrumb items={homeBreadcrumb("Đổi Ngày Âm Dương", "/doi-ngay-am-duong")} />
-      <PageHero eyebrow="Tiện ích lịch" title="Đổi Ngày Âm Dương" subtitle={`Đổi ngày âm sang dương và dương sang âm chính xác, có xử lý tháng nhuận. Hôm nay ${formatSolar(today)} dương lịch là ${formatLunarLong(detail.lunar)}.`} />
+      <PageHero eyebrow="Tiện ích lịch" title="Đổi Ngày Âm Dương" subtitle={<TodayText kind="doiNgaySubtitle" serverToday={today} />} />
       <DoiNgayTool today={today} />
-      <div className="my-10"><AdSlot slot="doi-ngay-after-tool" variant="in-content" /></div>
-      <section aria-labelledby="doi-ngay-table">
+      <AdSlot slot="doi-ngay-after-tool" variant="in-content" className="mt-10" />
+      <section aria-labelledby="doi-ngay-table" className="mt-10">
         <SectionHeading id="doi-ngay-table">Bảng mùng 1 — rằm năm {detail.lunar.year}</SectionHeading>
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {yearInfo.months.map((month) => (

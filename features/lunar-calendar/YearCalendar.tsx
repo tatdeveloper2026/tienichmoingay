@@ -14,6 +14,7 @@ import { yearParamSchema } from "@/lib/validation/schemas";
 import { Button, Card, Select } from "@/components/ui/primitives";
 import { DayDetailCard } from "./DayDetailCard";
 import { cn } from "@/components/ui/primitives";
+import { sameSolarDate, useVietnamToday } from "@/lib/calendar/use-vietnam-today";
 
 const YEARS = Array.from({ length: 201 }, (_, i) => 1900 + i);
 const HEADINGS = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"] as const;
@@ -67,11 +68,6 @@ function MiniMonth({
               type="button"
               onClick={() => onSelect(cell.solar)}
               aria-pressed={isSelected}
-              aria-label={calendarCellAriaLabel(
-                cell,
-                formatSolar(cell.solar),
-                cell.isToday ? ["hôm nay"] : [],
-              )}
               title={`${formatSolar(cell.solar)} · âm ${cell.lunar.day}/${cell.lunar.month} · ${cell.dayCanChiLabel}${cell.eventLabel ? ` · ${cell.eventLabel}` : ""} · ${DAY_QUALITY_LABELS[cell.quality]}`}
               className={cn(
                 "flex min-h-14 min-w-0 flex-col rounded-lg border border-transparent px-0.5 py-1 text-left xl:min-h-16",
@@ -84,6 +80,16 @@ function MiniMonth({
                 cell.isRam && !isSelected && !cell.isToday && "bg-primary/10",
               )}
             >
+              <span className="sr-only">
+                {calendarCellAriaLabel(
+                  cell,
+                  formatSolar(cell.solar),
+                  cell.isToday ? ["hôm nay"] : [],
+                )}
+              </span>
+              {/* Compact visual text; the sr-only description above is the
+                  accessible name (avoids label/content-name mismatch). */}
+              <span aria-hidden="true" className="contents">
               <span className="flex w-full items-start justify-between gap-0.5">
                 <span
                   className={cn(
@@ -135,6 +141,7 @@ function MiniMonth({
               >
                 {cell.eventFullLabel ?? "\u00a0"}
               </span>
+              </span>
             </button>
           );
         })}
@@ -145,13 +152,22 @@ function MiniMonth({
 
 export function YearCalendar({
   initialYear,
-  today,
+  today: serverToday,
 }: {
   initialYear: number;
   today: SolarDate;
 }) {
+  // Server `today` may be stale (ISR cache): switch to the real Vietnam
+  // date after hydration and follow it while the user hasn't navigated.
+  const today = useVietnamToday(serverToday);
   const [year, setYear] = useState(initialYear);
   const [selected, setSelected] = useState<SolarDate>(today);
+  const [syncedToday, setSyncedToday] = useState<SolarDate>(today);
+  if (!sameSolarDate(syncedToday, today)) {
+    if (sameSolarDate(selected, syncedToday)) setSelected(today);
+    if (year === syncedToday.year) setYear(today.year);
+    setSyncedToday(today);
+  }
   const [error, setError] = useState<string | null>(null);
 
   function changeYear(nextYear: number) {

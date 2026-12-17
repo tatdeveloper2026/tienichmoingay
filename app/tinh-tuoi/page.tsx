@@ -14,13 +14,16 @@ import { calendarService } from "@/lib/services/calendar-service";
 import { TINH_TUOI_FAQ, TINH_TUOI_SEO } from "@/lib/seo/content";
 import { faqJsonLd, webPageJsonLd } from "@/lib/seo/jsonld";
 import { ROUTES, buildMetadata } from "@/lib/seo/site";
+import { TodayText } from "@/features/lunar-calendar/TodayText";
 
-export const revalidate = 3600;
+// "Today" text and tool state are recomputed on the client from the real
+// Vietnam date (TodayText, useVietnamToday), so a stale ISR page stays
+// correct. 6h keeps KV writes low.
+export const revalidate = 21600;
 export const metadata: Metadata = buildMetadata(ROUTES.tinhTuoi!);
 
 export default function TinhTuoiPage() {
   const today = calendarService.today();
-  const detail = calendarService.todayDetail();
   return (
     <>
       <JsonLd
@@ -37,12 +40,10 @@ export default function TinhTuoiPage() {
       <PageHero
         eyebrow="Tiện ích ngày tháng"
         title="Tính Tuổi"
-        subtitle={`Tính tuổi dương, tuổi mụ, Can Chi và mệnh nạp âm theo ngày sinh. Năm âm lịch hiện tại là ${detail.yearCanChi.label}, người sinh năm nay thuộc mệnh tham khảo theo bảng 60 hoa giáp.`}
+        subtitle={<TodayText kind="tinhTuoiSubtitle" serverToday={today} />}
       />
       <TinhTuoiTool today={today} />
-      <div className="my-10">
-        <AdSlot slot="tinh-tuoi-in-content" variant="in-content" />
-      </div>
+      <AdSlot slot="tinh-tuoi-in-content" variant="in-content" className="mt-10" />
       <RelatedTools currentPath="/tinh-tuoi" />
       <SeoContent
         title="Cách tính tuổi dương, tuổi mụ và Can Chi năm sinh"
@@ -50,9 +51,7 @@ export default function TinhTuoiPage() {
         blocks={TINH_TUOI_SEO}
       />
       <FaqSection faqs={TINH_TUOI_FAQ} />
-      <div className="mt-10">
-        <AdSlot slot="tinh-tuoi-bottom" variant="bottom" />
-      </div>
+      <AdSlot slot="tinh-tuoi-bottom" variant="bottom" className="mt-10" />
       <Disclaimer />
     </>
   );

@@ -158,10 +158,11 @@ export function DoiNgayTool({ today: serverToday }: { today: SolarDate }) {
   return (
     <div className="space-y-5">
       <Card className="p-5 sm:p-6">
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Chiều đổi ngày">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Chiều đổi ngày">
           <Button
             type="button"
             variant={mode === "am-sang-duong" ? "primary" : "secondary"}
+            aria-pressed={mode === "am-sang-duong"}
             onClick={() => setMode("am-sang-duong")}
           >
             Âm → Dương
@@ -169,6 +170,7 @@ export function DoiNgayTool({ today: serverToday }: { today: SolarDate }) {
           <Button
             type="button"
             variant={mode === "duong-sang-am" ? "primary" : "secondary"}
+            aria-pressed={mode === "duong-sang-am"}
             onClick={() => setMode("duong-sang-am")}
           >
             Dương → Âm
@@ -263,9 +265,11 @@ export function DoiNgayTool({ today: serverToday }: { today: SolarDate }) {
       </Card>
 
       {detail ? (
-        <div aria-live="polite">
+        <section aria-live="polite" aria-labelledby="doi-ngay-result">
+          {/* Keeps heading order h1 → h2 → h3 (DayDetailCard uses h3). */}
+          <h2 id="doi-ngay-result" className="sr-only">Kết quả đổi ngày</h2>
           <DayDetailCard detail={detail} />
-        </div>
+        </section>
       ) : (
         <StateBlock
           kind="empty"

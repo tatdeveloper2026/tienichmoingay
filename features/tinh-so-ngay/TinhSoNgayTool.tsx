@@ -17,6 +17,7 @@ import {
   Label,
   StateBlock,
 } from "@/components/ui/primitives";
+import { sameSolarDate, useVietnamToday } from "@/lib/calendar/use-vietnam-today";
 
 function workdaysBetween(from: SolarDate, to: SolarDate, inclusive: boolean): number {
   const total = diffDays(from, to);
@@ -30,10 +31,19 @@ function workdaysBetween(from: SolarDate, to: SolarDate, inclusive: boolean): nu
   return count;
 }
 
-export function TinhSoNgayTool({ today }: { today: SolarDate }) {
+export function TinhSoNgayTool({ today: serverToday }: { today: SolarDate }) {
+  // Server `today` may be stale (ISR cache): use the real Vietnam date
+  // after hydration and move untouched default inputs along with it.
+  const today = useVietnamToday(serverToday);
   const tet = useMemo(() => calendarService.nextTet(today), [today]);
   const [fromInput, setFromInput] = useState(toIsoDate(today));
   const [toInput, setToInput] = useState(toIsoDate(tet.date));
+  const [synced, setSynced] = useState({ today, tet: tet.date });
+  if (!sameSolarDate(synced.today, today)) {
+    if (fromInput === toIsoDate(synced.today)) setFromInput(toIsoDate(today));
+    if (toInput === toIsoDate(synced.tet)) setToInput(toIsoDate(tet.date));
+    setSynced({ today, tet: tet.date });
+  }
   const [inclusive, setInclusive] = useState(false);
   const [offset, setOffset] = useState(30);
   const [error, setError] = useState<string | null>(null);

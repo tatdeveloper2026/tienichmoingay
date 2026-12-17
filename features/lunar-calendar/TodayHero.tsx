@@ -1,14 +1,17 @@
+"use client";
+
 import Link from "next/link";
+import { useMemo } from "react";
 import type { DayDetail } from "@/lib/calendar/types";
 import { formatSolarLong } from "@/lib/calendar/format";
-import { scoreDay } from "@/lib/calendar/detail";
+import { dayDetail, scoreDay } from "@/lib/calendar/detail";
 import { Badge, Card, buttonLinkClass } from "@/components/ui/primitives";
 import { ToolIcon } from "@/components/ui/ToolIcon";
 import { MoonPhase } from "./MoonPhase";
 import { ZodiacIcon } from "@/components/ui/ZodiacIcon";
 import { zodiacOf } from "@/lib/calendar/zodiac";
 import { ShareTodayButton } from "./ShareTodayButton";
-import { RefreshIfStale } from "./RefreshIfStale";
+import { sameSolarDate, useVietnamToday } from "@/lib/calendar/use-vietnam-today";
 
 export function dayQuality(detail: DayDetail): { label: string; className: string } {
   const { score } = scoreDay(detail, "viec-chung");
@@ -36,14 +39,23 @@ export function dayQuality(detail: DayDetail): { label: string; className: strin
 /**
  * Compact "today" block. `variant="home"` points people at exploring
  * tools; `variant="lich-am"` points at the month calendar below.
+ *
+ * Renders the server-computed day first (SEO HTML, no hydration
+ * mismatch), then recomputes for the real Vietnam date on the client —
+ * ISR may serve a page rendered on the previous day.
  */
 export function TodayHero({
-  detail,
+  detail: serverDetail,
   variant = "lich-am",
 }: {
   detail: DayDetail;
   variant?: "home" | "lich-am";
 }) {
+  const today = useVietnamToday(serverDetail.solar);
+  const detail = useMemo(
+    () => (sameSolarDate(today, serverDetail.solar) ? serverDetail : dayDetail(today)),
+    [today, serverDetail],
+  );
   const quality = dayQuality(detail);
   const lunarDayLabel =
     detail.lunar.day === 1
@@ -53,7 +65,6 @@ export function TodayHero({
         : `Ngày ${detail.lunar.day}`;
   return (
     <div>
-      <RefreshIfStale renderedToday={detail.solar} />
       <div className="grid gap-4 md:grid-cols-2">
         <Card className="double-frame pattern-band relative overflow-hidden p-5 pt-7 sm:p-6 sm:pt-8">
           <div aria-hidden="true" className="calendar-perforation absolute inset-x-4 top-1.5 h-2.5 opacity-80" />

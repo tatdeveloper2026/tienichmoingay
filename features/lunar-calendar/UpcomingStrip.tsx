@@ -1,12 +1,16 @@
+"use client";
+
 import Link from "next/link";
-import { calendarService } from "@/lib/services/calendar-service";
+import { useMemo } from "react";
+import type { SolarDate } from "@/lib/calendar/types";
 import { holidayService } from "@/lib/services/holiday-service";
+import { nextTet, upcomingRamMung1 } from "@/lib/calendar/detail";
 import { diffDays } from "@/lib/calendar/lunar";
 import { formatSolar } from "@/lib/calendar/format";
 import { yearCanChi } from "@/lib/calendar/canchi";
 import { ToolIcon } from "@/components/ui/ToolIcon";
 import { MoonMark } from "@/components/layout/Sections";
-import { RefreshIfStale } from "./RefreshIfStale";
+import { useVietnamToday } from "@/lib/calendar/use-vietnam-today";
 
 interface UpcomingItem {
   icon: string;
@@ -22,13 +26,11 @@ function daysLabel(daysUntil: number): string {
   return `Còn ${daysUntil} ngày`;
 }
 
-/** "Sắp tới có gì" — next rằm/mùng 1, next fixed holiday and Tết,
- * all computed from the real calendar, shown on the homepage. */
-export function UpcomingStrip() {
-  const today = calendarService.today();
-  const [nextRamMung1] = calendarService.upcomingRamMung1(1);
+/** Pure: next rằm/mùng 1, next fixed holiday and Tết from `today`. */
+export function upcomingItems(today: SolarDate): UpcomingItem[] {
+  const [nextRamMung1] = upcomingRamMung1(today, 1);
   const nextHoliday = holidayService.nextHoliday(today);
-  const tet = calendarService.nextTet(today);
+  const tet = nextTet(today);
 
   const items: UpcomingItem[] = [];
   if (nextRamMung1) {
@@ -57,10 +59,17 @@ export function UpcomingStrip() {
     daysUntil: diffDays(today, tet.date),
     href: "/dem-nguoc-tet",
   });
+  return items;
+}
+
+/** "Sắp tới có gì" — shown on the homepage. Server date first, then
+ * recomputed from the real Vietnam date (ISR pages can be stale). */
+export function UpcomingStrip({ serverToday }: { serverToday: SolarDate }) {
+  const today = useVietnamToday(serverToday);
+  const items = useMemo(() => upcomingItems(today), [today]);
 
   return (
     <section aria-labelledby="sap-toi" className="band-vermilion double-frame-dark mt-10 rounded-[1.6rem] p-5 text-ivory sm:p-7">
-      <RefreshIfStale renderedToday={today} />
       <p className="flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-gold uppercase">
         <MoonMark className="h-4 w-4" /> Mốc gần nhất
       </p>

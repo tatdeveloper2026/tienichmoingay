@@ -75,7 +75,8 @@ export function Badge({
   tone?: "gold" | "red" | "neutral";
 }) {
   const tones = {
-    gold: "bg-gold/15 text-[#8a6d2f] border-gold/40",
+    // #6f551f: ≥ 4.5:1 on the tinted badge background (was #8a6d2f, 4.3:1).
+    gold: "bg-gold/15 text-[#6f551f] border-gold/40",
     red: "bg-primary/10 text-primary border-primary/30",
     neutral: "bg-ivory text-muted border-line",
   } as const;

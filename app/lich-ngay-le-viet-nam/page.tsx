@@ -13,15 +13,17 @@ import { HolidayTool } from "@/features/lich-ngay-le/HolidayTool";
 import { VietLandscape } from "@/components/ui/VietLandscape";
 import { PhotoFigure } from "@/components/ui/PhotoFigure";
 import { PHOTOS } from "@/lib/photos";
-import { formatSolar } from "@/lib/calendar/format";
 import { calendarService } from "@/lib/services/calendar-service";
 import { holidayService } from "@/lib/services/holiday-service";
 import { NGAY_LE_FAQ, NGAY_LE_SEO } from "@/lib/seo/content";
 import { faqJsonLd, webPageJsonLd } from "@/lib/seo/jsonld";
 import { ROUTES, buildMetadata } from "@/lib/seo/site";
+import { TodayText } from "@/features/lunar-calendar/TodayText";
 
-// Depends on "today" for the countdown: ISR every hour.
-export const revalidate = 3600;
+// "Today" text and tool state are recomputed on the client from the real
+// Vietnam date (TodayText, useVietnamToday), so a stale ISR page stays
+// correct. 6h keeps KV writes low.
+export const revalidate = 21600;
 export const metadata: Metadata = buildMetadata(ROUTES.lichNgayLe!);
 
 export default function LichNgayLePage() {
@@ -44,7 +46,7 @@ export default function LichNgayLePage() {
       <PageHero
         eyebrow="Tiện ích ngày tháng"
         title="Lịch Ngày Lễ Việt Nam"
-        subtitle={`Ngày lễ dương lịch và âm lịch năm ${today.year}, quy đổi bằng thuật toán lịch âm thật. Lễ sắp tới: ${nextHoliday.def.name} vào ${formatSolar(nextHoliday.solar)}.`}
+        subtitle={<TodayText kind="holidaySubtitle" serverToday={today} />}
       />
       <HolidayTool
         today={today}
@@ -67,9 +69,7 @@ export default function LichNgayLePage() {
           sizes="(max-width: 640px) 100vw, 40vw"
         />
       </div>
-      <div className="my-10">
-        <AdSlot slot="ngay-le-in-content" variant="in-content" />
-      </div>
+      <AdSlot slot="ngay-le-in-content" variant="in-content" className="mt-10" />
       <RelatedTools currentPath="/lich-ngay-le-viet-nam" />
       <SeoContent
         title="Ngày lễ Việt Nam — âm lịch và dương lịch"
@@ -77,9 +77,7 @@ export default function LichNgayLePage() {
         blocks={NGAY_LE_SEO}
       />
       <FaqSection faqs={NGAY_LE_FAQ} />
-      <div className="mt-10">
-        <AdSlot slot="ngay-le-bottom" variant="bottom" />
-      </div>
+      <AdSlot slot="ngay-le-bottom" variant="bottom" className="mt-10" />
       <Disclaimer />
     </>
   );

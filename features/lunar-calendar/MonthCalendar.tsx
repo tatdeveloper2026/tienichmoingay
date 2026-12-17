@@ -120,8 +120,9 @@ export function MonthCalendar({
           <h3 className="mr-auto font-serif text-xl font-bold text-night">
             Tháng {view.month} năm {view.year}
           </h3>
-          <Button type="button" variant="secondary" onClick={() => moveMonth(-1)} aria-label="Tháng trước">
-            ←
+          <Button type="button" variant="secondary" onClick={() => moveMonth(-1)}>
+            <span aria-hidden="true">←</span>
+            <span className="sr-only">Tháng trước</span>
           </Button>
           <Button
             type="button"
@@ -133,8 +134,9 @@ export function MonthCalendar({
           >
             Hôm nay
           </Button>
-          <Button type="button" variant="secondary" onClick={() => moveMonth(1)} aria-label="Tháng sau">
-            →
+          <Button type="button" variant="secondary" onClick={() => moveMonth(1)}>
+            <span aria-hidden="true">→</span>
+            <span className="sr-only">Tháng sau</span>
           </Button>
           <label className="sr-only" htmlFor="calendar-month">Chọn tháng</label>
           <Select
@@ -182,11 +184,6 @@ export function MonthCalendar({
                 type="button"
                 onClick={() => setSelected(cell.solar)}
                 aria-pressed={isSelected}
-                aria-label={calendarCellAriaLabel(
-                  cell,
-                  formatSolar(cell.solar),
-                  cell.isToday ? ["hôm nay"] : [],
-                )}
                 title={`${formatSolar(cell.solar)} · âm ${cell.lunar.day}/${cell.lunar.month} · ${cell.dayCanChiLabel}${cell.eventLabel ? ` · ${cell.eventLabel}` : ""} · ${DAY_QUALITY_LABELS[cell.quality]}`}
                 className={cn(
                   "flex min-h-24 min-w-0 flex-col rounded-xl border px-1 py-1 text-left transition-colors sm:min-h-24 sm:px-1.5 sm:py-1.5",
@@ -199,7 +196,17 @@ export function MonthCalendar({
                   cell.isRam && !isSelected && !cell.isToday && "bg-primary/10 ring-1 ring-primary/50 ring-inset",
                 )}
               >
-                <span className="flex w-full items-start justify-between gap-0.5">
+                {/* Accessible name = full description below; the compact
+                    visual text is hidden from AT (no aria-label, so no
+                    label/content-name mismatch). */}
+                <span className="sr-only">
+                  {calendarCellAriaLabel(
+                    cell,
+                    formatSolar(cell.solar),
+                    cell.isToday ? ["hôm nay"] : [],
+                  )}
+                </span>
+                <span aria-hidden="true" className="flex w-full items-start justify-between gap-0.5">
                   <span
                     className={cn(
                       "font-serif text-base leading-5 font-bold sm:text-xl sm:leading-6",
@@ -222,6 +229,7 @@ export function MonthCalendar({
                   ) : null}
                 </span>
                 <span
+                  aria-hidden="true"
                   className={cn(
                     "w-full text-right text-[10px] leading-3 font-semibold sm:text-[11px] sm:leading-4",
                     isSelected
@@ -236,6 +244,7 @@ export function MonthCalendar({
                     : cell.lunar.day}
                 </span>
                 <span
+                  aria-hidden="true"
                   className={cn(
                     "w-full text-center text-[9px] leading-3 sm:text-[11px] sm:leading-4",
                     isSelected ? "text-white/85" : "text-muted",
@@ -245,6 +254,7 @@ export function MonthCalendar({
                   <span className="block sm:inline">{cell.dayCanChiLabel.split(" ")[1]}</span>
                 </span>
                 <span
+                  aria-hidden="true"
                   className={cn(
                     "mt-auto line-clamp-3 w-full text-center text-[8.5px] leading-[10px] sm:line-clamp-3 font-semibold break-words sm:text-[10px] sm:leading-3.5",
                     isSelected ? "text-ivory" : "text-primary",

@@ -1,9 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { GoodDayPurpose } from "@/lib/calendar/types";
-import { PURPOSE_LABELS } from "@/lib/calendar/detail";
-import { calendarService } from "@/lib/services/calendar-service";
+import type { GoodDayPurpose, SolarDate } from "@/lib/calendar/types";
+import { PURPOSE_LABELS, upcomingGoodDays } from "@/lib/calendar/detail";
+import { useVietnamToday } from "@/lib/calendar/use-vietnam-today";
 import { formatLunar, formatSolar } from "@/lib/calendar/format";
 import { goodDayPurposeSchema, goodDayRangeSchema } from "@/lib/validation/schemas";
 import { Badge, Button, Card, Select, StateBlock } from "@/components/ui/primitives";
@@ -11,15 +11,17 @@ import { Badge, Button, Card, Select, StateBlock } from "@/components/ui/primiti
 const PURPOSES = Object.keys(PURPOSE_LABELS) as GoodDayPurpose[];
 const RANGES = [30, 60, 90] as const;
 
-export function NgayTotTool() {
+export function NgayTotTool({ today: serverToday }: { today: SolarDate }) {
+  // Server date during SSR/hydration (no mismatch), real Vietnam date after.
+  const today = useVietnamToday(serverToday);
   const [purpose, setPurpose] = useState<GoodDayPurpose>("cuoi-hoi");
   const [range, setRange] = useState<(typeof RANGES)[number]>(60);
   const [sortByScore, setSortByScore] = useState(false);
 
   const results = useMemo(() => {
-    const days = calendarService.upcomingGoodDays(purpose, range);
+    const days = upcomingGoodDays(purpose, range, today);
     return sortByScore ? [...days].sort((a, b) => b.score - a.score) : days;
-  }, [purpose, range, sortByScore]);
+  }, [purpose, range, sortByScore, today]);
 
   return (
     <div className="space-y-5">

@@ -18,22 +18,26 @@ import { calendarService } from "@/lib/services/calendar-service";
 import { faqJsonLd, webPageJsonLd } from "@/lib/seo/jsonld";
 import { ROUTES, buildMetadata } from "@/lib/seo/site";
 import { LICH_AM_FAQ, LICH_AM_SEO } from "@/lib/seo/content";
-import { formatLunarLong } from "@/lib/calendar/format";
+import { TodayText } from "@/features/lunar-calendar/TodayText";
+import { TODAY_TEXT } from "@/lib/seo/today-text";
 
-// "Today" content: ISR refresh every 30 minutes so the server HTML
-// always carries the current Vietnam date without per-request cost.
-export const revalidate = 1800;
+// "Today" bits (TodayHero, UpcomingStrip, TodayText, MonthCalendar) are
+// recomputed on the client from the real Vietnam date, so a stale ISR
+// page is still correct; the server HTML only needs to be roughly
+// current for SEO. 3h keeps KV writes low.
+export const revalidate = 10800;
 
 export const metadata: Metadata = buildMetadata(ROUTES.home!);
 
 export default function HomePage() {
   const today = calendarService.today();
-  const detail = calendarService.todayDetail();
+  const detail = calendarService.dayDetail(today);
   const faqs = LICH_AM_FAQ.map((faq) =>
     faq.question.startsWith("Lịch âm hôm nay")
       ? {
           ...faq,
-          answer: `Hôm nay là ${formatLunarLong(detail.lunar)}, năm ${detail.yearCanChi.label}, ngày ${detail.dayCanChi.label}, tiết khí ${detail.solarTerm} (múi giờ Việt Nam UTC+7).`,
+          answer: TODAY_TEXT.homeFaqToday(today),
+          answerNode: <TodayText kind="homeFaqToday" serverToday={today} />,
         }
       : faq,
   );
@@ -57,7 +61,7 @@ export default function HomePage() {
       />
       <TodayHero detail={detail} variant="home" />
 
-      <UpcomingStrip />
+      <UpcomingStrip serverToday={today} />
 
       <div className="mt-10 grid gap-4 sm:grid-cols-5">
         <figure className="double-frame overflow-hidden rounded-[1.6rem] sm:col-span-3">
@@ -78,7 +82,7 @@ export default function HomePage() {
 
       <section aria-labelledby="home-calendar" className="mt-14">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <SectionHeading id="home-calendar">Lịch tháng {today.month}/{today.year}</SectionHeading>
+          <SectionHeading id="home-calendar">Lịch tháng <TodayText kind="monthYear" serverToday={today} /></SectionHeading>
           <Link href="/lich-am" className="text-sm font-semibold text-primary">
             Mở trang Lịch Âm đầy đủ →
           </Link>
@@ -92,9 +96,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="my-10">
-        <AdSlot slot="home-after-calendar" variant="in-content" />
-      </div>
+      <AdSlot slot="home-after-calendar" variant="in-content" className="my-10" />
 
       <SeoContent
         title="Lịch Âm Việt Nam — Tra Cứu Lịch Vạn Niên"

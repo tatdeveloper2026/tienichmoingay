@@ -3,6 +3,12 @@
 import { useState } from "react";
 import { CONTACT_EMAIL } from "@/lib/seo/site";
 import {
+  SHORT_BODY_COPIED,
+  SHORT_BODY_MANUAL,
+  fullMailtoOrNull,
+  mailtoHref,
+} from "@/lib/contact/mailto";
+import {
   contactFormSchema,
   type ContactFormValues,
 } from "@/lib/validation/schemas";
@@ -15,6 +21,10 @@ import {
 } from "@/components/ui/primitives";
 
 type FieldErrors = Partial<Record<keyof ContactFormValues, string>>;
+
+/** How the message reached the mail app: in the mailto body, or (too
+ * long for a mailto URL) via the clipboard — which may be blocked. */
+type SendState = "idle" | "full" | "clipboard" | "manual";
 
 /**
  * Contact form with Zod validation. Nothing is stored or sent to a
@@ -31,12 +41,12 @@ export function ContactForm() {
   });
   const [errors, setErrors] = useState<FieldErrors>({});
   const [copied, setCopied] = useState(false);
-  const [ready, setReady] = useState(false);
+  const [sendState, setSendState] = useState<SendState>("idle");
   const [addressCopied, setAddressCopied] = useState<"idle" | "ok" | "fail">("idle");
 
   function update(field: keyof ContactFormValues, value: string) {
     setValues((current) => ({ ...current, [field]: value }));
-    setReady(false);
+    setSendState("idle");
   }
 
   function validate(): ContactFormValues | null {
@@ -58,25 +68,40 @@ export function ContactForm() {
     return `${data.message}\n\n— ${data.name} (${data.email})`;
   }
 
-  function submit(event: React.FormEvent<HTMLFormElement>) {
+  function fullText(data: ContactFormValues): string {
+    return `Tiêu đề: ${data.subject}\n\n${composeBody(data)}`;
+  }
+
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = validate();
     if (!data) return;
-    const href =
-      `mailto:${CONTACT_EMAIL}` +
-      `?subject=${encodeURIComponent(data.subject)}` +
-      `&body=${encodeURIComponent(composeBody(data))}`;
-    setReady(true);
-    window.location.href = href;
+    const full = fullMailtoOrNull(CONTACT_EMAIL, data.subject, composeBody(data));
+    if (full) {
+      setSendState("full");
+      window.location.href = full;
+      return;
+    }
+    // Too long for a mailto URL: copy the full message first, then open
+    // the mail app with a short body telling the visitor to paste it.
+    let copiedOk = false;
+    try {
+      await navigator.clipboard.writeText(fullText(data));
+      copiedOk = true;
+    } catch {
+      copiedOk = false;
+    }
+    setCopied(copiedOk);
+    setSendState(copiedOk ? "clipboard" : "manual");
+    const shortBody = `${copiedOk ? SHORT_BODY_COPIED : SHORT_BODY_MANUAL}\n\n— ${data.name} (${data.email})`;
+    window.location.href = mailtoHref(CONTACT_EMAIL, data.subject, shortBody);
   }
 
   async function copyMessage() {
     const data = validate();
     if (!data) return;
     try {
-      await navigator.clipboard.writeText(
-        `Tiêu đề: ${data.subject}\n\n${composeBody(data)}`,
-      );
+      await navigator.clipboard.writeText(fullText(data));
       setCopied(true);
     } catch {
       setCopied(false);
@@ -156,13 +181,27 @@ export function ContactForm() {
           Form không lưu dữ liệu trên website. Bấm gửi sẽ mở ứng dụng email
           của bạn để gửi tới {CONTACT_EMAIL}.
         </p>
-        {ready ? (
+        {sendState !== "idle" ? (
           <div role="status" className="rounded-2xl border border-line bg-ivory p-4 text-sm leading-6">
             <p className="font-semibold">Đang mở ứng dụng email…</p>
+            {sendState === "clipboard" ? (
+              <p className="mt-1 text-muted">
+                Nội dung khá dài nên không điền sẵn được vào thư. Toàn bộ nội dung đã được
+                sao chép — hãy dán vào phần nội dung thư trước khi gửi.
+              </p>
+            ) : null}
+            {sendState === "manual" ? (
+              <p className="mt-1 text-muted">
+                Nội dung khá dài nên không điền sẵn được vào thư, và trình duyệt không cho
+                sao chép tự động. Hãy chọn toàn bộ chữ trong ô Nội dung ở trên, sao chép
+                rồi dán vào thư.
+              </p>
+            ) : null}
             <p className="mt-1 text-muted">
               Nếu không thấy ứng dụng email mở ra, hãy gửi thư trực tiếp tới{" "}
               <span className="font-semibold text-ink select-all">{CONTACT_EMAIL}</span>{" "}
-              (bấm Sao chép địa chỉ), kèm nội dung bạn đã sao chép.
+              (bấm Sao chép địa chỉ), rồi dán nội dung thư vào (bấm Sao chép nội dung ở
+              trên, hoặc sao chép thủ công từ ô Nội dung).
             </p>
             <div className="mt-3">
               <Button type="button" variant="secondary" onClick={copyAddress}>

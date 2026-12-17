@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { AdSlot } from "@/components/layout/AdSlot";
 import { Breadcrumb, homeBreadcrumb } from "@/components/layout/Breadcrumb";
 import {
@@ -7,17 +6,19 @@ import {
   FaqSection,
   PageHero,
   RelatedTools,
-  SeoContent, SectionHeading } from "@/components/layout/Sections";
+  SeoContent } from "@/components/layout/Sections";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { YearCalendar } from "@/features/lunar-calendar/YearCalendar";
 import { calendarService } from "@/lib/services/calendar-service";
 import { faqJsonLd, webPageJsonLd } from "@/lib/seo/jsonld";
 import { ROUTES, buildMetadata } from "@/lib/seo/site";
-import { formatSolar } from "@/lib/calendar/format";
-import { Card } from "@/components/ui/primitives";
+import { TodayText } from "@/features/lunar-calendar/TodayText";
+import { SolarTermsSection } from "@/features/lunar-calendar/SolarTermsSection";
 
-// Current-year view; ISR so the year rolls over automatically.
-export const revalidate = 3600;
+// "Today" text and tool state are recomputed on the client from the real
+// Vietnam date (TodayText, useVietnamToday), so a stale ISR page stays
+// correct. 6h keeps KV writes low.
+export const revalidate = 21600;
 
 export const metadata: Metadata = buildMetadata(ROUTES.lichVanNien!);
 
@@ -41,8 +42,6 @@ const FAQS = [
 
 export default function LichVanNienPage() {
   const today = calendarService.today();
-  const terms = calendarService.solarTerms(today.year);
-  const lunarYear = calendarService.lunarYear(calendarService.todayDetail().lunar.year);
 
   return (
     <>
@@ -60,38 +59,14 @@ export default function LichVanNienPage() {
       <PageHero
         eyebrow="Lịch vạn niên Việt Nam"
         title="Lịch Vạn Niên"
-        subtitle={`Lịch âm dương cả năm ${today.year}, chạm vào ngày để xem Can Chi và giờ hoàng đạo. Năm âm hiện tại là ${lunarYear.canChi.label}, Tết ${formatSolar(lunarYear.tet)}${lunarYear.leapMonth ? `, nhuận tháng ${lunarYear.leapMonth}` : ""}.`}
+        subtitle={<TodayText kind="vanNienSubtitle" serverToday={today} />}
       />
 
       <YearCalendar initialYear={today.year} today={today} />
 
-      <div className="my-10">
-        <AdSlot slot="lich-van-nien-after-calendar" variant="in-content" />
-      </div>
+      <AdSlot slot="lich-van-nien-after-calendar" variant="in-content" className="mt-10" />
 
-      <section aria-labelledby="solar-terms">
-        <SectionHeading id="solar-terms">24 tiết khí năm {today.year}</SectionHeading>
-        <p className="mt-2 max-w-3xl leading-7 text-muted">
-          Ngày bắt đầu mỗi tiết khí theo giờ Việt Nam, tính từ kinh độ biểu
-          kiến của Mặt Trời.
-        </p>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {terms.map((term) => (
-            <Card key={term.name} className="flex items-center justify-between px-5 py-3.5">
-              <span className="font-semibold">{term.name}</span>
-              <span className="text-sm text-muted">{formatSolar(term.date)}</span>
-            </Card>
-          ))}
-        </div>
-        <p className="mt-4 text-sm">
-          <Link
-            href={`/lich-am/${lunarYear.year}`}
-            className="font-semibold text-primary"
-          >
-            Xem lịch âm năm {lunarYear.year} ({lunarYear.canChi.label}) →
-          </Link>
-        </p>
-      </section>
+      <SolarTermsSection serverToday={today} />
 
       <RelatedTools currentPath="/lich-van-nien" />
       <SeoContent

@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
 import type { SolarDate } from "@/lib/calendar/types";
+import { useVietnamToday } from "@/lib/calendar/use-vietnam-today";
+import { tetView } from "@/lib/calendar/today-views";
 
 interface Remaining {
   days: number;
@@ -29,13 +30,14 @@ function remainingUntil(tet: SolarDate): Remaining {
   };
 }
 
-// Tết dates already refreshed for, so a still-stale ISR response can't
-// trigger a refresh loop.
-const refreshedForTet = new Set<string>();
-
-/** Live countdown; the server renders the initial value for SEO/no-JS. */
-export function Countdown({ tet }: { tet: SolarDate }) {
-  const router = useRouter();
+/**
+ * Live countdown to the next Tết. The server renders the initial value
+ * (SEO/no-JS); the client derives the target Tết from the real Vietnam
+ * date, so a stale ISR page (or crossing Tết) needs no server refresh.
+ */
+export function Countdown({ serverToday }: { serverToday: SolarDate }) {
+  const today = useVietnamToday(serverToday);
+  const tet = useMemo(() => tetView(today).tet, [today]);
   // The first render (server and hydration) always shows the timer;
   // the "Tết đã đến" branch is only switched on in the effect, so a
   // stale cached page never causes a structural hydration mismatch.
@@ -45,24 +47,14 @@ export function Countdown({ tet }: { tet: SolarDate }) {
   }));
 
   useEffect(() => {
-    const tetKey = `${tet.year}-${tet.month}-${tet.day}`;
-    const tick = () => {
-      const next = remainingUntil(tet);
-      setRemaining(next);
-      if (next.passed && !refreshedForTet.has(tetKey)) {
-        // The page (milestones, next Tết) was computed for this Tết;
-        // ask the server for the version pointing at the next one.
-        refreshedForTet.add(tetKey);
-        router.refresh();
-      }
-    };
+    const tick = () => setRemaining(remainingUntil(tet));
     const first = window.setTimeout(tick, 0);
     const timer = window.setInterval(tick, 1000);
     return () => {
       window.clearTimeout(first);
       window.clearInterval(timer);
     };
-  }, [tet, router]);
+  }, [tet]);
 
   const units: Array<[number, string]> = [
     [remaining.days, "ngày"],

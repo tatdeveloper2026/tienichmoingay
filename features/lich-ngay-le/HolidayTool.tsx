@@ -10,6 +10,7 @@ import {
   type HolidayOccurrence,
 } from "@/lib/services/holiday-service";
 import { holidayFilterSchema } from "@/lib/validation/schemas";
+import { sameSolarDate, useVietnamToday } from "@/lib/calendar/use-vietnam-today";
 import {
   Badge,
   Button,
@@ -32,17 +33,35 @@ function normalize(value: string): string {
 }
 
 export function HolidayTool({
-  today,
+  today: serverToday,
   initialYear,
-  initialHolidays,
-  nextHoliday,
+  initialHolidays: serverHolidays,
+  nextHoliday: serverNextHoliday,
 }: {
   today: SolarDate;
   initialYear: number;
   initialHolidays: HolidayOccurrence[];
   nextHoliday: HolidayOccurrence;
 }) {
+  // Server props may come from a stale ISR page: once hydrated, recompute
+  // "days until" and the next holiday for the real Vietnam date.
+  const today = useVietnamToday(serverToday);
+  const isServerDay = sameSolarDate(today, serverToday);
+  const initialHolidays = useMemo(
+    () => (isServerDay ? serverHolidays : holidayService.holidaysInYear(initialYear, today)),
+    [isServerDay, serverHolidays, initialYear, today],
+  );
+  const nextHoliday = useMemo(
+    () => (isServerDay ? serverNextHoliday : holidayService.nextHoliday(today)),
+    [isServerDay, serverNextHoliday, today],
+  );
   const [year, setYear] = useState(initialYear);
+  const [syncedYear, setSyncedYear] = useState(serverToday.year);
+  if (today.year !== syncedYear) {
+    // New year since the page was cached: follow it while untouched.
+    if (year === syncedYear) setYear(today.year);
+    setSyncedYear(today.year);
+  }
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState<"all" | "quoc-gia" | "truyen-thong" | "quoc-te">("all");
   const [calendar, setCalendar] = useState<"all" | "solar" | "lunar">("all");
