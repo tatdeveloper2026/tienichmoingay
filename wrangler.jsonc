@@ -10,13 +10,18 @@
   "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "10de583d5f7649f19d207101ef524e6e" }],
   "vars": { "APP_ENV": "production" },
   "observability": { "enabled": true },
+  "routes": [
+    { "pattern": "tienichmoingay.com", "custom_domain": true },
+    { "pattern": "www.tienichmoingay.com", "custom_domain": true }
+  ],
   "env": {
     // Bản thử: https://tienichmoingay-dev.<account>.workers.dev — noindex (middleware.ts)
     "dev": {
       "name": "tienichmoingay-dev",
       "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "tienichmoingay-dev" }],
       "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "10de583d5f7649f19d207101ef524e6e" }],
-      "vars": { "APP_ENV": "dev" }
+      "vars": { "APP_ENV": "dev" },
+      "routes": []
     }
   }
 }
