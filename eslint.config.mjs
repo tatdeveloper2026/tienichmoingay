@@ -7,7 +7,7 @@ export default defineConfig([
   ...nextTs,
   globalIgnores([
     ".next/**",
-    ".open-next/**",
+    ".open-next/**", "docs/**",
     ".wrangler/**",
     "node_modules/**",
     "public/**",

@@ -32,6 +32,7 @@
     "target": "ES2022"
   },
   "exclude": [
+    "docs",
     "cf-worker.ts",
     "open-next.config.ts",
     ".open-next",

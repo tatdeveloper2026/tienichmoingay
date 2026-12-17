@@ -138,3 +138,7 @@ thật (năm trước đến 2 năm tới), không sinh hàng loạt trang mỏn
   CMP cookie (nếu có traffic EEA/UK/Thụy Sĩ) và mã quảng cáo thật.
 - Nội dung SEO hiện ở mức section/FAQ cho từng trang; bài dài chuyên
   sâu cho từng từ khóa là bước tiếp theo nếu muốn cạnh tranh mạnh hơn.
+
+## Bàn giao
+
+Đọc `docs/HANDOFF.md` trước khi làm tiếp (trạng thái, deploy Cloudflare, việc còn dở, plan). Dùng **bun**, không npm.

@@ -1,0 +1,86 @@
+# Bàn giao tienichmoingay.com (cập nhật 17/12/2026)
+
+Đọc file này trước khi làm tiếp trên máy khác. Code + plan + nội dung cụm kí tự đặc biệt đều nằm trong repo này.
+
+## 1. Trạng thái
+
+| Hạng mục | Trạng thái |
+|---|---|
+| Site | ✅ LIVE https://tienichmoingay.com — cụm **lịch âm** (layout làm bằng MuseAI, Next.js 16) |
+| Hosting | Cloudflare Workers (gói free) qua OpenNext. Worker `tienichmoingay` (prod), `tienichmoingay-dev` (bản thử, noindex) |
+| Domain | Mua ở **Spaceship** (16/12/2026), DNS đã chuyển về Cloudflare (nameserver `laylah` / `lou`). Custom domain apex + www gắn vào Worker |
+| Google Search Console | File xác minh `public/googleabc78b8eaa46e3af.html` (URL-prefix). **KHÔNG xoá file này** |
+| Branch chính | `cloudflare` (đã gộp `fix/review`, `fix/round2`). `main` = commit gốc của MuseAI |
+| Kiểm tra 17/12 | 63 test đạt, typecheck + lint sạch. Lighthouse mobile prod: perf 82–85, a11y 100, best-practices 96, SEO 100. Playwright giả iPhone 13: 14 trang, 0 tràn, 0 lỗi. **Chưa thử iPhone thật** |
+
+## 2. Chạy / deploy
+
+```bash
+bun install            # LUÔN dùng bun, không npm (README gốc của MuseAI ghi npm — bỏ qua)
+bun run dev            # http://localhost:3000
+bun run test && bun run typecheck && bun run lint
+bun run deploy:dev     # build OpenNext + deploy bản thử → https://tienichmoingay-dev.<account>.workers.dev
+bun run deploy         # build + deploy PROD (tienichmoingay.com)
+```
+
+- Cần `bunx wrangler login` (tài khoản Cloudflare chứa domain). Deploy là **tay từ máy**, chưa nối Cloudflare Builds với GitHub.
+- OpenNext báo "not fully compatible with Windows" — vẫn chạy được; lỗi lạ thì build trong WSL.
+- `bunfig.toml`: chặn package mới phát hành < 24h (chống supply-chain).
+
+### File hạ tầng (do Claude thêm, không phải MuseAI)
+
+| File | Vai trò |
+|---|---|
+| `wrangler.jsonc` | Worker + custom domain + KV cache. `html_handling: "none"` để file `.html` (xác minh Google) không bị redirect |
+| `open-next.config.ts` | Cache ISR = KV (`NEXT_INC_CACHE_KV`), queue = memory |
+| `cf-worker.ts` | Bọc worker OpenNext: www/http → https apex 301; `X-Robots-Tag: noindex` cho mọi host không phải domain thật |
+| `public/_headers` | Cache `/_next/static/*` 1 năm, `/images/*` 30 ngày |
+| KV namespace | prod `10de583d5f7649f19d207101ef524e6e`, dev `3b32d6b8e43349e183b630315be138bb` |
+
+## 3. Việc đã làm 17/12
+
+**Review toàn bộ code MuseAI (3 agent độc lập) + sửa 2 vòng:**
+- Lịch âm khớp 100% từng ngày 1985–2035 với lịch thiên văn độc lập (astronomy-engine), đúng Tết + tháng nhuận. Đã sửa: ngày âm = 0 năm 2054/2062; Ông Táo = 23 tháng Chạp thật (trước lấy Tết − 7, sai 68/111 năm); trực theo tiết khí (trước theo tháng âm, lệch 90 ngày/năm); tính tuổi / kỷ niệm ngày 31, 29/2, sinh ngày 30 âm.
+- "Hôm nay" tính ở trình duyệt theo giờ VN (`useVietnamToday`, `TodayText`, `lib/calendar/today-views.ts`) → không còn hiện ngày hôm qua khi cache cũ. ISR: trang chủ 3h, trang khác 6h, trang năm 1 ngày (giữ dưới 1.000 lần ghi KV/ngày).
+- SEO: `/lich-am` thành "Lịch Âm Tháng Này" (trước trùng 80% trang chủ); trang năm chỉ index năm hiện tại −1…+3 (còn lại noindex,follow); title ≤ 60, description ≤ 135, không trùng; sitemap 22 URL, lastmod thật; bỏ BreadcrumbList 1 mục ở trang chủ.
+- AdSense-ready một phần: ô quảng cáo ẩn khi chưa có `NEXT_PUBLIC_ADSENSE_CLIENT`; chính sách bảo mật viết lại (thì hiện tại, có mục cookie quảng cáo Google + 3 link bắt buộc, có Cloudflare Web Analytics).
+- Tốc độ: ảnh 1200px (541 KB → ~150 KB), `images.unoptimized`, cache tĩnh. CSP cho phép Cloudflare Web Analytics.
+- iPhone: ô nhập 16px (không tự zoom), nút chia sẻ có dự phòng clipboard → ô chọn chữ, form liên hệ không báo "thành công" giả, mailto ≤ 1800 ký tự (dài hơn thì tự copy nội dung).
+
+## 4. Việc còn dở
+
+### User làm
+- [ ] **Cloudflare Email Routing**: `lienhe@tienichmoingay.com` → Gmail của chủ site (domain chưa có MX → thư liên hệ đang bị trả lại).
+- [ ] **Search Console**: Verify, gửi `sitemap.xml`, xem **Thao tác thủ công** + **Liên kết** (domain từng là blog spam 2015–16 và redirect 301 2021–23; disavow nếu nhiều link rác).
+- [ ] Khai báo tên miền trên `thongbaotenmien.vn` (nhà đăng ký nước ngoài: **Spaceship, Inc.**).
+- [ ] Thử iPhone thật (Safari + Google App).
+- [ ] Cho tài khoản GitHub làm việc quyền ghi repo (17/12: `nguyenthanhtat` bị 403).
+
+### Claude làm tiếp (theo plan)
+1. **Cụm kí tự đặc biệt → `/ki-tu-dac-biet/*`** trong site này. Nguồn sẵn ở `docs/ki-tu-dac-biet/src/` (viết cho TanStack, cần port sang Next App Router):
+   - `fancy/` — 15 kiểu chữ Unicode, giữ/bỏ dấu, 12 khung, đếm ký tự, khoảng trắng tàng hình (+ test).
+   - `data/tool-pages/{game,social}.ts` — **10 trang đã có nội dung** (40–44 mẫu riêng/trang, 2 mục hướng dẫn, FAQ): trang trụ, free-fire, khoang-trang, quan-doan, lien-quan, ten-nu, chu-in-dam-facebook, bio-tiktok, trai-tim, chu-nho. `pages.test.ts` chặn trang mỏng (< 40 mẫu, trùng > 10%, title/desc dài).
+   - `hooks/useFancyTool.ts` — toàn bộ state công cụ (thêm `"use client"` khi port). `copy.ts` — copy có dự phòng cho Zalo/FB.
+   - `seo.ts` — JSON-LD mẫu (đổi sang helper `lib/seo/jsonld.ts` của site).
+   - Giao diện: theo phong cách MuseAI hiện có (`components/ui/primitives.tsx`, màu/font site), KHÔNG tự nghĩ theme mới (user chê theme Claude).
+   - Giới hạn tên game: Free Fire 12, Liên Quân 12 theo blog VN, chưa có nguồn Garena (`verified:false`); PUBG không có nguồn → không hiển thị.
+2. AdSense (user hoãn, làm khi xin duyệt ~tháng 2–3/2027):
+   - Slot trang năm đang là `lich-am-${year}-after-table` → đổi 1 tên cố định.
+   - CSP thiếu `adservice.google.com.vn`, `www.googletagservices.com`, `*.googleadservices.com`; `frame-src` mất `'self'` khi bật ads.
+   - Slot sidebar `/lich-am` ẩn trên mobile vẫn `push()` → chỉ push khi `offsetWidth > 0`.
+   - `NEXT_PUBLIC_ADSENSE_CLIENT` / `NEXT_PUBLIC_ADSENSE_SLOTS` đọc lúc **build** (đặt trong `.env` trước `bun run deploy`, không phải biến runtime Worker).
+   - `public/ads.txt` còn placeholder → điền pub-ID thật.
+
+### Theo dõi
+- CPU Worker: render trang mới 100–550 ms (gói free ghi 10 ms). 17/12: 617 request, 0 lỗi. Thấy lỗi 1102 → cân nhắc Workers Paid $5 hoặc prerender trang năm.
+- KV free 1.000 lần ghi/ngày — nếu bot quét nhiều trang năm thì xem lại.
+- "Ngày hoàng đạo" trên lịch tính theo điểm trực, không theo 12 thần (Thanh Long, Minh Đường…) như site khác → có thể khác kết quả đối thủ.
+- Trước 1968 VN dùng lịch UTC+8, code dùng UTC+7 cho mọi năm → ngày sinh âm người lớn tuổi có thể lệch.
+
+## 5. Plan tổng (tóm tắt — bản đầy đủ: `docs/ki-tu-dac-biet/PLAN-goc.md`)
+
+- Mục tiêu: hub tiện ích tiếng Việt, kiếm tiền **AdSense** (domain sạch, không popunder/Social Bar trước khi duyệt).
+- Đi theo cụm, không dàn trải: cụm 1 **lịch âm** (đã live) → cụm 2 **kí tự đặc biệt** → sau đó chọn theo số liệu GSC (tính lương/thuế, công cụ ảnh…).
+- Mốc: ~2 tuần sau khi gửi sitemap xem số trang được index; ~1 tháng xem hiển thị/click; ~tháng 2–3 xin AdSense khi ≥ 30 trang index + traffic đều.
+- Không: mua backlink, dịch máy, trang chỉ khác title (doorway), hứa tính năng chưa có.
+- Repo cũ `D:/project/tienichhangngay` (TanStack, chỉ ở máy cũ, không có remote) đã gom sang `docs/ki-tu-dac-biet/` — không cần nữa.
