@@ -10,28 +10,31 @@ import { ToolIcon } from "@/components/ui/ToolIcon";
 import { MoonPhase } from "./MoonPhase";
 import { ZodiacIcon } from "@/components/ui/ZodiacIcon";
 import { zodiacOf } from "@/lib/calendar/zodiac";
+import { thanLabel } from "@/lib/calendar/than";
 import { ShareTodayButton } from "./ShareTodayButton";
 import { sameSolarDate, useVietnamToday } from "@/lib/calendar/use-vietnam-today";
 
+/** Trực-based "việc chung" rating (separate from hoàng đạo / hắc đạo). */
 export function dayQuality(detail: DayDetail): { label: string; className: string } {
   const { score } = scoreDay(detail, "viec-chung");
+  const truc = `Trực ${detail.truc}`;
   if (score >= 80)
     return {
-      label: `Ngày tốt · ${score}/100 (tham khảo)`,
+      label: `${truc}: tốt · ${score}/100 (tham khảo)`,
       className: "border-emerald-700/40 bg-emerald-50 text-emerald-900",
     };
   if (score >= 60)
     return {
-      label: `Ngày khá · ${score}/100 (tham khảo)`,
+      label: `${truc}: khá · ${score}/100 (tham khảo)`,
       className: "border-gold/60 bg-gold/15 text-[#6f551f]",
     };
   if (score >= 45)
     return {
-      label: `Ngày trung bình · ${score}/100 (tham khảo)`,
+      label: `${truc}: trung bình · ${score}/100 (tham khảo)`,
       className: "border-line bg-ivory text-ink",
     };
   return {
-    label: `Nên tránh việc lớn · ${score}/100 (tham khảo)`,
+    label: `${truc}: nên tránh việc lớn · ${score}/100 (tham khảo)`,
     className: "border-primary/40 bg-primary/5 text-primary",
   };
 }
@@ -98,7 +101,16 @@ export function TodayHero({
               <dd className="font-semibold">{detail.yearCanChi.label}</dd>
             </div>
           </dl>
-          <p className="mt-4">
+          <p className="mt-4 flex flex-wrap gap-2">
+            <span
+              className={`inline-flex items-center rounded-full border px-3 py-1 text-sm font-semibold ${
+                detail.than.hoangDao
+                  ? "border-emerald-700/40 bg-emerald-50 text-emerald-900"
+                  : "border-line bg-ivory text-ink"
+              }`}
+            >
+              {thanLabel(detail.than)} (tham khảo)
+            </span>
             <span
               className={`inline-flex items-center rounded-full border px-3 py-1 text-sm font-semibold ${quality.className}`}
             >

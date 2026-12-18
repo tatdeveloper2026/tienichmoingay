@@ -6,7 +6,7 @@ import { addDays, weekdayOf } from "@/lib/calendar/lunar";
 import {
   calendarCellAriaLabel,
   calendarCellInfo,
-  DAY_QUALITY_LABELS,
+  cellQualityLabel,
 } from "@/lib/calendar/cell";
 import { dayDetail } from "@/lib/calendar/detail";
 import { formatSolar } from "@/lib/calendar/format";
@@ -68,7 +68,7 @@ function MiniMonth({
               type="button"
               onClick={() => onSelect(cell.solar)}
               aria-pressed={isSelected}
-              title={`${formatSolar(cell.solar)} · âm ${cell.lunar.day}/${cell.lunar.month} · ${cell.dayCanChiLabel}${cell.eventLabel ? ` · ${cell.eventLabel}` : ""} · ${DAY_QUALITY_LABELS[cell.quality]}`}
+              title={`${formatSolar(cell.solar)} · âm ${cell.lunar.day}/${cell.lunar.month} · ${cell.dayCanChiLabel}${cell.eventLabel ? ` · ${cell.eventLabel}` : ""} · ${cellQualityLabel(cell)}`}
               className={cn(
                 "flex min-h-14 min-w-0 flex-col rounded-lg border border-transparent px-0.5 py-1 text-left xl:min-h-16",
                 isSelected
@@ -100,17 +100,15 @@ function MiniMonth({
                 >
                   {String(cell.solar.day).padStart(2, "0")}
                 </span>
-                {cell.quality !== "binh-thuong" ? (
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full",
-                      cell.quality === "hoang-dao"
-                        ? isSelected ? "bg-[#f5d78e]" : "bg-jade"
-                        : isSelected ? "bg-[#e8e2d6]" : "bg-[#6f6a61]",
-                    )}
-                  />
-                ) : null}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full",
+                    cell.quality === "hoang-dao"
+                      ? isSelected ? "bg-[#f5d78e]" : "bg-jade"
+                      : isSelected ? "bg-[#e8e2d6]" : "bg-[#6f6a61]",
+                  )}
+                />
               </span>
               <span
                 className={cn(

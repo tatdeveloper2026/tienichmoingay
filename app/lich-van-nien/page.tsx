@@ -76,7 +76,7 @@ export default function LichVanNienPage() {
           {
             heading: "Đọc lịch vạn niên như thế nào?",
             paragraphs: [
-              "Mỗi ô ngày hiển thị ngày dương, ngày âm nhỏ, Can Chi của ngày và tên lễ/sự kiện khi có; mùng 1 ghi kèm tháng âm, ngày rằm được ghi nhãn. Chấm xanh ngọc là ngày hoàng đạo và chấm xám là ngày hắc đạo theo điểm trực việc chung, mang tính tham khảo. Bấm vào ngày bất kỳ để xem Can Chi ngày, tháng, năm, trực, tiết khí và giờ hoàng đạo của ngày đó.",
+              "Mỗi ô ngày hiển thị ngày dương, ngày âm nhỏ, Can Chi của ngày và tên lễ/sự kiện khi có; mùng 1 ghi kèm tháng âm, ngày rằm được ghi nhãn. Chấm xanh ngọc là ngày hoàng đạo và chấm xám là ngày hắc đạo theo 12 thần trực nhật (Thanh Long, Minh Đường, Kim Quỹ, Bảo Quang, Ngọc Đường, Tư Mệnh là hoàng đạo), mang tính tham khảo. Bấm vào ngày bất kỳ để xem Can Chi ngày, tháng, năm, trực, tiết khí và giờ hoàng đạo của ngày đó.",
             ],
           },
           {

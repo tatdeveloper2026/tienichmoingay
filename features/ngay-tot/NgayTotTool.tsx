@@ -71,8 +71,9 @@ export function NgayTotTool({ today: serverToday }: { today: SolarDate }) {
           </label>
         </div>
         <p className="mt-3 text-sm text-muted">
-          Điểm số tính minh bạch từ trực ngày theo lịch vạn niên, chỉ hiển thị
-          ngày đạt từ 70 điểm. Thông tin tham khảo, không phải đảm bảo khoa học.
+          Chỉ hiển thị ngày hoàng đạo (theo 12 thần trực nhật) có điểm trực
+          ngày từ 70 trở lên; điểm tính minh bạch theo lịch vạn niên. Thông
+          tin tham khảo, không phải đảm bảo khoa học.
         </p>
       </Card>
 

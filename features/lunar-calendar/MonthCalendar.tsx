@@ -6,7 +6,7 @@ import { addDays, weekdayOf } from "@/lib/calendar/lunar";
 import {
   calendarCellAriaLabel,
   calendarCellInfo,
-  DAY_QUALITY_LABELS,
+  cellQualityLabel,
 } from "@/lib/calendar/cell";
 import { formatSolar } from "@/lib/calendar/format";
 import { monthYearSchema } from "@/lib/validation/schemas";
@@ -184,7 +184,7 @@ export function MonthCalendar({
                 type="button"
                 onClick={() => setSelected(cell.solar)}
                 aria-pressed={isSelected}
-                title={`${formatSolar(cell.solar)} · âm ${cell.lunar.day}/${cell.lunar.month} · ${cell.dayCanChiLabel}${cell.eventLabel ? ` · ${cell.eventLabel}` : ""} · ${DAY_QUALITY_LABELS[cell.quality]}`}
+                title={`${formatSolar(cell.solar)} · âm ${cell.lunar.day}/${cell.lunar.month} · ${cell.dayCanChiLabel}${cell.eventLabel ? ` · ${cell.eventLabel}` : ""} · ${cellQualityLabel(cell)}`}
                 className={cn(
                   "flex min-h-24 min-w-0 flex-col rounded-xl border px-1 py-1 text-left transition-colors sm:min-h-24 sm:px-1.5 sm:py-1.5",
                   isSelected
@@ -216,17 +216,15 @@ export function MonthCalendar({
                   >
                     {String(cell.solar.day).padStart(2, "0")}
                   </span>
-                  {cell.quality !== "binh-thuong" ? (
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "mt-1 h-1.5 w-1.5 shrink-0 rounded-full sm:h-2 sm:w-2",
-                        cell.quality === "hoang-dao"
-                          ? isSelected ? "bg-[#f5d78e]" : "bg-jade"
-                          : isSelected ? "bg-[#e8e2d6]" : "bg-[#6f6a61]",
-                      )}
-                    />
-                  ) : null}
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "mt-1 h-1.5 w-1.5 shrink-0 rounded-full sm:h-2 sm:w-2",
+                      cell.quality === "hoang-dao"
+                        ? isSelected ? "bg-[#f5d78e]" : "bg-jade"
+                        : isSelected ? "bg-[#e8e2d6]" : "bg-[#6f6a61]",
+                    )}
+                  />
                 </span>
                 <span
                   aria-hidden="true"
@@ -285,8 +283,10 @@ export function MonthCalendar({
         <p className="mt-3 text-xs leading-5 text-muted">
           Mỗi ô gồm ngày dương, ngày âm nhỏ góc phải (dạng ngày/tháng ở
           mùng 1), Can Chi của ngày và tên lễ/sự kiện chữ đỏ khi có. Chấm
-          xanh ngọc/xám là ngày hoàng đạo/hắc đạo tham khảo theo điểm trực
-          việc chung (≥70 / ≤45), không phải kết luận tuyệt đối. Bấm vào
+          xanh ngọc/xám là ngày hoàng đạo/hắc đạo tham khảo theo 12 thần
+          trực nhật (Thanh Long, Minh Đường, Kim Quỹ, Bảo Quang, Ngọc Đường,
+          Tư Mệnh là hoàng đạo; 6 thần còn lại là hắc đạo), không phải kết
+          luận tuyệt đối. Bấm vào
           một ngày để xem chi tiết Can Chi, trực, tiết khí và giờ hoàng
           đạo. Ngày âm tính thật theo thuật toán lịch Việt Nam, múi giờ
           Asia/Ho_Chi_Minh (UTC+7) — không dùng dữ liệu mẫu.
