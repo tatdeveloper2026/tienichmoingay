@@ -29,6 +29,13 @@ export interface HourInfo {
   hoangDao: boolean;
 }
 
+/** Thần trực nhật of a day (12 thần Hoàng Đạo / Hắc Đạo). */
+export interface ThanNhat {
+  /** e.g. "Thanh Long" */
+  name: string;
+  hoangDao: boolean;
+}
+
 export interface DayDetail {
   solar: SolarDate;
   lunar: LunarDate;
@@ -39,6 +46,8 @@ export interface DayDetail {
   dayCanChi: CanChi;
   napAm: string; // ngũ hành nạp âm of the day Can Chi
   truc: string;
+  /** Thần trực nhật: decides ngày hoàng đạo / hắc đạo. */
+  than: ThanNhat;
   solarTerm: string;
   hours: HourInfo[];
   hoangDaoHours: HourInfo[];

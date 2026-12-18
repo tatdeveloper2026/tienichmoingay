@@ -7,28 +7,21 @@ import {
   holidayDefsOf,
   holidaysOf,
 } from "./holidays";
-import { trucScore } from "./detail";
+import { thanOfDay } from "./than";
 
 /**
  * Dense month-calendar cell data, shared by the month calendar
  * (homepage, /lich-am) and the 12 mini months on /lich-van-nien so
  * every calendar surface shows the same information per day:
  * solar day, lunar day, Can Chi of the day, holiday/event label and
- * a hoàng đạo / hắc đạo quality dot.
+ * a hoàng đạo / hắc đạo dot.
  *
- * Quality is a transparent vạn niên reference derived from the
- * existing trực-based "việc chung" score (lib/calendar/detail.ts):
- * score >= 70 → hoàng đạo, score <= 45 → hắc đạo, otherwise a
- * neutral day with no dot. It is reference information only, not a
- * scientific guarantee; the UI labels it "tham khảo".
+ * Hoàng đạo / hắc đạo follows the 12 thần trực nhật (Thanh Long, Minh
+ * Đường, … see lib/calendar/than.ts) like Vietnamese lịch vạn niên
+ * sites, so every day is one or the other. It is reference
+ * information only; the UI labels it "tham khảo".
  */
-export type DayQuality = "hoang-dao" | "hac-dao" | "binh-thuong";
-
-export const DAY_QUALITY_LABELS: Record<DayQuality, string> = {
-  "hoang-dao": "Ngày hoàng đạo (tham khảo)",
-  "hac-dao": "Ngày hắc đạo (tham khảo)",
-  "binh-thuong": "Ngày bình thường (tham khảo)",
-};
+export type DayQuality = "hoang-dao" | "hac-dao";
 
 export interface CalendarCellInfo {
   solar: SolarDate;
@@ -36,8 +29,8 @@ export interface CalendarCellInfo {
   /** e.g. "Giáp Tý" */
   dayCanChiLabel: string;
   truc: string;
-  /** Trực-based "việc chung" score, 0–100, +3 on mùng 1 / rằm. */
-  score: number;
+  /** Thần trực nhật, e.g. "Thanh Long". */
+  than: string;
   quality: DayQuality;
   isSunday: boolean;
   isMung1: boolean;
@@ -52,10 +45,9 @@ export interface CalendarCellInfo {
   isMajorHoliday: boolean;
 }
 
-export function dayQualityOf(score: number): DayQuality {
-  if (score >= 70) return "hoang-dao";
-  if (score <= 45) return "hac-dao";
-  return "binh-thuong";
+/** "Ngày Thanh Long hoàng đạo (tham khảo)" for titles / aria. */
+export function cellQualityLabel(info: CalendarCellInfo): string {
+  return `Ngày ${info.than} ${info.quality === "hoang-dao" ? "hoàng đạo" : "hắc đạo"} (tham khảo)`;
 }
 
 export function calendarCellInfo(solar: SolarDate): CalendarCellInfo {
@@ -63,18 +55,15 @@ export function calendarCellInfo(solar: SolarDate): CalendarCellInfo {
   const truc = trucOfDay(solar);
   const isMung1 = lunar.day === 1;
   const isRam = lunar.day === 15;
-  const score = Math.min(
-    100,
-    trucScore(truc, "viec-chung") + (isMung1 || isRam ? 3 : 0),
-  );
+  const than = thanOfDay(solar);
   const defs = holidayDefsOf(solar, lunar);
   return {
     solar,
     lunar,
     dayCanChiLabel: dayCanChi(solar).label,
     truc,
-    score,
-    quality: dayQualityOf(score),
+    than: than.name,
+    quality: than.hoangDao ? "hoang-dao" : "hac-dao",
     isSunday: weekdayOf(solar) === 0,
     isMung1,
     isRam,
@@ -96,7 +85,7 @@ export function calendarCellAriaLabel(
     `âm lịch ${info.lunar.day}/${info.lunar.month}${info.lunar.leap ? " nhuận" : ""}`,
     `ngày ${info.dayCanChiLabel}`,
     `trực ${info.truc}`,
-    DAY_QUALITY_LABELS[info.quality].replace(" (tham khảo)", " tham khảo"),
+    cellQualityLabel(info).replace("Ngày", "ngày").replace(" (tham khảo)", " tham khảo"),
   ];
   if (info.isMung1) parts.push("mùng 1");
   if (info.isRam) parts.push("ngày rằm");

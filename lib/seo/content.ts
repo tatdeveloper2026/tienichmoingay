@@ -17,8 +17,8 @@ export const LICH_AM_SEO: SeoBlock[] = [
   {
     heading: "Cách xem lịch âm hôm nay",
     paragraphs: [
-      "Thẻ âm lịch ở đầu trang hiển thị ngày, tháng, năm âm lịch của hôm nay kèm Can Chi ngày, tiết khí hiện tại và các giờ hoàng đạo. Mỗi ô trong lịch tháng gồm ngày dương, ngày âm nhỏ góc phải (dạng ngày/tháng ở mùng 1), Can Chi của ngày, tên lễ/sự kiện chữ đỏ khi có và chấm hoàng đạo/hắc đạo tham khảo theo điểm trực.",
-      "Bấm vào bất kỳ ngày nào trong lịch tháng để xem chi tiết: Can Chi ngày, tháng, năm, ngũ hành nạp âm, trực, tiết khí, giờ hoàng đạo và giờ hắc đạo.",
+      "Thẻ âm lịch ở đầu trang hiển thị ngày, tháng, năm âm lịch của hôm nay kèm Can Chi ngày, tiết khí hiện tại và các giờ hoàng đạo. Mỗi ô trong lịch tháng gồm ngày dương, ngày âm nhỏ góc phải (dạng ngày/tháng ở mùng 1), Can Chi của ngày, tên lễ/sự kiện chữ đỏ khi có và chấm hoàng đạo/hắc đạo tham khảo theo 12 thần trực nhật (Thanh Long, Minh Đường, Kim Quỹ, Bảo Quang, Ngọc Đường, Tư Mệnh là hoàng đạo).",
+      "Bấm vào bất kỳ ngày nào trong lịch tháng để xem chi tiết: Can Chi ngày, tháng, năm, ngũ hành nạp âm, ngày hoàng đạo/hắc đạo (tên thần trực nhật), trực, tiết khí, giờ hoàng đạo và giờ hắc đạo.",
     ],
   },
   {
@@ -73,7 +73,8 @@ export const NGAY_TOT_SEO: SeoBlock[] = [
   {
     heading: "Ngày tốt được xác định như thế nào?",
     paragraphs: [
-      "Trang này chấm điểm ngày dựa trên trực ngày trong lịch vạn niên — hệ thống 12 trực (Kiến, Trừ, Mãn, Bình, Định, Chấp, Phá, Nguy, Thành, Thu, Khai, Bế) luân chuyển theo quan hệ giữa chi ngày và chi tháng. Mỗi mục đích (cưới hỏi, khai trương, động thổ, xuất hành, ký kết) ưu tiên các trực khác nhau, và điểm số cùng lý do được hiển thị minh bạch cho từng ngày.",
+      "Trang này chỉ liệt kê ngày hoàng đạo, tức ngày do một trong 6 thần tốt trực nhật (Thanh Long, Minh Đường, Kim Quỹ, Bảo Quang, Ngọc Đường, Tư Mệnh). 12 thần luân phiên theo chi ngày, điểm khởi đầu phụ thuộc tháng âm lịch, giống cách các trang lịch vạn niên phổ biến ở Việt Nam đang dùng.",
+      "Trong các ngày hoàng đạo, điểm số được chấm theo trực ngày — hệ thống 12 trực (Kiến, Trừ, Mãn, Bình, Định, Chấp, Phá, Nguy, Thành, Thu, Khai, Bế) luân chuyển theo quan hệ giữa chi ngày và chi tháng tiết khí. Mỗi mục đích (cưới hỏi, khai trương, động thổ, xuất hành, ký kết) ưu tiên các trực khác nhau, và điểm số cùng lý do được hiển thị minh bạch cho từng ngày.",
       "Đây là cách tham khảo phổ biến trong văn hóa chọn ngày của người Việt, không phải kết luận khoa học. Với việc quan trọng, bạn nên kết hợp thêm yếu tố thực tế như thời tiết, lịch trình của gia đình và đối tác.",
     ],
   },
@@ -89,7 +90,7 @@ export const NGAY_TOT_FAQ: FaqItem[] = [
   {
     question: "Điểm ngày tốt trên trang này có đáng tin không?",
     answer:
-      "Điểm số được tính minh bạch từ trực ngày theo lịch vạn niên và hiển thị kèm lý do, để bạn tự cân nhắc. Đây là thông tin tham khảo văn hóa, không phải đảm bảo kết quả cho bất kỳ sự việc nào.",
+      "Ngày được chọn phải là ngày hoàng đạo; điểm số được tính minh bạch từ trực ngày theo lịch vạn niên và hiển thị kèm lý do, để bạn tự cân nhắc. Đây là thông tin tham khảo văn hóa, không phải đảm bảo kết quả cho bất kỳ sự việc nào.",
   },
   {
     question: "Ngày trực Phá, trực Bế có nên tránh tuyệt đối không?",

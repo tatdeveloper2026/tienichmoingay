@@ -15,6 +15,7 @@ import {
   yearCanChi,
 } from "./canchi";
 import { solarTermOf } from "./solar-terms";
+import { thanLabel, thanOfDay } from "./than";
 import { holidaysOf } from "./holidays";
 import { WEEKDAYS } from "./format";
 
@@ -40,6 +41,7 @@ export function dayDetail(solar: SolarDate): DayDetail {
     dayCanChi: dayCanChi(solar),
     napAm: napAmOf(dayCanChi(solar)),
     truc: trucOfDay(solar),
+    than: thanOfDay(solar),
     solarTerm: solarTermOf(solar),
     hours,
     hoangDaoHours: hours.filter((h) => h.hoangDao),
@@ -126,7 +128,8 @@ export function upcomingRamMung1(
 }
 
 /**
- * Transparent good-day scoring based on trực ngày, as in the preview.
+ * Transparent good-day scoring based on trực ngày, as in the preview
+ * (upcomingGoodDays additionally requires a hoàng đạo day).
  * This is vạn niên reference information, not a scientific guarantee;
  * the UI states that explicitly wherever scores are shown.
  */
@@ -161,10 +164,21 @@ export function scoreDay(detail: DayDetail, purpose: GoodDayPurpose): GoodDay {
     score += 3;
     reasons.push(detail.lunar.day === 1 ? "Mùng 1" : "Ngày rằm");
   }
+  reasons.push(thanLabel(detail.than));
   if (detail.holidays.length > 0) {
     reasons.push(detail.holidays.join(", "));
   }
   return { detail, score: Math.min(100, score), reasons };
+}
+
+/**
+ * "Ngày tốt" for a purpose: a hoàng đạo day (12 thần, see than.ts) whose
+ * trực score reaches minScore. VN calendar sites list good days as
+ * hoàng đạo days first and then weigh trực; the trực score alone would
+ * also return hắc đạo days, contradicting the calendar dot.
+ */
+export function isGoodDay(scored: GoodDay, minScore = 70): boolean {
+  return scored.detail.than.hoangDao && scored.score >= minScore;
 }
 
 export function upcomingGoodDays(
@@ -176,7 +190,7 @@ export function upcomingGoodDays(
   const results: GoodDay[] = [];
   for (let i = 0; i < days; i += 1) {
     const scored = scoreDay(dayDetail(addDays(from, i)), purpose);
-    if (scored.score >= minScore) results.push(scored);
+    if (isGoodDay(scored, minScore)) results.push(scored);
   }
   return results;
 }

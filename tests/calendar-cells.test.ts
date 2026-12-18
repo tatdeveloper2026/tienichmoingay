@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calendarCellInfo, dayQualityOf } from "@/lib/calendar/cell";
+import { calendarCellInfo, cellQualityLabel } from "@/lib/calendar/cell";
 import { holidayDefsOf, holidaysOf } from "@/lib/calendar/holidays";
 import { solarToLunar } from "@/lib/calendar/lunar";
 
@@ -28,14 +28,15 @@ describe("month calendar cell info — December 2026", () => {
     expect(cell.eventLabel).toBe("Ngày mùng 1");
   });
 
-  it("16/12/2026 = âm 8/11, ngày Giáp Tý, hoàng đạo tham khảo", () => {
+  it("16/12/2026 = âm 8/11, ngày Giáp Tý, Kim Quỹ hoàng đạo", () => {
     const cell = calendarCellInfo({ day: 16, month: 12, year: 2026 });
     expect(cell.lunar.day).toBe(8);
     expect(cell.lunar.month).toBe(11);
     expect(cell.dayCanChiLabel).toBe("Giáp Tý");
     expect(cell.truc).toBe("Kiến");
-    expect(cell.score).toBe(72);
+    expect(cell.than).toBe("Kim Quỹ");
     expect(cell.quality).toBe("hoang-dao");
+    expect(cellQualityLabel(cell)).toBe("Ngày Kim Quỹ hoàng đạo (tham khảo)");
   });
 
   it("19/12, 22/12, 23/12, 25/12 labels match the reference month", () => {
@@ -69,15 +70,16 @@ describe("month calendar cell info — December 2026", () => {
     expect(quocKhanh.eventLabel).toBe("Quốc khánh");
   });
 
-  it("quality thresholds are transparent: >=70 hoàng, <=45 hắc", () => {
-    expect(dayQualityOf(70)).toBe("hoang-dao");
-    expect(dayQualityOf(69)).toBe("binh-thuong");
-    expect(dayQualityOf(46)).toBe("binh-thuong");
-    expect(dayQualityOf(45)).toBe("hac-dao");
-    // 10/12/2026: trực Phá → hắc đạo tham khảo.
+  it("hoàng/hắc đạo follows the 12 thần, not the trực score", () => {
+    // 10/12/2026: trực Phá but Tư Mệnh hoàng đạo (xemngay, xemlicham,
+    // lichvannien365 agree).
     const pha = calendarCellInfo({ day: 10, month: 12, year: 2026 });
     expect(pha.truc).toBe("Phá");
-    expect(pha.quality).toBe("hac-dao");
+    expect(pha.than).toBe("Tư Mệnh");
+    expect(pha.quality).toBe("hoang-dao");
+    // 18/12/2026: Bạch Hổ hắc đạo.
+    const bachHo = calendarCellInfo({ day: 18, month: 12, year: 2026 });
+    expect(bachHo.quality).toBe("hac-dao");
   });
 });
 

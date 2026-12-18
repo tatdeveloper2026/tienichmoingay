@@ -15,7 +15,7 @@ import { faqJsonLd, webPageJsonLd } from "@/lib/seo/jsonld";
 import { indexableYearRange, yearMetadata } from "@/lib/seo/site";
 import { yearParamSchema } from "@/lib/validation/schemas";
 import { formatSolar } from "@/lib/calendar/format";
-import { scoreDay } from "@/lib/calendar/detail";
+import { isGoodDay, scoreDay } from "@/lib/calendar/detail";
 import { addDays, diffDays } from "@/lib/calendar/lunar";
 import { Badge, Card, buttonLinkClass } from "@/components/ui/primitives";
 
@@ -66,12 +66,13 @@ export default async function LichAmYearPage({
   const info = calendarService.lunarYear(year);
   const today = calendarService.today();
 
-  // Good-day statistics for the lunar year (transparent trực scoring).
+  // Good-day statistics for the lunar year: hoàng đạo + trực score ≥ 70,
+  // same rule as /ngay-tot.
   const yearDays = Array.from({ length: info.totalDays }, (_, i) =>
     addDays(info.tet, i),
   );
   const goodCount = yearDays.filter(
-    (date) => scoreDay(calendarService.dayDetail(date), "viec-chung").score >= 70,
+    (date) => isGoodDay(scoreDay(calendarService.dayDetail(date), "viec-chung")),
   ).length;
   const upcomingGood =
     diffDays(today, info.tet) <= 0
@@ -185,8 +186,8 @@ export default async function LichAmYearPage({
       <section aria-labelledby="year-stats" className="mt-10">
         <SectionHeading id="year-stats">Ngày tốt trong năm {year}</SectionHeading>
         <p className="mt-2 max-w-3xl leading-7 text-muted">
-          Theo điểm trực ngày cho việc chung, năm {year} có {goodCount} ngày
-          đạt từ 70 điểm trên tổng số {info.totalDays} ngày. Đây là thống kê
+          Năm {year} có {goodCount} ngày hoàng đạo đạt từ 70 điểm trực ngày
+          cho việc chung trên tổng số {info.totalDays} ngày. Đây là thống kê
           tham khảo theo lịch vạn niên.
         </p>
         {upcomingGood.length > 0 ? (
@@ -199,7 +200,8 @@ export default async function LichAmYearPage({
                   </p>
                   <p className="mt-1 text-sm text-muted">
                     Âm lịch {detail.lunar.day}/{detail.lunar.month} · ngày{" "}
-                    {detail.dayCanChi.label} · trực {detail.truc} · {score} điểm
+                    {detail.dayCanChi.label} · {detail.than.name} hoàng đạo · trực{" "}
+                    {detail.truc} · {score} điểm
                   </p>
                 </Card>
               </li>

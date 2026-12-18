@@ -1,6 +1,7 @@
 import type { DayDetail } from "@/lib/calendar/types";
 import { formatLunarLong, formatSolar, formatSolarLong } from "@/lib/calendar/format";
 import { Badge, Card } from "@/components/ui/primitives";
+import { thanLabel } from "@/lib/calendar/than";
 import { dayQuality } from "./TodayHero";
 
 /** Presentational day-detail card; usable from server or client trees. */
@@ -13,8 +14,8 @@ export function DayDetailCard({ detail }: { detail: DayDetail }) {
     ["Can Chi tháng", detail.monthCanChi.label],
     ["Can Chi năm", detail.yearCanChi.label],
     ["Ngũ hành nạp âm (ngày)", detail.napAm],
-    ["Trực ngày", detail.truc],
-    ["Ngày tốt/xấu", `${quality.label} · trực ${detail.truc}`],
+    ["Hoàng đạo / hắc đạo", `${thanLabel(detail.than)} (tham khảo)`],
+    ["Điểm trực (việc chung)", quality.label],
     ["Tiết khí", detail.solarTerm],
     ["Pha mặt trăng", `${detail.moonPhaseLabel} · sáng khoảng ${Math.round(detail.moonIllumination * 100)}%`],
   ];
@@ -68,8 +69,8 @@ export function DayDetailCard({ detail }: { detail: DayDetail }) {
       </div>
       <p className="mt-4 text-xs leading-5 text-muted">
         Ngày âm tính thật bằng thuật toán lịch Việt Nam (Asia/Ho_Chi_Minh,
-        UTC+7). Đánh giá ngày tốt/xấu và giờ hoàng đạo theo lịch vạn niên,
-        chỉ mang tính tham khảo văn hóa.
+        UTC+7). Ngày hoàng đạo/hắc đạo theo 12 thần trực nhật, điểm trực và giờ
+        hoàng đạo theo lịch vạn niên, chỉ mang tính tham khảo văn hóa.
       </p>
     </Card>
   );
