@@ -1,4 +1,4 @@
-# Bàn giao tienichmoingay.com (cập nhật 17/12/2026)
+# Bàn giao tienichmoingay.com (cập nhật 18/12/2026)
 
 Đọc file này trước khi làm tiếp trên máy khác. Code + plan + nội dung cụm kí tự đặc biệt đều nằm trong repo này.
 
@@ -6,7 +6,7 @@
 
 | Hạng mục | Trạng thái |
 |---|---|
-| Site | ✅ LIVE https://tienichmoingay.com — cụm **lịch âm** (layout làm bằng MuseAI, Next.js 16) |
+| Site | ✅ LIVE https://tienichmoingay.com — cụm **lịch âm** (layout MuseAI, Next.js 16) + cụm **kí tự đặc biệt** `/ki-tu-dac-biet` (10 trang, 18/12). Sitemap 32 URL |
 | Hosting | Cloudflare Workers (gói free) qua OpenNext. Worker `tienichmoingay` (prod), `tienichmoingay-dev` (bản thử, noindex) |
 | Domain | Mua ở **Spaceship** (16/12/2026), DNS đã chuyển về Cloudflare (nameserver `laylah` / `lou`). Custom domain apex + www gắn vào Worker |
 | Google Search Console | File xác minh `public/googleabc78b8eaa46e3af.html` (URL-prefix). **KHÔNG xoá file này** |
@@ -47,6 +47,13 @@ bun run deploy         # build + deploy PROD (tienichmoingay.com)
 - Tốc độ: ảnh 1200px (541 KB → ~150 KB), `images.unoptimized`, cache tĩnh. CSP cho phép Cloudflare Web Analytics.
 - iPhone: ô nhập 16px (không tự zoom), nút chia sẻ có dự phòng clipboard → ô chọn chữ, form liên hệ không báo "thành công" giả, mailto ≤ 1800 ký tự (dài hơn thì tự copy nội dung).
 
+## 3b. Việc đã làm 18/12 (prod `17973e4`)
+
+- **Cụm `/ki-tu-dac-biet`** (hub + free-fire, khoang-trang, quan-doan, lien-quan, ten-nu, chu-in-dam-facebook, bio-tiktok, trai-tim, chu-nho): trang tĩnh (`force-static`, slug lạ → 404), mẫu nằm trong HTML, công cụ chạy trong trình duyệt. Code: `lib/fancy/`, `lib/ki-tu/`, `features/ki-tu-dac-biet/`, `app/ki-tu-dac-biet/`. Thêm vào header/footer, `/tien-ich`, trang chủ, sitemap. Chính sách bảo mật: có localStorage (danh sách tên đã lưu ⭐).
+- **Ngày hoàng đạo theo 12 thần** (`lib/calendar/than.ts`): theo **tháng âm** (tháng 1 = Dần, tháng nhuận như tháng thường) — đối chiếu xemngay.com, xemlicham.com, lichvannien365.com 22 ngày × 3 trang khớp 66/66. `/ngay-tot`: ngày tốt = hoàng đạo **và** điểm trực ≥ 70 (ít ngày hơn trước, không còn mâu thuẫn với chấm trên lịch).
+- Kiểm tra: 165 test; Playwright giả iPhone 13 13 trang 0 tràn/0 lỗi, nút copy chạy; Lighthouse prod `/ki-tu-dac-biet*` perf 90 / a11y 100 / BP 100 / SEO 100. Worker 1,18 MB gzip. **Chưa thử iPhone thật.**
+- Còn mở: ký tự có thể không hiện trên iOS (𓆩 𓆪, ঔৣ, ᰔ, ᑫ, gạch ngang/gạch dưới) — FAQ đã nói; `/gioi-thieu` mới mô tả cụm lịch.
+
 ## 4. Việc còn dở
 
 ### User làm
@@ -57,7 +64,7 @@ bun run deploy         # build + deploy PROD (tienichmoingay.com)
 - [ ] Cho tài khoản GitHub làm việc quyền ghi repo (17/12: `nguyenthanhtat` bị 403).
 
 ### Claude làm tiếp (theo plan)
-1. **Cụm kí tự đặc biệt → `/ki-tu-dac-biet/*`** trong site này. Nguồn sẵn ở `docs/ki-tu-dac-biet/src/` (viết cho TanStack, cần port sang Next App Router):
+1. ~~Cụm kí tự đặc biệt~~ ✅ 18/12. Mở rộng tiếp lên 40–60 trang (theo PLAN-goc) khi GSC có số liệu. Nguồn gốc vẫn giữ ở `docs/ki-tu-dac-biet/` để tham khảo. Nguồn sẵn ở `docs/ki-tu-dac-biet/src/` (viết cho TanStack, cần port sang Next App Router):
    - `fancy/` — 15 kiểu chữ Unicode, giữ/bỏ dấu, 12 khung, đếm ký tự, khoảng trắng tàng hình (+ test).
    - `data/tool-pages/{game,social}.ts` — **10 trang đã có nội dung** (40–44 mẫu riêng/trang, 2 mục hướng dẫn, FAQ): trang trụ, free-fire, khoang-trang, quan-doan, lien-quan, ten-nu, chu-in-dam-facebook, bio-tiktok, trai-tim, chu-nho. `pages.test.ts` chặn trang mỏng (< 40 mẫu, trùng > 10%, title/desc dài).
    - `hooks/useFancyTool.ts` — toàn bộ state công cụ (thêm `"use client"` khi port). `copy.ts` — copy có dự phòng cho Zalo/FB.
@@ -74,7 +81,6 @@ bun run deploy         # build + deploy PROD (tienichmoingay.com)
 ### Theo dõi
 - CPU Worker: render trang mới 100–550 ms (gói free ghi 10 ms). 17/12: 617 request, 0 lỗi. Thấy lỗi 1102 → cân nhắc Workers Paid $5 hoặc prerender trang năm.
 - KV free 1.000 lần ghi/ngày — nếu bot quét nhiều trang năm thì xem lại.
-- "Ngày hoàng đạo" trên lịch tính theo điểm trực, không theo 12 thần (Thanh Long, Minh Đường…) như site khác → có thể khác kết quả đối thủ.
 - Trước 1968 VN dùng lịch UTC+8, code dùng UTC+7 cho mọi năm → ngày sinh âm người lớn tuổi có thể lệch.
 
 ## 5. Plan tổng (tóm tắt — bản đầy đủ: `docs/ki-tu-dac-biet/PLAN-goc.md`)
