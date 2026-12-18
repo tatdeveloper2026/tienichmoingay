@@ -41,7 +41,7 @@ export const ROUTES: Record<string, RouteSeo> = {
     description:
       "Xem lịch âm hôm nay, lịch vạn niên, can chi, tiết khí, giờ hoàng đạo và đổi ngày âm dương nhanh, chính xác theo múi giờ Việt Nam.",
     ogImage: "/og/home.jpg",
-    lastModified: CONTENT_UPDATED,
+    lastModified: "2026-12-18",
     inSitemap: true, priority: 1, changeFrequency: "daily",
   },
   lichAm: {
@@ -90,7 +90,7 @@ export const ROUTES: Record<string, RouteSeo> = {
     title: "Tiện Ích Lịch — Công Cụ Tra Cứu Lịch Âm Miễn Phí",
     description:
       "Tổng hợp tiện ích lịch miễn phí: đổi ngày âm dương, xem ngày tốt, lịch vạn niên, đếm ngược Tết, ngày rằm và mùng 1.",
-    lastModified: CONTENT_UPDATED,
+    lastModified: "2026-12-18",
     inSitemap: true, priority: 0.7, changeFrequency: "monthly",
   },
   ngayRam: {
@@ -162,7 +162,7 @@ export const ROUTES: Record<string, RouteSeo> = {
     title: "Chính Sách Bảo Mật | Tiện Ích Mỗi Ngày",
     description:
       "Chính sách bảo mật của tienichmoingay.com: dữ liệu thu thập, cookie, quảng cáo Google AdSense và quyền của người dùng.",
-    lastModified: CONTENT_UPDATED,
+    lastModified: "2026-12-18",
     inSitemap: true, priority: 0.3, changeFrequency: "yearly",
   },
   dieuKhoan: {

@@ -100,6 +100,14 @@ export const TOOLS: ToolInfo[] = [
     keywords: "dem ngay ky niem 100 ngay 1000 ngay anniversary",
   },
   {
+    path: "/ki-tu-dac-biet",
+    name: "Kí Tự Đặc Biệt",
+    shortName: "Kí Tự Đặc Biệt",
+    description: "Chữ kiểu, ký hiệu đẹp cho tên game Free Fire, Liên Quân, bio TikTok, Facebook. Copy 1 chạm.",
+    icon: "type",
+    keywords: "ki tu dac biet ky tu dac biet chu dep ten game free fire lien quan quan doan khoang trang bio tiktok facebook trai tim chu nho",
+  },
+  {
     path: "/tien-ich",
     name: "Tiện Ích Lịch & Ngày Tháng",
     shortName: "Tiện Ích",
@@ -114,11 +122,15 @@ export const NAV_ITEMS = [
   { path: "/lich-van-nien", label: "Lịch Vạn Niên" },
   { path: "/ngay-tot", label: "Ngày Tốt" },
   { path: "/doi-ngay-am-duong", label: "Đổi Ngày Âm Dương" },
+  { path: "/ki-tu-dac-biet", label: "Kí Tự Đặc Biệt" },
   { path: "/tien-ich", label: "Tiện Ích" },
 ] as const;
 
 export function relatedTools(currentPath: string, count = 4): ToolInfo[] {
-  const pool = TOOLS.filter((tool) => tool.path !== currentPath && tool.path !== "/tien-ich");
+  // Chỉ gợi ý công cụ lịch cho nhau (cụm kí tự đặc biệt có link nội bộ riêng).
+  const pool = TOOLS.filter(
+    (tool) => tool.path !== currentPath && tool.path !== "/tien-ich" && tool.path !== "/ki-tu-dac-biet",
+  );
   const start = Math.max(0, TOOLS.findIndex((tool) => tool.path === currentPath));
   return Array.from({ length: Math.min(count, pool.length) }, (_, i) => pool[(start + i) % pool.length]!);
 }

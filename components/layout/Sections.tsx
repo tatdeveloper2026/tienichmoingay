@@ -56,7 +56,9 @@ const TOOL_ACCENTS: Record<string, { icon: string; bar: string; cta: string }> =
   "/dem-ngay-ky-niem": { icon: "bg-clay/10 text-clay", bar: "bg-clay", cta: "text-clay" },
   "/ngay-ram-mung-1": { icon: "bg-gold/20 text-gold-dark", bar: "bg-gold", cta: "text-gold-dark" },
 };
+const KI_TU_ACCENT = { icon: "bg-jade/10 text-jade", bar: "bg-jade", cta: "text-jade" };
 export function toolAccent(path: string) {
+  if (path === "/ki-tu-dac-biet" || path.startsWith("/ki-tu-dac-biet/")) return KI_TU_ACCENT;
   return TOOL_ACCENTS[path] ?? { icon: "bg-gold/15 text-primary", bar: "bg-gold", cta: "text-primary" };
 }
 

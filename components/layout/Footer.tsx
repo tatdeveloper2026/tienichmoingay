@@ -37,6 +37,11 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/ki-tu-dac-biet" className="text-ivory/80 hover:text-gold">
+                Kí tự đặc biệt
+              </Link>
+            </li>
           </ul>
         </nav>
 

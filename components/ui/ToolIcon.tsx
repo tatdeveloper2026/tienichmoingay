@@ -3,6 +3,7 @@ import {
   Cake,
   CalendarDays,
   Compass,
+  Copy,
   Flag,
   Heart,
   Hourglass,
@@ -11,8 +12,11 @@ import {
   Repeat,
   Search,
   Share2,
+  Shuffle,
   Sigma,
   Sparkles,
+  Star,
+  Type,
   Wrench,
   X,
   type LucideIcon,
@@ -40,6 +44,10 @@ const ICONS: Record<string, LucideIcon> = {
   x: X,
   share: Share2,
   arrow: ArrowRight,
+  type: Type,
+  copy: Copy,
+  star: Star,
+  shuffle: Shuffle,
 };
 
 export function ToolIcon({

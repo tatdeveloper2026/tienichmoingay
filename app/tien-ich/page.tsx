@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AdSlot } from "@/components/layout/AdSlot";
 import { Breadcrumb, homeBreadcrumb } from "@/components/layout/Breadcrumb";
-import { ChonTienIch, FaqSection, PageHero, SeoContent, SectionHeading } from "@/components/layout/Sections";
+import { ChonTienIch, FaqSection, PageHero, SeoContent, SectionHeading, ToolCard } from "@/components/layout/Sections";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqJsonLd, webPageJsonLd } from "@/lib/seo/jsonld";
 import { ROUTES, buildMetadata } from "@/lib/seo/site";
 import { TOOLS } from "@/lib/seo/tools";
 import { todayInVietnam } from "@/lib/calendar/lunar";
+import { PUBLISHED_TOOL_PAGES } from "@/lib/ki-tu/pages";
+import { kiTuToolInfo } from "@/lib/ki-tu/seo";
 
 export const metadata: Metadata = buildMetadata(ROUTES.tienIch!);
 
@@ -25,6 +27,17 @@ export default function TienIchPage() {
       <Breadcrumb items={homeBreadcrumb("Tiện Ích", "/tien-ich")} />
       <PageHero eyebrow="Công cụ hữu ích cho cuộc sống" title="Tiện Ích Lịch & Ngày Tháng" subtitle="Mười công cụ lịch và ngày tháng miễn phí. Chọn một công cụ bên dưới để bắt đầu." />
       <ChonTienIch className="mt-2" />
+      <section aria-labelledby="ki-tu-dac-biet-heading" className="mt-14">
+        <SectionHeading id="ki-tu-dac-biet-heading" eyebrow="Chữ đẹp & ký hiệu">Kí tự đặc biệt</SectionHeading>
+        <p className="mt-2 max-w-3xl leading-7 text-muted">
+          Tạo chữ kiểu và ký hiệu đẹp cho tên game, bio TikTok, Facebook. Gõ tên, chọn kiểu rồi copy 1 chạm.
+        </p>
+        <div className="mt-5 grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 [&>*]:h-full">
+          {PUBLISHED_TOOL_PAGES.map((page) => (
+            <ToolCard key={page.slug || "hub"} tool={kiTuToolInfo(page)} />
+          ))}
+        </div>
+      </section>
       <AdSlot slot="tien-ich-after-tools" variant="in-content" className="mt-10" />
       <section aria-labelledby="url-index" className="mt-10">
         <SectionHeading id="url-index">Mục lục trang</SectionHeading>

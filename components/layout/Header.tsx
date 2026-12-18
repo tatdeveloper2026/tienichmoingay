@@ -60,8 +60,8 @@ export function Header() {
   }, [query]);
 
   const isActive = (path: string) =>
-    path === "/lich-am"
-      ? pathname === "/lich-am" || pathname.startsWith("/lich-am/")
+    path === "/lich-am" || path === "/ki-tu-dac-biet"
+      ? pathname === path || pathname.startsWith(`${path}/`)
       : pathname === path;
 
   return (
@@ -91,9 +91,9 @@ export function Header() {
               href={item.path}
               aria-current={isActive(item.path) ? "page" : undefined}
               className={cn(
-                "relative rounded-xl px-3 py-2 text-sm font-semibold transition-colors hover:bg-surface hover:text-primary",
+                "relative whitespace-nowrap rounded-xl px-2.5 py-2 text-sm font-semibold transition-colors hover:bg-surface hover:text-primary xl:px-3",
                 isActive(item.path)
-                  ? "bg-primary/10 text-primary after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-gold"
+                  ? "bg-primary/10 text-primary after:absolute after:inset-x-2.5 after:-bottom-0.5 xl:after:inset-x-3 after:h-0.5 after:rounded-full after:bg-gold"
                   : "text-ink",
               )}
             >
@@ -135,8 +135,8 @@ export function Header() {
               ref={searchInputRef}
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Tìm tiện ích: lịch âm, ngày tốt, đếm ngược Tết…"
-              className="min-h-11 w-full rounded-xl border border-line bg-ivory px-4 py-2 text-sm"
+              placeholder="Tìm tiện ích: lịch âm, ngày tốt, kí tự đặc biệt…"
+              className="min-h-11 w-full rounded-xl border border-line bg-ivory px-4 py-2 text-base sm:text-sm"
             />
             {results.length === 0 ? (
               <p className="py-4 text-sm text-muted">

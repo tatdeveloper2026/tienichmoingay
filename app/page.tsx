@@ -79,6 +79,11 @@ export default function HomePage() {
       </div>
 
       <ChonTienIch className="mt-12" />
+      <p className="mt-5 text-sm">
+        <Link href="/ki-tu-dac-biet" className="font-semibold text-primary">
+          Mới: Kí tự đặc biệt — chữ đẹp, ký hiệu cho tên game và bio, copy 1 chạm →
+        </Link>
+      </p>
 
       <section aria-labelledby="home-calendar" className="mt-14">
         <div className="flex flex-wrap items-end justify-between gap-3">

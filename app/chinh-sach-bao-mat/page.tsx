@@ -13,7 +13,8 @@ const SECTIONS: Array<[string, Paragraph[]]> = [
   ["1. Dữ liệu chúng tôi thu thập", [
     "Website không có tài khoản người dùng, không yêu cầu đăng ký hay đăng nhập và không lưu thông tin cá nhân của bạn trên máy chủ.",
     "Các công cụ (lịch âm, đổi ngày, xem ngày tốt, tính tuổi, đếm ngày…) tính toán từ ngày bạn nhập ngay trên trình duyệt hoặc trên máy chủ khi tải trang. Ngày bạn nhập không được lưu lại và không gắn với danh tính của bạn.",
-    "Website hiện không dùng localStorage, không đặt cookie riêng và không cài công cụ phân tích hành vi theo từng người dùng (như Google Analytics). Để biết số lượt xem trang, website dùng Cloudflare Web Analytics — xem mục 3.",
+    "Công cụ kí tự đặc biệt đổi kiểu chữ ngay trên trình duyệt của bạn: chữ bạn gõ không được gửi về máy chủ. Nếu bạn bấm lưu (dấu sao), danh sách tên đã lưu chỉ nằm trong bộ nhớ trình duyệt (localStorage) trên thiết bị của bạn; xóa dữ liệu trình duyệt là xóa danh sách này.",
+    "Ngoài danh sách tên đã lưu nói trên, website không dùng localStorage, không đặt cookie riêng và không cài công cụ phân tích hành vi theo từng người dùng (như Google Analytics). Để biết số lượt xem trang, website dùng Cloudflare Web Analytics — xem mục 3.",
   ]],
   ["2. Form liên hệ", [
     `Form liên hệ không gửi dữ liệu về máy chủ của chúng tôi: khi bạn bấm gửi, nội dung được chuyển sang ứng dụng email trên thiết bị của bạn. Chúng tôi chỉ nhận được thông tin (tên, email, nội dung) khi bạn chủ động gửi email tới ${CONTACT_EMAIL}, và chỉ dùng thông tin đó để trả lời bạn.`,
@@ -85,7 +86,7 @@ export default function ChinhSachBaoMatPage() {
       <JsonLd data={webPageJsonLd({ path: "/chinh-sach-bao-mat", name: ROUTES.chinhSachBaoMat!.title, description: ROUTES.chinhSachBaoMat!.description, breadcrumbs: homeBreadcrumb("Chính Sách Bảo Mật", "/chinh-sach-bao-mat") })} />
       <Breadcrumb items={homeBreadcrumb("Chính Sách Bảo Mật", "/chinh-sach-bao-mat")} />
       <PageHero eyebrow="Pháp lý" title="Chính Sách Bảo Mật" subtitle="Cách tienichmoingay.com xử lý dữ liệu, cookie và quảng cáo." />
-      <p className="mb-8 text-sm text-muted">Cập nhật lần cuối: 17/12/2026</p>
+      <p className="mb-8 text-sm text-muted">Cập nhật lần cuối: 18/12/2026</p>
       <div className="max-w-3xl space-y-8">
         {SECTIONS.map(([heading, paragraphs]) => (
           <section key={heading}>

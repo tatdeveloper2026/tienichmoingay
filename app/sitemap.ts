@@ -6,6 +6,7 @@ import {
   indexableYearRange,
 } from "@/lib/seo/site";
 import { todayInVietnam } from "@/lib/calendar/lunar";
+import { PUBLISHED_TOOL_PAGES, toolPath } from "@/lib/ki-tu/pages";
 
 /**
  * Sitemap generated from the central route inventory. lastModified is
@@ -40,5 +41,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
   );
 
-  return [...staticRoutes, ...yearRoutes];
+  // Cụm kí tự đặc biệt: lastmod thật của từng trang (lib/ki-tu/tool-pages).
+  const kiTuRoutes = PUBLISHED_TOOL_PAGES.map((page) => ({
+    url: absoluteUrl(toolPath(page.slug)),
+    lastModified: page.lastmod,
+    changeFrequency: "monthly" as const,
+    priority: page.slug ? 0.7 : 0.8,
+  }));
+
+  return [...staticRoutes, ...yearRoutes, ...kiTuRoutes];
 }
