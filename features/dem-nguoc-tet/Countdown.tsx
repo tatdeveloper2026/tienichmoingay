@@ -13,10 +13,10 @@ interface Remaining {
   passed: boolean;
 }
 
-function remainingUntil(tet: SolarDate): Remaining {
+export function remainingUntil(tet: SolarDate, now: number): Remaining {
   // Tết begins at 00:00 Vietnam time = 17:00 UTC the previous day.
   const target = Date.UTC(tet.year, tet.month - 1, tet.day - 1, 17, 0, 0);
-  const diff = target - Date.now();
+  const diff = target - now;
   if (diff <= 0) {
     return { days: 0, hours: 0, minutes: 0, seconds: 0, passed: true };
   }
@@ -35,19 +35,30 @@ function remainingUntil(tet: SolarDate): Remaining {
  * (SEO/no-JS); the client derives the target Tết from the real Vietnam
  * date, so a stale ISR page (or crossing Tết) needs no server refresh.
  */
-export function Countdown({ serverToday }: { serverToday: SolarDate }) {
+export function Countdown({
+  serverToday,
+  serverNow,
+}: {
+  serverToday: SolarDate;
+  /** Date.now() at server render. The hydration render must use the
+   * same instant as the server HTML: React does not patch mismatched
+   * text on hydration, and later ticks only touch text whose value
+   * changed — a client-time initial state left the server's stale
+   * days/hours/minutes on screen until that unit next changed. */
+  serverNow: number;
+}) {
   const today = useVietnamToday(serverToday);
   const tet = useMemo(() => tetView(today).tet, [today]);
   // The first render (server and hydration) always shows the timer;
   // the "Tết đã đến" branch is only switched on in the effect, so a
   // stale cached page never causes a structural hydration mismatch.
   const [remaining, setRemaining] = useState<Remaining>(() => ({
-    ...remainingUntil(tet),
+    ...remainingUntil(tet, serverNow),
     passed: false,
   }));
 
   useEffect(() => {
-    const tick = () => setRemaining(remainingUntil(tet));
+    const tick = () => setRemaining(remainingUntil(tet, Date.now()));
     const first = window.setTimeout(tick, 0);
     const timer = window.setInterval(tick, 1000);
     return () => {
@@ -76,9 +87,8 @@ export function Countdown({ serverToday }: { serverToday: SolarDate }) {
       className="band-vermilion double-frame-dark grid grid-cols-4 gap-2 rounded-[1.6rem] p-4 sm:gap-4 sm:p-7"
       role="timer"
       aria-label={`Còn ${remaining.days} ngày ${remaining.hours} giờ ${remaining.minutes} phút đến Tết`}
-      // The prerendered HTML carries the build/revalidate-time value;
-      // the client recomputes with the current second, so the first
-      // client render legitimately differs from the server text.
+      // Hydration renders the server instant (serverNow); the first tick
+      // right after mount switches to the real time.
       suppressHydrationWarning
     >
       {units.map(([value, label]) => (

@@ -11,5 +11,7 @@ export default defineConfig([
     ".wrangler/**",
     "node_modules/**",
     "public/**",
+    "test-results/**",
+    "playwright-report/**",
   ]),
 ]);

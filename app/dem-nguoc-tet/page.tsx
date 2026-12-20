@@ -28,7 +28,7 @@ export default function DemNguocTetPage() {
       <JsonLd data={faqJsonLd(DEM_NGUOC_FAQ)} />
       <Breadcrumb items={homeBreadcrumb("Đếm Ngược Tết", "/dem-nguoc-tet")} />
       <PageHero eyebrow="Tết Nguyên Đán" title="Đếm Ngược Tết" subtitle={<TodayText kind="tetSubtitle" serverToday={today} />} />
-      <Countdown serverToday={today} />
+      <Countdown serverToday={today} serverNow={calendarService.nowMs()} />
       <div className="mt-8 grid gap-4 sm:grid-cols-5">
         <figure className="double-frame overflow-hidden rounded-[1.6rem] sm:col-span-3">
           <VietLandscape

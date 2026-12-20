@@ -35,6 +35,11 @@ export const calendarService = {
   today(): SolarDate {
     return todayInVietnam();
   },
+  /** Render instant (ms) — passed to client countdowns so hydration
+   * reproduces the server HTML exactly. */
+  nowMs(): number {
+    return Date.now();
+  },
   todayDetail(): DayDetail {
     return todayDetail();
   },
