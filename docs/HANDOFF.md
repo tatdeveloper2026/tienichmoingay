@@ -67,6 +67,14 @@ bun run deploy         # build + deploy PROD (tienichmoingay.com)
 - Ký hiệu rủi ro iOS: ꒰ ꒱ ꒳, ໒ ა ୨ ୧ ପ ଓ ૮ ﻌ (FAQ `/cute` có cảnh báo).
 - Sức khỏe 18–20/12: Worker 0 lỗi (3,4–4,9k req/ngày, CPU p50 5–10 ms, p99 ~260 ms), KV ghi ~100/ngày, Googlebot đã quét. 215 test.
 
+## 3d. 20/12 tối: e2e + sửa lỗi 500 (prod `20de52f`)
+
+- **Bộ e2e Playwright** (`e2e/`, `playwright.config.ts`): `iphone` = WebKit giả iPhone 13 (gần Safari), `desktop` = Chrome. Kiểm mọi URL sitemap (200, 1 h1, title/desc, canonical, JSON-LD, không tràn, không lỗi console), link nội bộ, 404, robots, file GSC, www/http redirect, X-Robots dev/prod, công cụ lịch với giá trị đã biết (Tết 2027 = 06/02, Bính Ngọ 2026, đồng hồ giả), 20 trang kí tự (gõ, giữ/bỏ dấu, copy, lưu ⭐ qua reload). Chạy: `bunx playwright install webkit chromium` (1 lần) → `bun run e2e` (dev) / `BASE_URL=https://tienichmoingay.com bun run e2e` (~3 phút). Prod 20/12: 90 đạt, 8 bỏ qua.
+- 🔴→✅ **Prod trả 500 cho ~23% request khi nhiều request cùng lúc** (từ lúc launch). Log: "This promise was created by a request that has since ended…". Nguyên nhân: compatibility_date 2026-12 bật mặc định `handle_cross_request_promise_resolution`, OpenNext dùng chung promise giữa request. Sửa: thêm cờ `no_handle_cross_request_promise_resolution` (`wrangler.jsonc`). Sau sửa: 120/120 request song song trả 200 (dev + prod).
+  - ⚠️ **Bài học giám sát:** GraphQL `workersInvocationsAdaptive.errors` báo **0** dù có 500 (OpenNext tự trả 500, Worker không ném lỗi) → theo dõi bằng **mã HTTP** (`httpRequestsAdaptiveGroups` theo `edgeResponseStatus`) hoặc chạy e2e, không tin cột errors.
+  - Đổi `compatibility_date` / nâng OpenNext sau này → chạy lại phép thử tải song song + e2e.
+- Sửa **đồng hồ đếm ngược Tết** (`features/dem-nguoc-tet/Countdown.tsx`): ngày/giờ/phút đứng ở giá trị lúc cache (tới 6h), chỉ giây chạy → giờ server truyền `serverNow`, client chạy theo giờ thật.
+
 ## 4. Việc còn dở
 
 ### User làm
