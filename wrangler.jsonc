@@ -3,7 +3,11 @@
   "main": "cf-worker.ts",
   "name": "tienichmoingay",
   "compatibility_date": "2026-12-01",
-  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // no_handle_cross_request_promise_resolution: 20/12 prod trả 500 ~5–20% request
+  // ("This promise was created by a request that has since ended, so it can never
+  // settle") — OpenNext/Next dùng chung promise giữa các request (ISR/queue trong
+  // bộ nhớ). Tắt cờ này để quay về hành vi cũ. Bỏ khi OpenNext hết dùng chung promise.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public", "no_handle_cross_request_promise_resolution"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS", "html_handling": "none" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "tienichmoingay" }],
   // Cache ISR (trang "hôm nay" revalidate 30 phút) — KV free 1.000 lượt ghi/ngày
