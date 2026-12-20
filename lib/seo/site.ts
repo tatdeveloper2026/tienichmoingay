@@ -90,7 +90,7 @@ export const ROUTES: Record<string, RouteSeo> = {
     title: "Tiện Ích Lịch — Công Cụ Tra Cứu Lịch Âm Miễn Phí",
     description:
       "Tổng hợp tiện ích lịch miễn phí: đổi ngày âm dương, xem ngày tốt, lịch vạn niên, đếm ngược Tết, ngày rằm và mùng 1.",
-    lastModified: "2026-12-18",
+    lastModified: "2026-12-20",
     inSitemap: true, priority: 0.7, changeFrequency: "monthly",
   },
   ngayRam: {
@@ -145,8 +145,8 @@ export const ROUTES: Record<string, RouteSeo> = {
     path: "/gioi-thieu",
     title: "Giới Thiệu | Tiện Ích Mỗi Ngày",
     description:
-      "Giới thiệu Tiện Ích Mỗi Ngày: công cụ tra cứu lịch âm, lịch vạn niên và tiện ích ngày tháng miễn phí cho người Việt.",
-    lastModified: CONTENT_UPDATED,
+      "Giới thiệu Tiện Ích Mỗi Ngày: công cụ lịch âm, lịch vạn niên và tạo kí tự đặc biệt, chữ đẹp miễn phí cho người Việt.",
+    lastModified: "2026-12-20",
     inSitemap: true, priority: 0.4, changeFrequency: "yearly",
   },
   lienHe: {

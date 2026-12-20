@@ -54,6 +54,13 @@ bun run deploy         # build + deploy PROD (tienichmoingay.com)
 - Kiểm tra: 165 test; Playwright giả iPhone 13 13 trang 0 tràn/0 lỗi, nút copy chạy; Lighthouse prod `/ki-tu-dac-biet*` perf 90 / a11y 100 / BP 100 / SEO 100. Worker 1,18 MB gzip. **Chưa thử iPhone thật.**
 - Còn mở: ký tự có thể không hiện trên iOS (𓆩 𓆪, ঔৣ, ᰔ, ᑫ, gạch ngang/gạch dưới) — FAQ đã nói; `/gioi-thieu` mới mô tả cụm lịch.
 
+## 3c. Đợt 2 kí tự đặc biệt (20/12, branch `feat/ki-tu-batch2`, CHƯA deploy)
+
+- +10 trang (tổng 20): pubg, roblox, play-together, ten-game-nam, ten-game-hai-huoc, ten-game-tieng-anh (`tool-pages/game-more.ts`), cute, vuong-mien, ngoi-sao, ten-tiktok (`tool-pages/social-more.ts`). Nhóm ký hiệu mới: cute, kaomoji, hoang-gia, sao-mau; khung mới `ʚ ɞ` (FRAMES[12]).
+- Làm giàu thay vì tạo trang trùng: chữ nghiêng → `chu-in-dam-facebook` (mục + FAQ); tên FF ngầu → `ten-game-nam` + FAQ ở `free-fire`; tên LQ hài → FAQ `lien-quan`; tên game con gái → FAQ `ten-nu`.
+- PUBG/Roblox/Play Together: KHÔNG ghi giới hạn độ dài (không có nguồn) → không có bộ đếm. `/gioi-thieu` mô tả cả 2 cụm.
+- Ký tự rủi ro iOS (chưa thử máy thật): ꒰ ꒱ ꒳ (Yi), ໒ ა ୨ ୧ ପ ଓ ૮, ﻌ, ⸝; có FAQ cảnh báo ở `/cute`.
+
 ## 4. Việc còn dở
 
 ### User làm

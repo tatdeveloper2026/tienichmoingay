@@ -58,6 +58,39 @@ export const SYMBOL_GROUPS: SymbolGroup[] = [
     ),
   },
   {
+    id: "cute",
+    name: "Ký hiệu cute",
+    items: "꒰ ꒱ ꒳ ໒ ა ʚ ɞ ୨ ୧ ⋆ ˚ ｡ ﾟ ₊ ⊹ ✩ ♡ ᵕ ᴗ ω ﹏ ‿ ◡ 🎀 🧸 🍓 🐰 🐻 🌷 ☁︎".split(" ").map((char) => ({ char })),
+  },
+  {
+    id: "kaomoji",
+    name: "Mặt cười kaomoji",
+    items: [
+      "(◕‿◕)",
+      "(｡•ᴗ•｡)",
+      "(˶ᵔ ᵕ ᵔ˶)",
+      "ʕ•ᴥ•ʔ",
+      "(=^･ω･^=)",
+      "(っ˘ω˘ς)",
+      "(◍•ᴗ•◍)",
+      "(ㅅ´ ˘ `)",
+      "(｡>﹏<｡)",
+      "(●´ω｀●)",
+      "ฅ^•ﻌ•^ฅ",
+      "(╥﹏╥)",
+    ].map((char) => ({ char })),
+  },
+  {
+    id: "hoang-gia",
+    name: "Hoàng gia (emoji màu)",
+    items: "👑 💎 🏆 🥇 🔱 ⚜️ 🦁 🐉 🛡️ 🗡️ ⚔️ 🌟".split(" ").map((char) => ({ char })),
+  },
+  {
+    id: "sao-mau",
+    name: "Ngôi sao màu, lấp lánh",
+    items: "⭐ 🌟 ✨ 💫 🌠 🌌 🪐 🌙".split(" ").map((char) => ({ char })),
+  },
+  {
     id: "khoang-trang",
     name: "Các loại khoảng trắng",
     items: [

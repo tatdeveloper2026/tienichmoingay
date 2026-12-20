@@ -67,8 +67,18 @@ export const SOCIAL_PAGES: ToolPage[] = [
       "bio-tiktok",
       "trai-tim",
       "chu-nho",
+      "pubg",
+      "roblox",
+      "play-together",
+      "ten-game-nam",
+      "ten-game-hai-huoc",
+      "ten-game-tieng-anh",
+      "cute",
+      "vuong-mien",
+      "ngoi-sao",
+      "ten-tiktok",
     ],
-    lastmod: "2026-12-18",
+    lastmod: "2026-12-20",
     published: true,
   },
   {
@@ -117,6 +127,13 @@ export const SOCIAL_PAGES: ToolPage[] = [
           "Phần mềm đọc màn hình cho người khiếm thị có thể đọc sai loại chữ này, và tìm kiếm có thể không nhận ra. Hãy viết thông tin quan trọng như số điện thoại, địa chỉ bằng chữ thường.",
         ],
       },
+      {
+        title: "Chữ nghiêng cho Facebook và TikTok",
+        body: [
+          "Facebook và TikTok không có nút in nghiêng khi đăng bài hay viết bình luận. Chọn kiểu “In nghiêng”, “Nghiêng hiện đại” hoặc “Đậm nghiêng” ở công cụ bên trên, copy rồi dán là chữ giữ nguyên dáng nghiêng.",
+          "Chữ nghiêng hợp với câu trích dẫn, lời cảm ơn hoặc chú thích ngắn. “Nghiêng hiện đại” không chân nên dễ đọc hơn trên điện thoại so với “In nghiêng” có chân.",
+        ],
+      },
     ],
     faqs: [
       {
@@ -127,9 +144,13 @@ export const SOCIAL_PAGES: ToolPage[] = [
         q: "Chữ in đậm có dùng được ở Messenger và Zalo không?",
         a: "Có, vì đây là ký tự Unicode nên dán được vào hầu hết ứng dụng. Máy quá cũ có thể hiện ô vuông.",
       },
+      {
+        q: "Viết chữ nghiêng trên TikTok được không?",
+        a: "Được, cùng cách như Facebook: copy bản in nghiêng rồi dán vào chú thích video, bình luận hoặc tiểu sử TikTok. Chữ nghiêng cũng không có bản có dấu tiếng Việt.",
+      },
     ],
-    related: ["", "bio-tiktok", "chu-nho"],
-    lastmod: "2026-12-18",
+    related: ["", "bio-tiktok", "chu-nho", "ten-tiktok"],
+    lastmod: "2026-12-20",
     published: true,
   },
   {
@@ -183,7 +204,7 @@ export const SOCIAL_PAGES: ToolPage[] = [
     faqs: [
       {
         q: "Dùng chữ đặc biệt cho tên TikTok được không?",
-        a: "Bạn có thể thử với biệt danh hiển thị. Riêng ID (phần sau dấu @) chỉ dùng chữ cái, số, dấu chấm và gạch dưới.",
+        a: "Được với tên hiển thị, xem trang Tên TikTok đẹp trong mục “Xem thêm” để có mẫu riêng. Riêng ID (phần sau dấu @) chỉ dùng chữ cái, số, dấu chấm và gạch dưới.",
       },
       {
         q: "Vì sao bio bị mất xuống dòng?",
@@ -191,8 +212,8 @@ export const SOCIAL_PAGES: ToolPage[] = [
       },
       FAQ_SQUARE,
     ],
-    related: ["chu-nho", "trai-tim", "", "chu-in-dam-facebook"],
-    lastmod: "2026-12-18",
+    related: ["ten-tiktok", "chu-nho", "trai-tim", "", "chu-in-dam-facebook"],
+    lastmod: "2026-12-20",
     published: true,
   },
   {
@@ -261,8 +282,8 @@ export const SOCIAL_PAGES: ToolPage[] = [
         a: "Trên Windows, bấm phím Windows + dấu chấm để mở bảng emoji và ký hiệu. Trên Mac, bấm Control + Command + Space.",
       },
     ],
-    related: ["ten-nu", "", "bio-tiktok"],
-    lastmod: "2026-12-18",
+    related: ["ten-nu", "cute", "", "bio-tiktok"],
+    lastmod: "2026-12-20",
     published: true,
   },
   {

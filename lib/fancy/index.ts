@@ -19,6 +19,7 @@ export const FRAMES: readonly (readonly [string, string])[] = [
   ["✿", "✿"],
   ["⚡", "⚡"],
   ["ミ★", "★彡"],
+  ["ʚ", "ɞ"],
 ];
 
 const NO_FRAME = ["", ""] as const;
