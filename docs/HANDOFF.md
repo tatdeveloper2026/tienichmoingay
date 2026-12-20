@@ -61,6 +61,12 @@ bun run deploy         # build + deploy PROD (tienichmoingay.com)
 - PUBG/Roblox/Play Together: KHÔNG ghi giới hạn độ dài (không có nguồn) → không có bộ đếm. `/gioi-thieu` mô tả cả 2 cụm.
 - Ký tự rủi ro iOS (chưa thử máy thật): ꒰ ꒱ ꒳ (Yi), ໒ ა ୨ ୧ ପ ଓ ૮, ﻌ, ⸝; có FAQ cảnh báo ở `/cute`.
 
+## 3c. 20/12 (prod `8a7e6fb`)
+
+- **Kí tự đặc biệt đợt 2** (+10 trang, tổng 20; sitemap 42 URL): `pubg`, `roblox`, `play-together`, `ten-game-nam`, `ten-game-hai-huoc`, `ten-game-tieng-anh`, `cute`, `vuong-mien`, `ngoi-sao`, `ten-tiktok` — chọn theo Google Suggest VN 20/12. Dữ liệu: `lib/ki-tu/tool-pages/{game-more,social-more}.ts`. Ý định trùng trang cũ → làm giàu trang cũ (chữ nghiêng vào `chu-in-dam-facebook`, FAQ trỏ chéo). PUBG/Roblox/Play Together KHÔNG ghi giới hạn độ dài (không có nguồn). `/gioi-thieu` mô tả cả 2 cụm.
+- Ký hiệu rủi ro iOS: ꒰ ꒱ ꒳, ໒ ა ୨ ୧ ପ ଓ ૮ ﻌ (FAQ `/cute` có cảnh báo).
+- Sức khỏe 18–20/12: Worker 0 lỗi (3,4–4,9k req/ngày, CPU p50 5–10 ms, p99 ~260 ms), KV ghi ~100/ngày, Googlebot đã quét. 215 test.
+
 ## 4. Việc còn dở
 
 ### User làm
