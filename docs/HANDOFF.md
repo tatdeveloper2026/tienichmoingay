@@ -136,6 +136,15 @@ Không có ô: trang pháp lý, `/gioi-thieu`, `/lien-he`, 404. Có thể tạo 
 - Đã sửa: (1) `MonthCalendar` bỏ Zod (`lib/validation/month-year.ts`, test khớp `monthYearSchema`) → bớt ~31 KB gzip JS trên `/` + `/lich-am`; (2) font chỉ nạp weight dùng thật (Be Vietnam Pro 400/600/700/800, Playfair 700 — 500 và Playfair 600 không class nào dùng → không đổi giao diện); (3) preload thêm subset `latin-ext` (chữ ư/ơ/đ/ă rơi vào latin-ext vì Google đặt nó sau vietnamese → trước đây tải muộn sau layout) → FCP 1,66 → 0,95 s.
 - Đã thử: bỏ hẳn lịch tháng chỉ giảm thêm ~0,15 s → phần còn lại là JS khung Next/React (~180 KB gzip), không đáng tách.
 
+## 3f. 21/12 chiều: ưu tiên TRAFFIC (user: kéo traffic trước, ads tính sau)
+
+- Mốc traffic 17–21/12 (Cloudflare RUM, bỏ lượt test): ~10 lượt người thật/ngày, Google giới thiệu 5 lượt cả tuần.
+- **Trang lịch âm theo tháng** `/lich-am/<năm>/thang-<n>` (prod `f0b989b`): lịch tháng (MonthCalendar), mùng 1 + Rằm, ngày tốt tháng (hoàng đạo + trực ≥ 70, cùng luật /ngay-tot), ngày lễ, tiết khí, FAQ riêng từng tháng. Logic `lib/calendar/month-view.ts` (test `tests/month-view.test.ts`). Index 24 tháng (năm nay + năm sau, `isIndexableMonth`), tháng khác 1900–2100 dựng khi có người vào + noindex. Link nội bộ: lưới 12 tháng (`MonthLinks`) trên `/lich-am` (năm nay + năm sau) và trang năm. ~1.800 từ/trang. Sitemap 42 → 66 URL.
+- **IndexNow** (Bing/Yandex…): key file `public/<key>.txt`, `bun run indexnow` gửi toàn bộ sitemap prod. 21/12 gửi 66 URL → 202. Chạy lại sau mỗi deploy có trang mới. Google KHÔNG dùng IndexNow → vẫn cần Search Console.
+- Bài học: ngay sau `wrangler deploy` có vài giây trang mới trả 404 (bản cũ còn chạy) → chờ ~10 s rồi mới kiểm tra / gửi IndexNow.
+- Token wrangler OAuth CÓ quyền `email_routing (write)` → việc Email Routing sau này Claude tự làm được.
+- Tiếp theo (plan): cụm Tết 2027 (ngày tốt tháng Chạp / đầu năm theo việc: cưới hỏi, khai trương, xuất hành; lên trước ~28/12), mở rộng kí tự đặc biệt 20 → 40 trang theo Google Suggest.
+
 ## 4. Việc còn dở
 
 ### User làm
