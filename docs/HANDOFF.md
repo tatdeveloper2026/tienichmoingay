@@ -75,7 +75,7 @@ bun run deploy         # build + deploy PROD (tienichmoingay.com)
   - Đổi `compatibility_date` / nâng OpenNext sau này → chạy lại phép thử tải song song + e2e.
 - Sửa **đồng hồ đếm ngược Tết** (`features/dem-nguoc-tet/Countdown.tsx`): ngày/giờ/phút đứng ở giá trị lúc cache (tới 6h), chỉ giây chạy → giờ server truyền `serverNow`, client chạy theo giờ thật.
 
-## 3e. 21/12: AdSense sẵn sàng (vẫn TẮT) + tốc độ `/lich-am` (branch `feat/adsense-perf`, CHƯA deploy)
+## 3e. 21/12: AdSense sẵn sàng (vẫn TẮT) + tốc độ `/lich-am` (prod `97ce77b`, deploy 21/12; prod e2e 91 đạt, 60/60 song song OK; Lighthouse prod `/lich-am` perf 84–89, LCP 3,5–4,4 s; `/` 89)
 
 ### Cách bật quảng cáo
 Biến đọc lúc **build** (đặt trong `.env.local` / shell trước `bun run deploy`, KHÔNG phải biến runtime Worker):
@@ -152,7 +152,7 @@ Không có ô: trang pháp lý, `/gioi-thieu`, `/lien-he`, 404. Có thể tạo 
    - `seo.ts` — JSON-LD mẫu (đổi sang helper `lib/seo/jsonld.ts` của site).
    - Giao diện: theo phong cách MuseAI hiện có (`components/ui/primitives.tsx`, màu/font site), KHÔNG tự nghĩ theme mới (user chê theme Claude).
    - Giới hạn tên game: Free Fire 12, Liên Quân 12 theo blog VN, chưa có nguồn Garena (`verified:false`); PUBG không có nguồn → không hiển thị.
-2. ~~AdSense — phần code~~ ✅ 21/12 (branch `feat/adsense-perf`). Còn lại: xem mục 3e.
+2. ~~AdSense — phần code~~ ✅ 21/12 (prod `97ce77b`). Còn lại: xem mục 3e.
 
 ### Theo dõi
 - CPU Worker: render trang mới 100–550 ms (gói free ghi 10 ms). 17/12: 617 request, 0 lỗi. Thấy lỗi 1102 → cân nhắc Workers Paid $5 hoặc prerender trang năm.
