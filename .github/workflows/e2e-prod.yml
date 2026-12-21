@@ -1,0 +1,62 @@
+# Chạy bộ e2e Playwright vào site thật mỗi ngày 07:00 giờ VN (00:00 UTC).
+# Lỗi → GitHub gửi email cho người sửa cron gần nhất (mặc định của Actions).
+# Thêm 1 phép thử tải song song: 60 request cùng lúc phải đều 200
+# (bắt lại lỗi 500 "cross-request promise" ngày 20/12 nếu tái phát).
+name: e2e-prod
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: e2e-prod
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      BASE_URL: https://tienichmoingay.com
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tải song song (60 request → phải 200 hết)
+        run: |
+          set +e
+          paths="/ /lich-am /ngay-tot /doi-ngay-am-duong /ki-tu-dac-biet /ki-tu-dac-biet/cute"
+          for r in 1 2; do
+            for p in $paths; do
+              for i in 1 2 3 4 5; do
+                curl -s -o /dev/null -w "%{http_code} $p\n" "$BASE_URL$p" &
+              done
+            done
+            wait
+          done > codes.txt
+          sort codes.txt | uniq -c
+          bad=$(grep -vc '^200 ' codes.txt)
+          if [ "$bad" -gt 0 ]; then echo "::error::$bad/60 request không trả 200"; exit 1; fi
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.x
+
+      - name: Cài package
+        run: bun install --frozen-lockfile
+
+      - name: Cài trình duyệt Playwright
+        run: bunx playwright install --with-deps webkit chromium
+
+      - name: Chạy e2e vào site thật
+        run: bunx playwright test --reporter=line,html
+
+      - name: Lưu báo cáo khi lỗi
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
