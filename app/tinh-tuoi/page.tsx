@@ -14,6 +14,7 @@ import { calendarService } from "@/lib/services/calendar-service";
 import { TINH_TUOI_FAQ, TINH_TUOI_SEO } from "@/lib/seo/content";
 import { faqJsonLd, webPageJsonLd } from "@/lib/seo/jsonld";
 import { ROUTES, buildMetadata } from "@/lib/seo/site";
+import { AgeTableSection } from "@/features/tinh-tuoi/AgeTableSection";
 import { TodayText } from "@/features/lunar-calendar/TodayText";
 
 // "Today" text and tool state are recomputed on the client from the real
@@ -44,6 +45,7 @@ export default function TinhTuoiPage() {
       />
       <TinhTuoiTool today={today} />
       <AdSlot slot="tinh-tuoi-in-content" variant="in-content" className="mt-10" />
+      <AgeTableSection serverToday={today} />
       <RelatedTools currentPath="/tinh-tuoi" />
       <SeoContent
         title="Cách tính tuổi dương, tuổi mụ và Can Chi năm sinh"

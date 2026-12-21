@@ -126,8 +126,30 @@ export const DEM_NGUOC_SEO: SeoBlock[] = [
   {
     heading: "Tết Nguyên Đán được xác định như thế nào?",
     paragraphs: [
-      "Tết Nguyên Đán là mùng 1 tháng Giêng âm lịch, tức ngày sóc đầu tiên của năm âm lịch mới theo múi giờ Việt Nam. Vì năm âm lịch dài 354 hoặc 384 ngày, ngày Tết dương lịch dao động từ cuối tháng 1 đến giữa tháng 2.",
+      "Tết Nguyên Đán là mùng 1 tháng Giêng âm lịch, tức ngày sóc đầu tiên của năm âm lịch mới theo múi giờ Việt Nam. Vì năm âm lịch thường dài 353–355 ngày, năm có tháng nhuận dài 383–385 ngày, ngày Tết dương lịch dao động từ khoảng 21/01 đến 20/02.",
       "Đồng hồ đếm ngược trên trang này tính tới 00:00 ngày mùng 1 Tết theo giờ Việt Nam và tự chuyển sang Tết năm sau khi giao thừa đã qua.",
+    ],
+  },
+  {
+    heading: "Vì sao năm nay Tết sớm, năm sau Tết muộn?",
+    paragraphs: [
+      "Năm âm lịch thường ngắn hơn năm dương lịch khoảng 11 ngày, nên nếu năm đó không có tháng nhuận, Tết năm sau sẽ đến sớm hơn khoảng 11 ngày theo dương lịch. Khi Tết bị đẩy quá sớm, lịch âm chèn thêm một tháng nhuận để kéo năm âm lịch dài thêm khoảng 30 ngày, và Tết năm kế tiếp lùi lại khoảng 19 ngày.",
+      "Nhờ cơ chế này, Tết luôn nằm quanh tiết Lập Xuân, không bao giờ trôi sang mùa hè như lịch thuần âm của một số nền văn hóa khác. Bảng lịch Tết 6 năm phía trên cho thấy rõ nhịp sớm — muộn đó.",
+    ],
+  },
+  {
+    heading: "Các mốc trước và sau Tết theo phong tục",
+    paragraphs: [
+      "23 tháng Chạp: cúng ông Công ông Táo, nhiều nhà bắt đầu dọn dẹp, sửa sang nhà cửa. Những ngày cuối tháng Chạp: tảo mộ, mời ông bà tổ tiên về ăn Tết, làm mâm cơm tất niên. Đêm cuối năm: cúng giao thừa vào khoảnh khắc chuyển sang năm mới.",
+      "Mùng 1 đến mùng 3: chúc Tết gia đình, họ hàng, thầy cô; tục xông đất đầu năm. Lễ hóa vàng tiễn ông bà thường làm từ mùng 3 trở đi, tùy gia đình và vùng miền. Mùng 10 nhiều nơi cúng vía Thần Tài; Rằm tháng Giêng (Tết Nguyên Tiêu) là ngày rằm lớn đầu tiên của năm.",
+      "Các mốc trên là phong tục phổ biến, mỗi gia đình, mỗi vùng có thể làm khác nhau.",
+    ],
+  },
+  {
+    heading: "Năm có 30 Tết hay chỉ có 29 Tết?",
+    paragraphs: [
+      "Tháng âm lịch dài 29 hoặc 30 ngày tùy chu kỳ Mặt Trăng. Nếu tháng Chạp là tháng đủ (30 ngày) thì có ngày 30 Tết; nếu là tháng thiếu (29 ngày) thì ngày cuối năm là 29 tháng Chạp và đêm giao thừa rơi vào đêm 29.",
+      "Vì vậy câu “30 Tết” chỉ là cách nói quen miệng cho ngày cuối năm. Muốn biết chắc năm nay tháng Chạp đủ hay thiếu, mở lịch âm tháng Chạp hoặc dùng công cụ đổi ngày âm dương.",
     ],
   },
 ];
@@ -143,6 +165,26 @@ export const DEM_NGUOC_FAQ: FaqItem[] = [
     answer:
       "Vì hai nước tính lịch theo múi giờ khác nhau (Việt Nam UTC+7, Trung Quốc UTC+8). Khi thời điểm sóc rơi vào khoảng chênh lệch đó, mùng 1 của hai nước lệch nhau một ngày, kéo theo cả tháng hoặc cả Tết lệch theo.",
   },
+  {
+    question: "Người lao động được nghỉ Tết Âm lịch mấy ngày?",
+    answer:
+      "Theo Bộ luật Lao động 2019, người lao động được nghỉ Tết Âm lịch 5 ngày hưởng nguyên lương. Ngày nghỉ cụ thể (trước, sau Tết, hoán đổi với cuối tuần) do cơ quan có thẩm quyền công bố hằng năm, nên tổng số ngày nghỉ liên tục thường dài hơn 5 ngày.",
+  },
+  {
+    question: "Giao thừa là lúc nào?",
+    answer:
+      "Giao thừa là thời khắc chuyển từ ngày cuối cùng của năm cũ sang mùng 1 Tết, tức 00:00 theo giờ Việt Nam. Đồng hồ đếm ngược trên trang về 0 đúng lúc này.",
+  },
+  {
+    question: "Tết năm sau rơi vào ngày nào dương lịch?",
+    answer:
+      "Xem bảng lịch Tết 6 năm trên trang: mỗi dòng ghi năm âm lịch, Can Chi và ngày mùng 1 Tết theo dương lịch, tính bằng cùng thuật toán với lịch âm của trang.",
+  },
+  {
+    question: "Hóa vàng vào ngày nào?",
+    answer:
+      "Không có ngày cố định. Nhiều gia đình hóa vàng vào chiều mùng 3, có nơi làm mùng 4 đến mùng 7 hoặc chọn theo ngày tốt. Bạn có thể xem ngày hoàng đạo đầu năm trong trang Xem Ngày Tốt.",
+  },
 ];
 
 export const TINH_SO_NGAY_SEO: SeoBlock[] = [
@@ -153,6 +195,27 @@ export const TINH_SO_NGAY_SEO: SeoBlock[] = [
       "Tùy chọn tính cả hai đầu mốc cộng thêm 1 ngày, phù hợp khi bạn muốn đếm trọn cả ngày bắt đầu và ngày kết thúc.",
     ],
   },
+  {
+    heading: "Cách tự tính số ngày giữa hai ngày",
+    paragraphs: [
+      "Cách nhanh nhất khi tính tay: lấy số ngày còn lại của tháng bắt đầu, cộng số ngày của các tháng trọn vẹn ở giữa, rồi cộng ngày của tháng kết thúc. Ví dụ từ 15/03 đến 10/05: tháng 3 còn 31 − 15 = 16 ngày, tháng 4 có 30 ngày, tháng 5 thêm 10 ngày, tổng 56 ngày.",
+      "Khi khoảng cách vượt qua tháng 2, nhớ kiểm tra năm nhuận (tháng 2 có 29 ngày). Khoảng cách dài nhiều năm thì cộng 365 ngày cho mỗi năm thường và 366 ngày cho mỗi năm nhuận nằm trọn trong khoảng. Bảng số ngày từng tháng phía trên giúp bạn tra nhanh mà không phải nhớ.",
+    ],
+  },
+  {
+    heading: "Có tính ngày đầu tiên không?",
+    paragraphs: [
+      "Mặc định công cụ trả về khoảng cách giữa hai ngày, nghĩa là không tính ngày bắt đầu: từ 01/06 đến 02/06 là 1 ngày. Đây cũng là cách Bộ luật Dân sự 2015 quy định khi tính thời hạn theo ngày: ngày đầu tiên không được tính mà bắt đầu từ ngày tiếp theo.",
+      "Khi đếm số ngày bạn thực sự có mặt, ví dụ số ngày nghỉ phép, số ngày lưu trú hay số ngày diễn ra một sự kiện, thì cả ngày đầu lẫn ngày cuối đều được tính — bật tùy chọn tính cả hai đầu mốc để kết quả cộng thêm 1. Với giấy tờ, hợp đồng quan trọng, hãy đối chiếu điều khoản cụ thể; trang chỉ mang tính tham khảo.",
+    ],
+  },
+  {
+    heading: "“1 tháng” không phải lúc nào cũng là 30 ngày",
+    paragraphs: [
+      "Tháng dương lịch dài 28 đến 31 ngày, nên hạn “1 tháng” tính theo lịch (ví dụ 31/01 đến 28/02 hoặc 29/02) có thể khác hạn “30 ngày”. Khi hợp đồng ghi theo tháng, ngày kết thúc thường là ngày tương ứng của tháng sau; nếu tháng sau không có ngày đó thì lấy ngày cuối tháng.",
+      "Tháng âm lịch chỉ dài 29 hoặc 30 ngày, vì vậy cùng một khoảng thời gian, số tháng âm và số tháng dương có thể lệch nhau. Muốn biết một ngày âm lịch rơi vào ngày dương nào, dùng công cụ đổi ngày âm dương rồi đếm khoảng cách ở đây.",
+    ],
+  },
 ];
 
 export const TINH_SO_NGAY_FAQ: FaqItem[] = [
@@ -160,6 +223,26 @@ export const TINH_SO_NGAY_FAQ: FaqItem[] = [
     question: "Số ngày làm việc được tính như thế nào?",
     answer:
       "Ngày làm việc được đếm từ thứ hai đến thứ sáu trong khoảng đã chọn, chưa trừ ngày lễ. Nếu khoảng của bạn chứa kỳ nghỉ lễ dài, hãy trừ thêm thủ công.",
+  },
+  {
+    question: "Một năm có bao nhiêu ngày, bao nhiêu tuần?",
+    answer:
+      "Năm thường có 365 ngày, năm nhuận có 366 ngày. 365 ngày bằng 52 tuần và 1 ngày, năm nhuận bằng 52 tuần và 2 ngày.",
+  },
+  {
+    question: "Năm nhuận là năm nào?",
+    answer:
+      "Năm chia hết cho 4 là năm nhuận, trừ năm tròn thế kỷ không chia hết cho 400. Ví dụ 2024, 2028, 2032 là năm nhuận; 2000 là năm nhuận nhưng 2100 thì không.",
+  },
+  {
+    question: "Từ 01/01 đến 31/12 là bao nhiêu ngày?",
+    answer:
+      "364 ngày nếu không tính ngày đầu (năm nhuận 365), hoặc 365 ngày nếu tính cả hai đầu mốc (năm nhuận 366).",
+  },
+  {
+    question: "Có tính được khoảng cách giữa hai ngày âm lịch không?",
+    answer:
+      "Đổi hai ngày âm lịch sang dương lịch bằng công cụ đổi ngày âm dương, rồi nhập vào đây. Số ngày giữa hai mốc không đổi dù xem theo âm hay dương lịch.",
   },
 ];
 
@@ -235,6 +318,27 @@ export const TINH_TUOI_SEO: SeoBlock[] = [
       "Nhập ngày sinh dương lịch, công cụ trả về tuổi dương chính xác đến năm, tháng, ngày; tuổi mụ; Can Chi và mệnh nạp âm năm sinh; ngày sinh âm lịch; cùng sinh nhật dương và sinh nhật âm sắp tới. Mọi tính toán diễn ra ngay trên trình duyệt, ngày sinh không được gửi đi hay lưu lại.",
     ],
   },
+  {
+    heading: "Dùng bảng tuổi theo năm sinh thế nào?",
+    paragraphs: [
+      "Bảng phía trên liệt kê mỗi năm sinh âm lịch từ 1940 đến nay kèm Can Chi, con giáp, mệnh nạp âm, tuổi mụ và tuổi dương của năm hiện tại. Bảng tự cập nhật theo ngày hôm nay, nên qua Tết cột tuổi mụ tăng thêm 1, qua 01/01 cột tuổi dương tăng thêm 1.",
+      "Lưu ý: bảng xếp theo năm âm lịch. Người sinh từ 01/01 dương lịch tới trước mùng 1 Tết vẫn thuộc năm âm lịch trước, ví dụ sinh 20/01/2000 là tuổi Kỷ Mão chứ không phải Canh Thìn. Gặp trường hợp này, nhập đúng ngày sinh vào công cụ để có kết quả chính xác.",
+    ],
+  },
+  {
+    heading: "Tuổi trong giấy tờ: “đủ tuổi” và “tính theo năm”",
+    paragraphs: [
+      "Giấy tờ, pháp luật dùng tuổi dương. “Đủ 18 tuổi” nghĩa là đã qua ngày sinh nhật thứ 18 — theo Bộ luật Dân sự 2015, người từ đủ 18 tuổi trở lên là người thành niên. Ngày trước sinh nhật, người đó vẫn 17 tuổi dù năm hiện tại trừ năm sinh đã ra 18.",
+      "Một số quy định tính tuổi “theo năm” thay vì theo ngày, điển hình là tuổi vào lớp 1 (6 tuổi, tính theo năm): trẻ sinh trong năm nào thì nhập học cùng năm với các bạn sinh cùng năm đó, không phụ thuộc tháng sinh. Khi làm thủ tục, nên đọc kỹ văn bản áp dụng.",
+    ],
+  },
+  {
+    heading: "12 con giáp và vòng 60 năm hoa giáp",
+    paragraphs: [
+      "Mỗi năm âm lịch ứng với một địa chi (Tý, Sửu, Dần…) và một con giáp; sau 12 năm, con giáp lặp lại. Thiên can (Giáp, Ất, Bính…) có 10 vị trí, nên một tổ hợp Can Chi đầy đủ như Giáp Thìn chỉ lặp lại sau 60 năm — gọi là một vòng hoa giáp.",
+      "Mệnh nạp âm (Hải Trung Kim, Lư Trung Hỏa…) đi theo từng cặp Can Chi, hai năm liền nhau chung một mệnh. Vì vậy hai người cùng con giáp nhưng cách nhau 12 năm thường khác mệnh, chỉ những người cách nhau đúng 60 năm mới trùng cả Can Chi lẫn mệnh.",
+    ],
+  },
 ];
 
 export const TINH_TUOI_FAQ: FaqItem[] = [
@@ -253,6 +357,21 @@ export const TINH_TUOI_FAQ: FaqItem[] = [
     answer:
       "Mệnh nạp âm được tra theo bảng 60 hoa giáp của lịch vạn niên và mang tính tham khảo văn hóa, không phải kết luận khoa học.",
   },
+  {
+    question: "Tuổi mụ hơn tuổi dương mấy tuổi?",
+    answer:
+      "Thường hơn 1 tuổi. Từ Tết Nguyên Đán đến trước sinh nhật dương lịch trong năm, tuổi mụ hơn tuổi dương 2 tuổi; người sinh trước Tết (tháng 1, đầu tháng 2 dương lịch) có khoảng thời gian chênh lệch khác đi một chút.",
+  },
+  {
+    question: "Năm nay một người sinh năm X bao nhiêu tuổi?",
+    answer:
+      "Tra dòng năm sinh trong bảng tuổi trên trang: cột tuổi dương là số tuổi sau sinh nhật năm nay, cột tuổi mụ là tuổi theo năm âm lịch hiện tại. Muốn chính xác đến ngày, nhập ngày sinh vào công cụ.",
+  },
+  {
+    question: "Hai năm sinh cách nhau 12 năm có cùng mệnh không?",
+    answer:
+      "Cùng con giáp nhưng thường khác mệnh, vì mệnh nạp âm đi theo cặp Can Chi đầy đủ, chỉ lặp lại sau 60 năm.",
+  },
 ];
 
 export const KY_NIEM_SEO: SeoBlock[] = [
@@ -267,6 +386,20 @@ export const KY_NIEM_SEO: SeoBlock[] = [
     heading: "Kỷ niệm năm và ngày 29/02",
     paragraphs: [
       "Kỷ niệm hằng năm rơi vào cùng ngày, tháng dương lịch. Nếu ngày bắt đầu là 29/02, những năm không nhuận kỷ niệm được tính vào 28/02. Trang cũng hiển thị ngày âm lịch của ngày bắt đầu để tiện đối chiếu với ngày giỗ, ngày cưới âm lịch.",
+    ],
+  },
+  {
+    heading: "Tự tính ngày kỷ niệm 100 ngày, 1000 ngày",
+    paragraphs: [
+      "Mốc N ngày là ngày bắt đầu cộng thêm N ngày. Ví dụ bắt đầu ngày 14/02/2026: mốc 100 ngày là 25/05/2026, mốc 365 ngày là 14/02/2027, mốc 1000 ngày là 10/11/2028. Tính tay dễ nhầm vì tháng dài 28–31 ngày và năm nhuận có thêm 29/02, nên dùng công cụ cho nhanh.",
+      "Bảng các mốc ngày phía trên quy đổi mỗi mốc ra năm, tháng để bạn hình dung: 1000 ngày khoảng 2 năm 8 tháng, 10.000 ngày hơn 27 năm.",
+    ],
+  },
+  {
+    heading: "Kỷ niệm theo âm lịch: ngày cưới, ngày giỗ",
+    paragraphs: [
+      "Nhiều gia đình Việt Nam giữ ngày cưới, ngày giỗ theo âm lịch. Ngày âm lịch đó rơi vào ngày dương khác nhau mỗi năm, lệch tới vài tuần, nên cần đổi lại hằng năm. Trang hiển thị ngày âm của ngày bắt đầu; muốn biết năm nay ngày âm đó là ngày dương nào, dùng công cụ đổi ngày âm dương.",
+      "Với ngày giỗ, nếu tháng âm năm nay là tháng thiếu (29 ngày) mà ngày giỗ là ngày 30, nhiều nơi làm giỗ vào ngày 29 hoặc ngày cuối tháng — tùy phong tục từng gia đình.",
     ],
   },
 ];
@@ -286,6 +419,21 @@ export const KY_NIEM_FAQ: FaqItem[] = [
     question: "Đếm ngược tới một ngày kỷ niệm trong tương lai được không?",
     answer:
       "Được. Nếu nhập ngày ở tương lai, công cụ hiển thị số ngày còn lại và các mốc tính từ ngày đó.",
+  },
+  {
+    question: "1000 ngày là bao nhiêu năm?",
+    answer:
+      "Gần 2 năm 9 tháng: 2 năm 8 tháng và khoảng 4 tuần, xê dịch vài ngày tùy ngày bắt đầu và số ngày 29/02 nằm trong khoảng.",
+  },
+  {
+    question: "Kỷ niệm 1 năm, 25 năm, 50 năm ngày cưới gọi là gì?",
+    answer:
+      "Theo cách gọi phổ biến: 1 năm là cưới giấy, 5 năm cưới gỗ, 10 năm cưới thiếc, 25 năm cưới bạc, 50 năm cưới vàng, 60 năm cưới kim cương. Bảng đầy đủ nằm trong mục tên gọi các năm kỷ niệm ngày cưới trên trang.",
+  },
+  {
+    question: "520 ngày và 1314 ngày có ý nghĩa gì?",
+    answer:
+      "Đây là cách chơi chữ theo cách đọc số trong tiếng Trung: 520 gần giống “anh yêu em”, 1314 gần giống “trọn đời”. Một số bạn trẻ chọn hai mốc này để kỷ niệm bên cạnh 100 ngày và 1000 ngày.",
   },
 ];
 

@@ -8,6 +8,7 @@ import { calendarService } from "@/lib/services/calendar-service";
 import { faqJsonLd, webPageJsonLd } from "@/lib/seo/jsonld";
 import { ROUTES, buildMetadata } from "@/lib/seo/site";
 import { TINH_SO_NGAY_FAQ, TINH_SO_NGAY_SEO } from "@/lib/seo/content";
+import { DaysReference } from "@/features/tinh-so-ngay/DaysReference";
 import { TodayText } from "@/features/lunar-calendar/TodayText";
 
 // "Today" text and tool state are recomputed on the client from the real
@@ -26,6 +27,7 @@ export default function TinhSoNgayPage() {
       <PageHero eyebrow="Tiện ích ngày tháng" title="Tính Số Ngày" subtitle={<TodayText kind="tinhSoNgaySubtitle" serverToday={today} />} />
       <TinhSoNgayTool today={today} />
       <AdSlot slot="tinh-so-ngay-after-tool" variant="in-content" className="mt-10" />
+      <DaysReference />
       <RelatedTools currentPath="/tinh-so-ngay" />
       <SeoContent title="Ứng dụng của việc tính số ngày" intro="Từ đếm ngược sự kiện đến tính hạn hợp đồng, số ngày chính xác giúp tránh sai lệch do tháng 28–31 ngày." blocks={TINH_SO_NGAY_SEO} />
       <FaqSection faqs={TINH_SO_NGAY_FAQ} />
