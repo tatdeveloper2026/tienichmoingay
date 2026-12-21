@@ -71,7 +71,7 @@ lib/
   seo/                Site config, inventory route/tool, metadata builder,
                       JSON-LD builders, nội dung SEO/FAQ từng trang
   validation/         Zod schemas cho params/form/input
-public/               Brand assets (logo, favicon, icons, og/), ads.txt,
+public/               Brand assets (logo, favicon, icons, og/),
                       site.webmanifest
 tests/                Test lõi lịch + tính tuổi/kỷ niệm/ngày lễ
 ```
@@ -113,9 +113,8 @@ thật (năm trước đến 2 năm tới), không sinh hàng loạt trang mỏn
 ## Bảo mật
 
 - Security headers + CSP trong `next.config.ts` (không
-  `unsafe-eval`; khi bật AdSense cần mở thêm domain quảng cáo của
-  Google cho `script-src`/`frame-src`/`img-src`/`connect-src`, cân
-  nhắc chuyển sang CSP dùng nonce qua middleware).
+  `unsafe-eval`; CSP dựng trong `lib/ads.ts` → `buildCsp`, tự mở domain
+  AdSense khi có `NEXT_PUBLIC_ADSENSE_CLIENT`).
 - Không secrets trong frontend; biến môi trường chỉ dùng
   `NEXT_PUBLIC_*` không nhạy cảm (xem `.env.example`).
 - Không `eval`/`new Function`; `dangerouslySetInnerHTML` chỉ dùng cho
@@ -126,10 +125,9 @@ thật (năm trước đến 2 năm tới), không sinh hàng loạt trang mỏn
 
 ## Placeholder chờ chủ site xác nhận (chưa phải production hoàn chỉnh)
 
-- `public/ads.txt`: Publisher ID vẫn là mẫu `pub-XXXXXXXXXXXXXXXX`
-  (đang comment) — thay ID AdSense thật và bỏ comment trước khi bật
-  quảng cáo; các vị trí quảng cáo hiện là placeholder giữ sẵn không
-  gian chống layout shift.
+- Quảng cáo: tắt cho tới khi đặt `NEXT_PUBLIC_ADSENSE_CLIENT` lúc build;
+  `/ads.txt` sinh từ biến này (`app/ads.txt/route.ts`). Xem `lib/ads.ts`
+  và `docs/HANDOFF.md` mục AdSense.
 - Email liên hệ `lienhe@tienichmoingay.com` lấy từ footer template,
   chờ chủ site xác nhận là hộp thư thật.
 - Nội dung Chính sách bảo mật / Điều khoản sử dụng là bản soạn sẵn,

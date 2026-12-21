@@ -9,7 +9,7 @@ import {
   cellQualityLabel,
 } from "@/lib/calendar/cell";
 import { formatSolar } from "@/lib/calendar/format";
-import { monthYearSchema } from "@/lib/validation/schemas";
+import { parseMonthYear } from "@/lib/validation/month-year";
 import { Button, Card, Select } from "@/components/ui/primitives";
 import { dayDetail } from "@/lib/calendar/detail";
 import { DayDetailCard } from "./DayDetailCard";
@@ -88,23 +88,23 @@ export function MonthCalendar({
   function moveMonth(delta: number) {
     const next = new Date(Date.UTC(view.year, view.month - 1 + delta, 1));
     const candidate = { month: next.getUTCMonth() + 1, year: next.getUTCFullYear() };
-    const parsed = monthYearSchema.safeParse(candidate);
-    if (!parsed.success) {
+    const parsed = parseMonthYear(candidate);
+    if (!parsed) {
       setError("Lịch chỉ tra cứu được từ năm 1900 đến 2100.");
       return;
     }
     setError(null);
-    setView(parsed.data);
+    setView(parsed);
   }
 
   function jumpTo(month: number, year: number) {
-    const parsed = monthYearSchema.safeParse({ month, year });
-    if (!parsed.success) {
+    const parsed = parseMonthYear({ month, year });
+    if (!parsed) {
       setError("Tháng hoặc năm không hợp lệ (1900–2100).");
       return;
     }
     setError(null);
-    setView(parsed.data);
+    setView(parsed);
   }
 
   return (

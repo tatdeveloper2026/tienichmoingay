@@ -1,5 +1,6 @@
 import { cn } from "@/components/ui/primitives";
-import { AdSlotPush } from "./AdSlotPush";
+import { parseAdClient, parseSlotIds, type AdSlotKey } from "@/lib/ads";
+import { AdUnit } from "./AdUnit";
 
 /**
  * Advertisement slot.
@@ -8,10 +9,8 @@ import { AdSlotPush } from "./AdSlotPush";
  * reserved box) so visitors and reviewers never see an empty
  * "Advertisement" placeholder.
  *
- * To enable later:
- *   NEXT_PUBLIC_ADSENSE_CLIENT=ca-pub-XXXXXXXXXXXXXXXX
- *   NEXT_PUBLIC_ADSENSE_SLOTS='{"home-after-calendar":"1234567890",...}'
- * (slot ids from the AdSense dashboard, keyed by the `slot` prop). A
+ * To enable: see lib/ads.ts (NEXT_PUBLIC_ADSENSE_CLIENT +
+ * NEXT_PUBLIC_ADSENSE_SLOTS keyed by AD_SLOT_KEYS, set at build). A
  * slot without an id stays hidden. Layout loads adsbygoogle.js and
  * next.config.ts widens the CSP only when the client env is set.
  * Never render on the 404 page or the legal pages.
@@ -27,25 +26,7 @@ const VARIANT_CLASSES: Record<AdSlotVariant, string> = {
   bottom: "mx-auto min-h-[110px] w-full max-w-4xl sm:min-h-[130px]",
 };
 
-export const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? "";
-
-function parseSlotIds(raw: string | undefined): Record<string, string> {
-  if (!raw) return {};
-  try {
-    const parsed: unknown = JSON.parse(raw);
-    if (parsed && typeof parsed === "object") {
-      return Object.fromEntries(
-        Object.entries(parsed).filter(
-          (entry): entry is [string, string] =>
-            typeof entry[1] === "string" && /^\d+$/.test(entry[1]),
-        ),
-      );
-    }
-  } catch {
-    // Malformed env: treat as "no slots configured".
-  }
-  return {};
-}
+export const ADSENSE_CLIENT = parseAdClient(process.env.NEXT_PUBLIC_ADSENSE_CLIENT);
 
 const SLOT_IDS = parseSlotIds(process.env.NEXT_PUBLIC_ADSENSE_SLOTS);
 
@@ -54,7 +35,7 @@ export function AdSlot({
   variant = "in-content",
   className,
 }: {
-  slot: string;
+  slot: AdSlotKey;
   variant?: AdSlotVariant;
   className?: string | undefined;
 }) {
@@ -68,14 +49,7 @@ export function AdSlot({
       data-ad-variant={variant}
       className={cn(VARIANT_CLASSES[variant], className)}
     >
-      <ins
-        className="adsbygoogle block"
-        data-ad-client={ADSENSE_CLIENT}
-        data-ad-slot={adSlotId}
-        data-ad-format="auto"
-        data-full-width-responsive="true"
-      />
-      <AdSlotPush />
+      <AdUnit client={ADSENSE_CLIENT} slotId={adSlotId} />
     </aside>
   );
 }

@@ -97,6 +97,18 @@ test.describe("toàn site (1 lần)", () => {
     expect(await res.text()).toContain(`Sitemap: ${PROD_ORIGIN}/sitemap.xml`);
   });
 
+  test("ads.txt là text/plain, không có pub-ID mẫu", async ({ request }) => {
+    const res = await request.get("/ads.txt");
+    expect(res.status()).toBe(200);
+    expect(res.headers()["content-type"] ?? "").toContain("text/plain");
+    const body = await res.text();
+    expect(body).not.toContain("XXXX");
+    // Mọi dòng không phải comment phải đúng định dạng dòng AdSense.
+    for (const line of body.split("\n").filter((l) => l.trim() && !l.startsWith("#"))) {
+      expect(line).toMatch(/^google\.com, pub-\d+, DIRECT, f08c47fec0942fa0$/);
+    }
+  });
+
   test("file xác minh Google Search Console còn sống (KHÔNG được hỏng)", async ({ request }) => {
     const res = await request.get("/googleabc78b8eaa46e3af.html", { maxRedirects: 0 });
     expect(res.status()).toBe(200);

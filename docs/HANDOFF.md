@@ -1,4 +1,4 @@
-# Bàn giao tienichmoingay.com (cập nhật 18/12/2026)
+# Bàn giao tienichmoingay.com (cập nhật 21/12/2026)
 
 Đọc file này trước khi làm tiếp trên máy khác. Code + plan + nội dung cụm kí tự đặc biệt đều nằm trong repo này.
 
@@ -75,6 +75,66 @@ bun run deploy         # build + deploy PROD (tienichmoingay.com)
   - Đổi `compatibility_date` / nâng OpenNext sau này → chạy lại phép thử tải song song + e2e.
 - Sửa **đồng hồ đếm ngược Tết** (`features/dem-nguoc-tet/Countdown.tsx`): ngày/giờ/phút đứng ở giá trị lúc cache (tới 6h), chỉ giây chạy → giờ server truyền `serverNow`, client chạy theo giờ thật.
 
+## 3e. 21/12: AdSense sẵn sàng (vẫn TẮT) + tốc độ `/lich-am` (branch `feat/adsense-perf`, CHƯA deploy)
+
+### Cách bật quảng cáo
+Biến đọc lúc **build** (đặt trong `.env.local` / shell trước `bun run deploy`, KHÔNG phải biến runtime Worker):
+```
+NEXT_PUBLIC_ADSENSE_CLIENT=ca-pub-1234567890123456
+NEXT_PUBLIC_ADSENSE_SLOTS={"home-after-calendar":"1234567890","ki-tu-after-tool":"2345678901"}
+```
+- Client sai định dạng (khác `ca-pub-<số>`) = coi như tắt. Key lạ / id không phải số bị bỏ qua. Key không có id → ô đó không hiện.
+- Khi bật: `adsbygoogle.js` nạp trong layout; CSP (`lib/ads.ts` → `buildCsp`) mở `script-src` cho domain AdSense (pagead2/tpc/*.googlesyndication, *.doubleclick.net, *.google.com, adservice.google.com(.vn), *.gstatic.com, googletagservices, *.googleadservices, *.adtrafficquality.google, fundingchoicesmessages), `frame-src 'self' https:`, `img-src`/`connect-src` thêm `https:`. Google chỉ hướng dẫn CSP nonce + `strict-dynamic` (danh sách domain đổi theo thời gian); site dùng ISR nên dùng allowlist → **sau khi bật, mở Console trên vài trang xem có lỗi CSP không**, có thì thêm domain vào `AD_SCRIPT_HOSTS`.
+- Tắt: CSP y như cũ (test `tests/ads.test.ts` khoá lại).
+- `/ads.txt` = route `app/ads.txt/route.ts` (force-static, `text/plain`): có client → `google.com, pub-…, DIRECT, f08c47fec0942fa0`; không có → chỉ dòng comment. File `public/ads.txt` mẫu đã xoá.
+- Ô ẩn bằng CSS (sidebar `/lich-am` dưới `lg`) không `push()`; hiện ra sau (xoay/kéo rộng) mới push (`components/layout/AdUnit.tsx`, ResizeObserver). Áp dụng mọi ô.
+
+### Danh sách key (`AD_SLOT_KEYS` trong `lib/ads.ts` — test bắt buộc code và danh sách khớp nhau, cấm key động)
+| Trang | Key |
+|---|---|
+| `/` | `home-after-calendar` |
+| `/lich-am` | `lich-am-after-calendar`, `lich-am-sidebar` (chỉ desktop), `lich-am-in-seo`, `lich-am-bottom` |
+| `/lich-am/[năm]` (mọi năm) | `lich-am-year-after-table` (trước là `lich-am-${year}-after-table`) |
+| `/lich-van-nien` | `lich-van-nien-after-calendar` |
+| `/doi-ngay-am-duong` | `doi-ngay-after-tool` |
+| `/ngay-tot` | `ngay-tot-after-tool` |
+| `/ngay-ram-mung-1` | `ngay-ram-after-list` |
+| `/tra-cuu-can-chi` | `can-chi-after-tool` |
+| `/tinh-so-ngay` | `tinh-so-ngay-after-tool` |
+| `/tinh-tuoi` | `tinh-tuoi-in-content`, `tinh-tuoi-bottom` |
+| `/dem-ngay-ky-niem` | `ky-niem-in-content`, `ky-niem-bottom` |
+| `/dem-nguoc-tet` | `dem-nguoc-tet-after-countdown` |
+| `/lich-ngay-le-viet-nam` | `ngay-le-in-content`, `ngay-le-bottom` |
+| `/tien-ich` | `tien-ich-after-tools`, `tien-ich-bottom` |
+| `/ki-tu-dac-biet` + 20 trang con | `ki-tu-after-tool` |
+
+Không có ô: trang pháp lý, `/gioi-thieu`, `/lien-he`, 404. Có thể tạo ít ad unit hơn (vd 1 unit dùng cho nhiều key) — chỉ cần ghi cùng id cho nhiều key.
+
+### AdSense — trước khi xin duyệt (checklist)
+- [ ] **GSC → Thao tác thủ công + Vấn đề bảo mật** sạch (domain từng là blog spam 2015–16, redirect 2021–23). Có thao tác thủ công → xử lý trước, KHÔNG xin duyệt.
+- [ ] GSC: ≥ 30 trang đã index, có traffic tự nhiên đều vài tuần.
+- [ ] `lienhe@tienichmoingay.com` nhận được thư (Email Routing — hiện CHƯA có MX, thư bị trả lại). Reviewer có thể thử trang liên hệ.
+- [x] Có `/gioi-thieu`, `/lien-he`, `/chinh-sach-bao-mat`, `/dieu-khoan-su-dung`, link ở footer.
+- [x] Chính sách bảo mật mục 4: Google + bên thứ ba dùng cookie quảng cáo, link `policies.google.com/technologies/partner-sites`, `adssettings.google.com`, `aboutads.info`. VN không bắt buộc CMP EEA → không làm banner cookie (traffic EEA đáng kể thì xem lại).
+- [x] Không còn chữ mẫu: grep `TODO / lorem / placeholder / sắp ra mắt / coming soon` trong code trang = 0 (chỉ còn comment code). `lib/seo/site.ts` còn ghi "PLACEHOLDER" cho email → xoá dòng đó khi hộp thư chạy.
+- [x] Không trang hỏng: e2e quét mọi URL sitemap (200, 1 h1, không lỗi console, không tràn ngang iPhone).
+- [x] Điều hướng: header + footer + breadcrumb mọi trang; mobile-friendly (e2e WebKit iPhone 13). Chưa thử iPhone thật.
+- [ ] ads.txt: sau khi bật, mở `https://tienichmoingay.com/ads.txt` thấy đúng pub-ID; AdSense báo "Đã cấp phép" sau vài ngày.
+- ⚠️ **Trang mỏng / khuôn mẫu cần làm giàu trước khi xin** (đếm chữ trong `<main>` bản build): `/tinh-so-ngay` ~430 từ, `/dem-nguoc-tet` ~470, `/dem-ngay-ky-niem` ~550, `/tinh-tuoi` ~590; trang năm `/lich-am/2025…2029` ~580–720 từ và **cùng khuôn**, chỉ khác số (năm ngoài −1…+3 đã noindex). Ưu tiên thêm nội dung riêng (giải thích cách tính, ví dụ, FAQ thật) cho 4 công cụ trên; trang năm thêm đoạn riêng theo năm (Can Chi năm, ngày lễ rơi vào thứ mấy, Tết sớm/muộn) hoặc chấp nhận vì đã có bảng dữ liệu riêng. `/lien-he` ~180 từ là bình thường.
+- [ ] Nội dung kí tự đặc biệt: mỗi trang ≥ 40 mẫu riêng (test `ki-tu-pages`) — giữ khi thêm trang.
+
+### Tốc độ `/lich-am` + `/` (Lighthouse mobile, build local `next start`, 2–3 lần/trang)
+| Trang | Trước (perf / FCP / LCP) | Sau |
+|---|---|---|
+| `/lich-am` | 84–85 / 1,67 s / 4,30–4,33 s | 88–90 / 0,95 s / 3,71–3,84 s |
+| `/` | 84 / 1,66 s / 4,38–4,39 s | 88–89 / 0,95 s / 3,77–3,92 s |
+| `/ki-tu-dac-biet/free-fire` | 85 / 1,36 s / 4,38 s | 85–89 / 0,95–1,07 s / 3,55 s |
+
+- Phần tử LCP: đoạn phụ đề `PageHero` (`<p class="mt-3 …">`, chữ "hôm nay" qua `TodayText`) — đã render sẵn trong HTML, không chờ JS.
+- Vì sao LCP Lighthouse cao: Lighthouse mô phỏng (lantern) tính mọi file tải xong trước lần vẽ đầu; JS (async) luôn về trước lần vẽ đầu → toàn bộ JS + font bị tính vào LCP. Đo throttle thật (devtools) LCP chỉ ~2,2 s. Nên giảm JS/font = giảm LCP Lighthouse.
+- Đã sửa: (1) `MonthCalendar` bỏ Zod (`lib/validation/month-year.ts`, test khớp `monthYearSchema`) → bớt ~31 KB gzip JS trên `/` + `/lich-am`; (2) font chỉ nạp weight dùng thật (Be Vietnam Pro 400/600/700/800, Playfair 700 — 500 và Playfair 600 không class nào dùng → không đổi giao diện); (3) preload thêm subset `latin-ext` (chữ ư/ơ/đ/ă rơi vào latin-ext vì Google đặt nó sau vietnamese → trước đây tải muộn sau layout) → FCP 1,66 → 0,95 s.
+- Đã thử: bỏ hẳn lịch tháng chỉ giảm thêm ~0,15 s → phần còn lại là JS khung Next/React (~180 KB gzip), không đáng tách.
+
 ## 4. Việc còn dở
 
 ### User làm
@@ -92,12 +152,7 @@ bun run deploy         # build + deploy PROD (tienichmoingay.com)
    - `seo.ts` — JSON-LD mẫu (đổi sang helper `lib/seo/jsonld.ts` của site).
    - Giao diện: theo phong cách MuseAI hiện có (`components/ui/primitives.tsx`, màu/font site), KHÔNG tự nghĩ theme mới (user chê theme Claude).
    - Giới hạn tên game: Free Fire 12, Liên Quân 12 theo blog VN, chưa có nguồn Garena (`verified:false`); PUBG không có nguồn → không hiển thị.
-2. AdSense (user hoãn, làm khi xin duyệt ~tháng 2–3/2027):
-   - Slot trang năm đang là `lich-am-${year}-after-table` → đổi 1 tên cố định.
-   - CSP thiếu `adservice.google.com.vn`, `www.googletagservices.com`, `*.googleadservices.com`; `frame-src` mất `'self'` khi bật ads.
-   - Slot sidebar `/lich-am` ẩn trên mobile vẫn `push()` → chỉ push khi `offsetWidth > 0`.
-   - `NEXT_PUBLIC_ADSENSE_CLIENT` / `NEXT_PUBLIC_ADSENSE_SLOTS` đọc lúc **build** (đặt trong `.env` trước `bun run deploy`, không phải biến runtime Worker).
-   - `public/ads.txt` còn placeholder → điền pub-ID thật.
+2. ~~AdSense — phần code~~ ✅ 21/12 (branch `feat/adsense-perf`). Còn lại: xem mục 3e.
 
 ### Theo dõi
 - CPU Worker: render trang mới 100–550 ms (gói free ghi 10 ms). 17/12: 617 request, 0 lỗi. Thấy lỗi 1102 → cân nhắc Workers Paid $5 hoặc prerender trang năm.

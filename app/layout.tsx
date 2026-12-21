@@ -10,15 +10,18 @@ import { ROUTES, SITE_NAME, SITE_URL, buildMetadata } from "@/lib/seo/site";
 import "./globals.css";
 
 const beVietnamPro = Be_Vietnam_Pro({
-  subsets: ["vietnamese", "latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  subsets: ["vietnamese", "latin", "latin-ext"],
+  // Only weights the CSS actually uses (normal/semibold/bold/extrabold);
+  // each extra weight = 2 more preloaded files (vietnamese + latin).
+  weight: ["400", "600", "700", "800"],
   variable: "--font-be-vietnam-pro",
   display: "swap",
 });
 
 const playfair = Playfair_Display({
-  subsets: ["vietnamese", "latin"],
-  weight: ["600", "700"],
+  subsets: ["vietnamese", "latin", "latin-ext"],
+  // font-serif is only ever used with font-bold.
+  weight: ["700"],
   variable: "--font-playfair",
   display: "swap",
 });

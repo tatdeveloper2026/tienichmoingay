@@ -181,7 +181,7 @@ export default async function LichAmYearPage({
         </div>
       </section>
 
-      <AdSlot slot={`lich-am-${year}-after-table`} variant="in-content" className="my-10" />
+      <AdSlot slot="lich-am-year-after-table" variant="in-content" className="my-10" />
 
       <section aria-labelledby="year-stats" className="mt-10">
         <SectionHeading id="year-stats">Ngày tốt trong năm {year}</SectionHeading>
