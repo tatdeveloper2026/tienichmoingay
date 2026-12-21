@@ -9,6 +9,7 @@ import {
   PageHero,
   RelatedTools,
   SeoContent, SectionHeading } from "@/components/layout/Sections";
+import { MonthLinks } from "@/features/lunar-calendar/MonthLinks";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { calendarService } from "@/lib/services/calendar-service";
 import { faqJsonLd, webPageJsonLd } from "@/lib/seo/jsonld";
@@ -180,6 +181,8 @@ export default async function LichAmYearPage({
           </table>
         </div>
       </section>
+
+      <MonthLinks year={year} className="mt-10" />
 
       <AdSlot slot="lich-am-year-after-table" variant="in-content" className="my-10" />
 

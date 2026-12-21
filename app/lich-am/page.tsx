@@ -9,6 +9,7 @@ import {
   SeoContent,
   SectionHeading,
 } from "@/components/layout/Sections";
+import { MonthLinks } from "@/features/lunar-calendar/MonthLinks";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { MonthCalendar } from "@/features/lunar-calendar/MonthCalendar";
 import { calendarService } from "@/lib/services/calendar-service";
@@ -76,6 +77,9 @@ export default function LichAmPage() {
       </section>
 
       <AdSlot slot="lich-am-after-calendar" variant="in-content" className="mt-10" />
+
+      <MonthLinks year={today.year} />
+      <MonthLinks year={today.year + 1} className="mt-8" />
 
       <LichAmTodaySections serverToday={today} />
 

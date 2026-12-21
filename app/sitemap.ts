@@ -6,6 +6,7 @@ import {
   indexableYearRange,
 } from "@/lib/seo/site";
 import { todayInVietnam } from "@/lib/calendar/lunar";
+import { monthPath } from "@/lib/calendar/month-view";
 import { PUBLISHED_TOOL_PAGES, toolPath } from "@/lib/ki-tu/pages";
 
 /**
@@ -16,6 +17,8 @@ import { PUBLISHED_TOOL_PAGES, toolPath } from "@/lib/ki-tu/pages";
  */
 // Recompute the year window daily (current year is Vietnam time).
 export const revalidate = 86400;
+
+const MONTH_PAGE_LAST_MODIFIED = "2026-12-21";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = Object.values(ROUTES)
@@ -41,6 +44,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
   );
 
+  // Trang tháng: 12 tháng năm nay + 12 tháng năm sau (isIndexableMonth).
+  const monthRoutes = [currentYear, currentYear + 1].flatMap((year) =>
+    Array.from({ length: 12 }, (_, i) => ({
+      url: absoluteUrl(monthPath(i + 1, year)),
+      lastModified: MONTH_PAGE_LAST_MODIFIED,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+  );
+
   // Cụm kí tự đặc biệt: lastmod thật của từng trang (lib/ki-tu/tool-pages).
   const kiTuRoutes = PUBLISHED_TOOL_PAGES.map((page) => ({
     url: absoluteUrl(toolPath(page.slug)),
@@ -49,5 +62,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: page.slug ? 0.7 : 0.8,
   }));
 
-  return [...staticRoutes, ...yearRoutes, ...kiTuRoutes];
+  return [...staticRoutes, ...yearRoutes, ...monthRoutes, ...kiTuRoutes];
 }

@@ -36,7 +36,8 @@
     "deploy:dev": "opennextjs-cloudflare build && wrangler deploy --env dev",
     "deploy": "opennextjs-cloudflare build && wrangler deploy",
     "preview": "opennextjs-cloudflare build && wrangler dev",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "indexnow": "bun scripts/indexnow.ts"
   },
   "version": "1.0.0"
 }
