@@ -113,7 +113,7 @@ Không có ô: trang pháp lý, `/gioi-thieu`, `/lien-he`, 404. Có thể tạo 
 ### AdSense — trước khi xin duyệt (checklist)
 - [ ] **GSC → Thao tác thủ công + Vấn đề bảo mật** sạch (domain từng là blog spam 2015–16, redirect 2021–23). Có thao tác thủ công → xử lý trước, KHÔNG xin duyệt.
 - [ ] GSC: ≥ 30 trang đã index, có traffic tự nhiên đều vài tuần.
-- [ ] `lienhe@tienichmoingay.com` nhận được thư (Email Routing — hiện CHƯA có MX, thư bị trả lại). Reviewer có thể thử trang liên hệ.
+- [x] `lienhe@tienichmoingay.com` nhận được thư — Email Routing bật 21/12 (MX route1–3.mx.cloudflare.net, SPF, DKIM cf2024-1; catch-all tắt; chỉ nhận, trả lời bằng Gmail riêng).
 - [x] Có `/gioi-thieu`, `/lien-he`, `/chinh-sach-bao-mat`, `/dieu-khoan-su-dung`, link ở footer.
 - [x] Chính sách bảo mật mục 4: Google + bên thứ ba dùng cookie quảng cáo, link `policies.google.com/technologies/partner-sites`, `adssettings.google.com`, `aboutads.info`. VN không bắt buộc CMP EEA → không làm banner cookie (traffic EEA đáng kể thì xem lại).
 - [x] Không còn chữ mẫu: grep `TODO / lorem / placeholder / sắp ra mắt / coming soon` trong code trang = 0 (chỉ còn comment code). `lib/seo/site.ts` còn ghi "PLACEHOLDER" cho email → xoá dòng đó khi hộp thư chạy.
@@ -138,7 +138,7 @@ Không có ô: trang pháp lý, `/gioi-thieu`, `/lien-he`, 404. Có thể tạo 
 ## 4. Việc còn dở
 
 ### User làm
-- [ ] **Cloudflare Email Routing**: `lienhe@tienichmoingay.com` → Gmail của chủ site (domain chưa có MX → thư liên hệ đang bị trả lại).
+- [x] **Cloudflare Email Routing** (21/12): `lienhe@tienichmoingay.com` → Gmail của chủ site. MX + SPF + DKIM đã kiểm từ ngoài; catch-all tắt.
 - [ ] **Search Console**: Verify, gửi `sitemap.xml`, xem **Thao tác thủ công** + **Liên kết** (domain từng là blog spam 2015–16 và redirect 301 2021–23; disavow nếu nhiều link rác).
 - [ ] Khai báo tên miền trên `thongbaotenmien.vn` (nhà đăng ký nước ngoài: **Spaceship, Inc.**).
 - [ ] Thử iPhone thật (Safari + Google App).
