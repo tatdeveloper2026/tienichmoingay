@@ -9,6 +9,7 @@ import { faqJsonLd, webPageJsonLd } from "@/lib/seo/jsonld";
 import { ROUTES, buildMetadata } from "@/lib/seo/site";
 import { NGAY_TOT_FAQ, NGAY_TOT_SEO } from "@/lib/seo/content";
 import { TodayText } from "@/features/lunar-calendar/TodayText";
+import { NgayTotClusterLinks } from "@/features/ngay-tot/NgayTotClusterLinks";
 
 // "Today" text and tool state are recomputed on the client from the real
 // Vietnam date (TodayText, useVietnamToday), so a stale ISR page stays
@@ -26,6 +27,7 @@ export default function NgayTotPage() {
       <PageHero eyebrow="Lịch vạn niên Việt Nam" title="Xem Ngày Tốt" subtitle={<TodayText kind="ngayTotSubtitle" serverToday={today} />} />
       <NgayTotTool today={today} />
       <AdSlot slot="ngay-tot-after-tool" variant="in-content" className="mt-10" />
+      <NgayTotClusterLinks />
       <RelatedTools currentPath="/ngay-tot" />
       <SeoContent title="Cách chọn ngày tốt theo lịch vạn niên" intro="Chọn ngày tốt là nét văn hóa lâu đời của người Việt khi khởi sự việc quan trọng. Trang này minh bạch cách chấm điểm để bạn tự cân nhắc thay vì tin mù quáng." blocks={NGAY_TOT_SEO} />
       <FaqSection faqs={NGAY_TOT_FAQ} />

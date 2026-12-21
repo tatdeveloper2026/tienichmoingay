@@ -6,19 +6,19 @@ import { NAV_ITEMS, TOOLS, relatedTools } from "@/lib/seo/tools";
 import { absoluteUrl } from "@/lib/seo/site";
 
 describe("cụm kí tự đặc biệt trên site", () => {
-  it("đủ 20 trang, trang trụ là /ki-tu-dac-biet", () => {
-    expect(PUBLISHED_TOOL_PAGES).toHaveLength(20);
+  it("đủ 40 trang, trang trụ là /ki-tu-dac-biet", () => {
+    expect(PUBLISHED_TOOL_PAGES).toHaveLength(40);
     expect(toolPath("")).toBe("/ki-tu-dac-biet");
     expect(toolPath("free-fire")).toBe("/ki-tu-dac-biet/free-fire");
   });
 
-  it("sitemap có đủ 20 URL, lastmod thật (không ở tương lai)", () => {
+  it("sitemap có đủ 40 URL, lastmod thật (không ở tương lai)", () => {
     const entries = sitemap();
     for (const page of PUBLISHED_TOOL_PAGES) {
       const entry = entries.find((e) => e.url === absoluteUrl(toolPath(page.slug)));
       expect(entry, page.slug || "hub").toBeDefined();
       expect(entry!.lastModified).toBe(page.lastmod);
-      expect(page.lastmod <= "2026-12-20").toBe(true);
+      expect(page.lastmod <= "2026-12-21").toBe(true);
     }
     expect(new Set(entries.map((e) => e.url)).size).toBe(entries.length);
   });

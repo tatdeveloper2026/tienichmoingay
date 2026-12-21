@@ -8,6 +8,7 @@ import {
 import { todayInVietnam } from "@/lib/calendar/lunar";
 import { monthPath } from "@/lib/calendar/month-view";
 import { PUBLISHED_TOOL_PAGES, toolPath } from "@/lib/ki-tu/pages";
+import { NGAY_TOT_PAGES, ngayTotPagePath } from "@/lib/calendar/ngay-tot-pages";
 
 /**
  * Sitemap generated from the central route inventory. lastModified is
@@ -62,5 +63,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: page.slug ? 0.7 : 0.8,
   }));
 
-  return [...staticRoutes, ...yearRoutes, ...monthRoutes, ...kiTuRoutes];
+  // Cụm ngày tốt theo dịp (Tết, cưới hỏi, khai trương, động thổ).
+  const ngayTotRoutes = NGAY_TOT_PAGES.map((page) => ({
+    url: absoluteUrl(ngayTotPagePath(page.slug)),
+    lastModified: page.lastModified,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [...staticRoutes, ...yearRoutes, ...monthRoutes, ...ngayTotRoutes, ...kiTuRoutes];
 }

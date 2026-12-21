@@ -81,6 +81,41 @@ export const SYMBOL_GROUPS: SymbolGroup[] = [
     ].map((char) => ({ char })),
   },
   {
+    id: "mui-ten",
+    name: "Mũi tên",
+    items: "→ ← ↑ ↓ ↔ ↕ ⇒ ⇐ ⇔ ➔ ➜ ➤ ➥ ➨ ↗ ↘ ↙ ↖ ↩ ↪ ↻ ↺ ⟶ ⇨ ⇄ ⇆ ↳ ⤴ ⤵".split(" ").map((char) => ({ char })),
+  },
+  {
+    id: "not-nhac",
+    name: "Nốt nhạc, âm nhạc",
+    items: "♩ ♪ ♫ ♬ ♭ ♮ ♯ 𝄞 𝄢 🎵 🎶 🎧 🎤 🎹 🎸 🥁".split(" ").map((char) => ({ char })),
+  },
+  {
+    id: "canh",
+    name: "Cánh, thiên thần",
+    items: "ʚ ɞ 𓆩 𓆪 ⊰ ⊱ ༺ ༻ ꧁ ꧂ 🪽 🦋 🕊 👼 😇".split(" ").map((char) => ({ char })),
+  },
+  {
+    id: "hoa-ky-hieu",
+    name: "Hoa, bông tuyết",
+    items: "✿ ❀ ❁ ✾ ❃ ❋ ✽ ✻ ❊ ❄ ❅ ❆ ⚘ 🌸 🌹 🌻 🌷 🌼 🪷 🌺".split(" ").map((char) => ({ char })),
+  },
+  {
+    id: "dong-vat",
+    name: "Mèo và thú cưng",
+    items: "🐱 🐾 🐈 🐶 🐰 🐻 🦊 🐼 🐧 🦁 🐯 🐸 ฅ ⋏".split(" ").map((char) => ({ char })),
+  },
+  {
+    id: "tick",
+    name: "Dấu tick, dấu x",
+    items: "✓ ✔ ☑ ☐ ☒ ✗ ✘ ✕ ✖ ✅ ❎ ❌ √".split(" ").map((char) => ({ char })),
+  },
+  {
+    id: "ban-phim-ky-hieu",
+    name: "Ký hiệu không có trên bàn phím",
+    items: "© ® ™ ° ± × ÷ ≠ ≈ ≤ ≥ ∞ ₫ € £ ¥ § ¶ † …".split(" ").map((char) => ({ char })),
+  },
+  {
     id: "hoang-gia",
     name: "Hoàng gia (emoji màu)",
     items: "👑 💎 🏆 🥇 🔱 ⚜️ 🦁 🐉 🛡️ 🗡️ ⚔️ 🌟".split(" ").map((char) => ({ char })),

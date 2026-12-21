@@ -10,6 +10,7 @@ import { ROUTES, buildMetadata } from "@/lib/seo/site";
 import { DEM_NGUOC_FAQ, DEM_NGUOC_SEO } from "@/lib/seo/content";
 import { TetMilestonesSection, TetYearsSection } from "@/features/dem-nguoc-tet/TetSections";
 import { TodayText } from "@/features/lunar-calendar/TodayText";
+import { NgayTotClusterLinks } from "@/features/ngay-tot/NgayTotClusterLinks";
 import { VietLandscape } from "@/components/ui/VietLandscape";
 import { PhotoFigure } from "@/components/ui/PhotoFigure";
 import { PHOTOS } from "@/lib/photos";
@@ -51,6 +52,7 @@ export default function DemNguocTetPage() {
       <AdSlot slot="dem-nguoc-tet-after-countdown" variant="in-content" className="mt-10" />
       <TetMilestonesSection serverToday={today} />
       <TetYearsSection serverToday={today} />
+      <NgayTotClusterLinks />
       <RelatedTools currentPath="/dem-nguoc-tet" />
       <SeoContent title="Tết Nguyên Đán và lịch âm" intro="Tết là mốc quan trọng nhất của lịch âm Việt Nam, đồng thời là điểm đổi Can Chi năm." blocks={DEM_NGUOC_SEO} />
       <FaqSection faqs={DEM_NGUOC_FAQ} />

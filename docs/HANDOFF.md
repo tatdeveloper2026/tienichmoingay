@@ -143,7 +143,10 @@ Không có ô: trang pháp lý, `/gioi-thieu`, `/lien-he`, 404. Có thể tạo 
 - **IndexNow** (Bing/Yandex…): key file `public/<key>.txt`, `bun run indexnow` gửi toàn bộ sitemap prod. 21/12 gửi 66 URL → 202. Chạy lại sau mỗi deploy có trang mới. Google KHÔNG dùng IndexNow → vẫn cần Search Console.
 - Bài học: ngay sau `wrangler deploy` có vài giây trang mới trả 404 (bản cũ còn chạy) → chờ ~10 s rồi mới kiểm tra / gửi IndexNow.
 - Token wrangler OAuth CÓ quyền `email_routing (write)` → việc Email Routing sau này Claude tự làm được.
-- Tiếp theo (plan): cụm Tết 2027 (ngày tốt tháng Chạp / đầu năm theo việc: cưới hỏi, khai trương, xuất hành; lên trước ~28/12), mở rộng kí tự đặc biệt 20 → 40 trang theo Google Suggest.
+- ✅ **Cụm ngày tốt theo dịp** `/ngay-tot/<slug>` (21/12 tối): `thang-chap-2026` (29 ngày, từng ngày tốt/xấu + việc hợp + giờ), `xuat-hanh-tet-2027` (mùng 1–10, hướng Hỷ Thần/Tài Thần theo can ngày), `cuoi-hoi-2027`, `khai-truong-2027`, `dong-tho-2027` (từng tháng, link sang trang tháng). Cấu hình + logic `lib/calendar/ngay-tot-pages.ts`, nội dung `lib/seo/ngay-tot-pages-content.ts`, test `tests/ngay-tot-pages.test.ts`. Luật: cùng /ngay-tot; Tam Nương (3,7,13,18,22,27 âm), Nguyệt Kỵ (5,14,23), tháng 7 âm (cưới) chỉ ĐÁNH DẤU, không ẩn. Trang tĩnh hoàn toàn (`revalidate = false`, `dynamicParams = false`). Link cụm (`NgayTotClusterLinks`) trên /ngay-tot, /dem-nguoc-tet. Thêm năm mới: thêm cấu hình vào `NGAY_TOT_PAGES` + nội dung (vd `thang-chap-2027`, `cuoi-hoi-2028` khoảng tháng 10–11/2027).
+- ✅ **Kí tự đặc biệt 20 → 40 trang** (`lib/ki-tu/tool-pages/batch3.ts`, theo Google Suggest: zalo, ten-facebook, instagram, mui-ten, chu-gach-ngang, chu-nguoc, ten-doi, ten-buon, minecraft, ten-ff-lanh-lung, ten-ngau, not-nhac, canh, hoa, meo, dau-tick, ban-phim, lien-minh, ten-clan, ten-doc-la). Một số kí hiệu hiếm có thể hiện ô vuông trên máy cũ — chưa thử máy thật.
+- Bài học CPU: e2e chạy nhiều lần trên dev (~13k request/ngày) → Worker free báo "exceeded resources" + treo; prod khách thật P50 ~1 ms CPU. Dev e2e chạy `--workers=2`, đừng chạy liên tục.
+- Tiếp theo: chờ GSC có số (≥ 2 tuần) → chọn cụm đẩy tiếp theo số liệu; trang năm `/lich-am/<năm>` còn cùng khuôn.
 
 ## 4. Việc còn dở
 
