@@ -19,6 +19,26 @@ export function TetMilestonesSection({ serverToday }: { serverToday: SolarDate }
   return (
     <section aria-labelledby="tet-milestones" className="mt-10">
       <SectionHeading id="tet-milestones">Mốc chuẩn bị Tết {view.lunarYear}</SectionHeading>
+      <dl className="mt-5 grid gap-3 sm:grid-cols-3">
+        <Card className="p-5">
+          <dt className="text-sm text-muted">Còn mấy chủ nhật nữa là Tết?</dt>
+          <dd className="mt-1 font-semibold">
+            Còn {view.sundaysLeft} chủ nhật (khoảng {Math.floor(view.daysLeft / 7)} tuần {view.daysLeft % 7} ngày)
+          </dd>
+        </Card>
+        <Card className="p-5">
+          <dt className="text-sm text-muted">Tết {view.lunarYear} có 30 Tết không?</dt>
+          <dd className="mt-1 font-semibold">
+            {view.giaoThuaLunarDay === 30
+              ? "Có. Tháng Chạp đủ 30 ngày, giao thừa là đêm 30 Tết."
+              : "Không. Tháng Chạp thiếu, chỉ có 29 Tết; giao thừa là đêm 29."}
+          </dd>
+        </Card>
+        <Card className="p-5">
+          <dt className="text-sm text-muted">Mùng 1 Tết {view.lunarYear} ({view.canChi})</dt>
+          <dd className="mt-1 font-semibold">{formatSolar(view.tet)}</dd>
+        </Card>
+      </dl>
       <ul className="mt-5 grid gap-4 sm:grid-cols-2">
         {view.milestones.map((milestone) => (
           <li key={milestone.label}>

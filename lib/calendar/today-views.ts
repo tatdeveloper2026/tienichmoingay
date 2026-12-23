@@ -1,7 +1,7 @@
 import type { DayDetail, LunarMonthInfo, SolarDate } from "./types";
 import { yearCanChi } from "./canchi";
 import { dayDetail, nextTet, tetMilestones, upcomingRamMung1 } from "./detail";
-import { addDays, diffDays, lunarToSolar, lunarYearInfo, solarToLunar } from "./lunar";
+import { addDays, diffDays, lunarToSolar, lunarYearInfo, solarToLunar, weekdayOf } from "./lunar";
 
 /**
  * Pure "today"-dependent view models. Pages render them on the server
@@ -49,6 +49,10 @@ export interface TetView {
   lunarYear: number;
   canChi: string;
   daysLeft: number;
+  /** Sundays strictly after today and before Tết day. */
+  sundaysLeft: number;
+  /** 29 or 30: the last day of tháng Chạp (đêm giao thừa). */
+  giaoThuaLunarDay: number;
   milestones: Array<{ label: string; date: SolarDate }>;
   upcomingTets: Array<{ year: number; canChi: string; date: SolarDate }>;
 }
@@ -63,6 +67,8 @@ export function tetView(today: SolarDate): TetView {
     lunarYear,
     canChi,
     daysLeft: diffDays(today, tet),
+    sundaysLeft: sundaysBetween(today, tet),
+    giaoThuaLunarDay: dates.giaoThuaLunarDay,
     milestones: [
       { label: "Ông Táo về trời (23 tháng Chạp)", date: dates.ongTao },
       { label: `Giao thừa (đêm ${dates.giaoThuaLunarDay} tháng Chạp)`, date: dates.giaoThua },
@@ -76,4 +82,14 @@ export function tetView(today: SolarDate): TetView {
       return { year, canChi: yearCanChi(year).label, date };
     }),
   };
+}
+
+/** Number of Sundays strictly after `from` and strictly before `to`. */
+export function sundaysBetween(from: SolarDate, to: SolarDate): number {
+  const days = diffDays(from, to) - 1;
+  if (days <= 0) return 0;
+  // First day counted is from+1; find offset to the first Sunday.
+  const firstWeekday = weekdayOf(addDays(from, 1));
+  const offset = (7 - firstWeekday) % 7;
+  return offset >= days ? 0 : Math.floor((days - 1 - offset) / 7) + 1;
 }

@@ -148,6 +148,12 @@ Không có ô: trang pháp lý, `/gioi-thieu`, `/lien-he`, 404. Có thể tạo 
 - Bài học CPU: e2e chạy nhiều lần trên dev (~13k request/ngày) → Worker free báo "exceeded resources" + treo; prod khách thật P50 ~1 ms CPU. Dev e2e chạy `--workers=2`, đừng chạy liên tục.
 - Tiếp theo: chờ GSC có số (≥ 2 tuần) → chọn cụm đẩy tiếp theo số liệu; trang năm `/lich-am/<năm>` còn cùng khuôn.
 
+## 3g. 23/12: mốc GSC đầu tiên + trả lời nhanh Đếm ngược Tết
+
+- GSC (3 tháng, dữ liệu tới ~21/12, site mới từ 17/12): **8 click / 550 hiển thị, CTR 1,5%, vị trí TB 21,3**. Truy vấn có click: âm lịch hôm nay (1/11), am lich hom nay, nay bao nhiêu âm lịch, doi lich am duong, đổi ngày dương sang âm, "mấy cái chủ nhật nữa tết", "năm 2027 có 29 tết không". Nhiều hiển thị 0 click: lich am hnay (21), lịch âm (17), lịch âm hôm nay (14) → từ khóa đầu, cạnh tranh, vị trí còn thấp.
+- `/dem-nguoc-tet` thêm ô trả lời nhanh (render server + tự cập nhật ở trình duyệt): còn mấy chủ nhật nữa là Tết, Tết năm X có 30 Tết không, ngày mùng 1. Hàm `sundaysBetween` + test `tests/tet-quick-facts.test.ts`.
+- Đánh giá lại ~06/01/2027 (28 ngày): hiển thị/ngày, truy vấn mới từ cụm ngày tốt + kí tự.
+
 ## 4. Việc còn dở
 
 ### User làm
