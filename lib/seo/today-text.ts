@@ -14,6 +14,13 @@ export const TODAY_TEXT = {
   monthYear: (t: SolarDate) => `${t.month}/${t.year}`,
   year: (t: SolarDate) => String(t.year),
 
+  homeSubtitle: (t: SolarDate) => {
+    const d = dayDetail(t);
+    const { day, month, leap } = d.lunar;
+    const name = day === 1 ? "mùng 1" : day === 15 ? "Rằm (15)" : `ngày ${day}`;
+    return `Hôm nay ${formatSolar(t)} là ${name} tháng ${month}${leap ? " nhuận" : ""} âm lịch, năm ${d.yearCanChi.label}. Giờ tốt, ngày tốt và lễ sắp tới ở ngay bên dưới.`;
+  },
+
   homeFaqToday: (t: SolarDate) => {
     const d = dayDetail(t);
     return `Hôm nay là ${formatLunarLong(d.lunar)}, năm ${d.yearCanChi.label}, ngày ${d.dayCanChi.label}, tiết khí ${d.solarTerm} (múi giờ Việt Nam UTC+7).`;

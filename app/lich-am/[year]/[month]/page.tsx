@@ -69,7 +69,7 @@ export async function generateMetadata({
   });
   return isIndexableMonth(year, calendarService.today().year)
     ? metadata
-    : { ...metadata, robots: { index: false, follow: true } };
+    : { ...metadata, robots: { index: false, follow: false } };
 }
 
 function DayList({ items }: { items: { detail: DayDetail; note: string }[] }) {
@@ -156,10 +156,10 @@ export default async function LichAmMonthPage({
         subtitle={`Từ ${formatSolar(first.solar)} (âm lịch ${lunarShort(first)}) đến ${formatSolar(last.solar)} (âm lịch ${lunarShort(last)}) — ${lunarSpan}.`}
       >
         <div className="mt-5 flex flex-wrap gap-2">
-          <Link href={monthPath(prev.month, prev.year)} className={buttonLinkClass("secondary")}>
+          <Link href={monthPath(prev.month, prev.year)} rel={isIndexableMonth(prev.year, today.year) ? undefined : "nofollow"} className={buttonLinkClass("secondary")}>
             ← Tháng {prev.month}/{prev.year}
           </Link>
-          <Link href={monthPath(next.month, next.year)} className={buttonLinkClass("secondary")}>
+          <Link href={monthPath(next.month, next.year)} rel={isIndexableMonth(next.year, today.year) ? undefined : "nofollow"} className={buttonLinkClass("secondary")}>
             Tháng {next.month}/{next.year} →
           </Link>
           <Link href={`/lich-am/${year}`} className={buttonLinkClass("ghost")}>

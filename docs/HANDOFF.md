@@ -154,6 +154,22 @@ Không có ô: trang pháp lý, `/gioi-thieu`, `/lien-he`, 404. Có thể tạo 
 - `/dem-nguoc-tet` thêm ô trả lời nhanh (render server + tự cập nhật ở trình duyệt): còn mấy chủ nhật nữa là Tết, Tết năm X có 30 Tết không, ngày mùng 1. Hàm `sundaysBetween` + test `tests/tet-quick-facts.test.ts`.
 - Đánh giá lại ~06/01/2027 (28 ngày): hiển thị/ngày, truy vấn mới từ cụm ngày tốt + kí tự.
 
+## 3h. 23/12 chiều: đánh giá UX/SEO theo dữ liệu thật + sửa 6 mục (prod `72cadef7`)
+
+Dữ liệu (23/12): khách thật ~vài lượt/ngày, Google đưa vào `/doi-ngay-am-duong`, `/tra-cuu-can-chi` (Android). Googlebot 20–23/12: 92 lượt, ~25 vào `/lich-am/2072…2100` (noindex), 0 vào trang mới. iPhone 13: ngày âm ở màn hình 3 trang chủ; tên mẫu FF ở màn hình 6; Zod 106 KB JS trên mọi trang tool.
+
+| # | Sửa | Đo sau sửa (dev, iPhone 13) |
+|---|---|---|
+| 1 | Trang chủ + TodayHero: thẻ ÂM LỊCH lên trước trên mobile (`max-md:order-first`), số ngày âm to, dòng thứ/ngày dương + hoàng/hắc đạo; subtitle trang chủ = câu trả lời "Hôm nay … là Rằm (15) tháng 11 âm lịch" (`TODAY_TEXT.homeSubtitle`) | ngày âm y=180 (màn hình 1) |
+| 2 | Trang năm/tháng ngoài cửa sổ index: `noindex,nofollow`; link năm/tháng kề ngoài cửa sổ `rel=nofollow` | Googlebot hết đi chuỗi 2072→2100 — **kiểm lại ~30/12** bằng GraphQL Googlebot |
+| 3 | Đổi ngày: mặc định Dương→Âm, chọn ngày là đổi ngay, kết quả 1 dòng dưới ô nhập | kết quả y=583 (màn hình 1) |
+| 4 | Kí tự: 12 mẫu đầu "Mẫu hay, bấm là copy" lên trên công cụ, phần còn lại sau | mẫu y=420 |
+| 5 | Ngày tốt: ô năm sinh âm lịch → bỏ ngày xung tuổi (lục xung, `lib/calendar/tuoi-xung.ts`) | 1990 Canh Ngọ: bỏ 2 ngày Tý |
+| 6 | Bỏ Zod khỏi client: `lib/validation/schemas.ts` tự viết, cùng API; `tests/schemas-parity.test.ts` so 1-1 với bản Zod cũ (`tests/zod-reference.ts`) | JS trang tool 678→577 KB, 658→557 KB |
+
+Test: vitest 425/425, typecheck, lint; e2e dev 130 đạt. Chưa thử iPhone thật.
+Agent mới: `.claude/agents/` (pm, seo, content, dev, tester, product) + `CLAUDE.md` riêng repo.
+
 ## 4. Việc còn dở
 
 ### User làm

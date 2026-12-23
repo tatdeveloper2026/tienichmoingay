@@ -6,7 +6,8 @@ import { PURPOSE_LABELS, upcomingGoodDays } from "@/lib/calendar/detail";
 import { useVietnamToday } from "@/lib/calendar/use-vietnam-today";
 import { formatLunar, formatSolar } from "@/lib/calendar/format";
 import { goodDayPurposeSchema, goodDayRangeSchema } from "@/lib/validation/schemas";
-import { Badge, Button, Card, Select, StateBlock } from "@/components/ui/primitives";
+import { Badge, Button, Card, Input, Select, StateBlock } from "@/components/ui/primitives";
+import { birthYearInfo, chiClashes } from "@/lib/calendar/tuoi-xung";
 
 const PURPOSES = Object.keys(PURPOSE_LABELS) as GoodDayPurpose[];
 const RANGES = [30, 60, 90] as const;
@@ -17,11 +18,17 @@ export function NgayTotTool({ today: serverToday }: { today: SolarDate }) {
   const [purpose, setPurpose] = useState<GoodDayPurpose>("cuoi-hoi");
   const [range, setRange] = useState<(typeof RANGES)[number]>(60);
   const [sortByScore, setSortByScore] = useState(false);
+  const [birthYear, setBirthYear] = useState("");
+  const tuoi = birthYear.length === 4 ? birthYearInfo(Number(birthYear)) : null;
 
-  const results = useMemo(() => {
-    const days = upcomingGoodDays(purpose, range, today);
-    return sortByScore ? [...days].sort((a, b) => b.score - a.score) : days;
-  }, [purpose, range, sortByScore, today]);
+  const { results, removed } = useMemo(() => {
+    const all = upcomingGoodDays(purpose, range, today);
+    const days = tuoi ? all.filter((d) => !chiClashes(d.detail.dayCanChi.chiIndex, tuoi.chiIndex)) : all;
+    return {
+      results: sortByScore ? [...days].sort((a, b) => b.score - a.score) : days,
+      removed: all.length - days.length,
+    };
+  }, [purpose, range, sortByScore, today, tuoi]);
 
   return (
     <div className="space-y-5">
@@ -60,6 +67,21 @@ export function NgayTotTool({ today: serverToday }: { today: SolarDate }) {
               ))}
             </Select>
           </div>
+          <div>
+            <label htmlFor="good-day-birth" className="mb-1.5 block text-sm font-semibold">
+              Năm sinh âm lịch (không bắt buộc)
+            </label>
+            <Input
+              id="good-day-birth"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              maxLength={4}
+              placeholder="VD: 1992"
+              value={birthYear}
+              onChange={(event) => setBirthYear(event.target.value.replace(/\D/g, "").slice(0, 4))}
+              className="w-32"
+            />
+          </div>
           <label className="flex min-h-11 items-center gap-2 text-sm font-semibold">
             <input
               type="checkbox"
@@ -70,6 +92,13 @@ export function NgayTotTool({ today: serverToday }: { today: SolarDate }) {
             Sắp xếp theo điểm cao nhất
           </label>
         </div>
+        {tuoi ? (
+          <p className="mt-3 rounded-xl border border-gold/60 bg-gold/10 px-3 py-2 text-sm font-semibold" aria-live="polite">
+            Tuổi {tuoi.label}: đã bỏ {removed} ngày {tuoi.clashChi} (xung tuổi theo lục xung, tham khảo).
+          </p>
+        ) : birthYear.length === 4 ? (
+          <p className="mt-3 text-sm font-semibold text-primary">Nhập năm sinh từ 1900 đến 2100.</p>
+        ) : null}
         <p className="mt-3 text-sm text-muted">
           Chỉ hiển thị ngày hoàng đạo (theo 12 thần trực nhật) có điểm trực
           ngày từ 70 trở lên; điểm tính minh bạch theo lịch vạn niên. Thông
@@ -86,7 +115,7 @@ export function NgayTotTool({ today: serverToday }: { today: SolarDate }) {
       ) : (
         <div aria-live="polite">
           <p className="mb-3 text-sm font-semibold">
-            {results.length} ngày tốt cho {PURPOSE_LABELS[purpose].toLowerCase()} trong {range} ngày tới
+            {results.length} ngày tốt cho {PURPOSE_LABELS[purpose].toLowerCase()} trong {range} ngày tới{tuoi ? `, hợp tuổi ${tuoi.label}` : ""}
           </p>
           <ul className="grid gap-4 md:grid-cols-2">
             {results.map(({ detail, score, reasons }) => (

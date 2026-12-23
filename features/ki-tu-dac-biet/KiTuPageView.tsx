@@ -13,6 +13,29 @@ import { CopyArea } from "./CopyArea";
 import { CopyToast } from "./CopyToast";
 import { FancyTool } from "./FancyTool";
 
+const TOP_SAMPLES = 12;
+
+function SampleList({ samples }: { samples: string[] }) {
+  return (
+    <CopyArea className="mt-5">
+      <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {samples.map((sample) => (
+          <li key={sample}>
+            <button
+              type="button"
+              data-copy={sample}
+              className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-2.5 text-left transition-colors hover:border-gold active:bg-ivory"
+            >
+              <span className="min-w-0 text-lg leading-snug text-night [overflow-wrap:anywhere]">{sample}</span>
+              <span className="shrink-0 text-xs font-semibold text-primary">Copy</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </CopyArea>
+  );
+}
+
 /** Trang công cụ kí tự đặc biệt (trụ + trang con). Server component:
  * mẫu, ký hiệu, hướng dẫn, FAQ đều nằm trong HTML; chỉ công cụ là client. */
 export function KiTuPageView({ page }: { page: ToolPage }) {
@@ -23,6 +46,8 @@ export function KiTuPageView({ page }: { page: ToolPage }) {
     .map(getSymbolGroup)
     .filter((g): g is NonNullable<typeof g> => Boolean(g));
   const children = PUBLISHED_TOOL_PAGES.filter((p) => p.slug);
+  const top = page.samples.slice(0, TOP_SAMPLES);
+  const rest = page.samples.slice(TOP_SAMPLES);
   const related = page.related
     .map((slug) => getToolPage(slug))
     .filter((p): p is ToolPage => Boolean(p));
@@ -42,6 +67,18 @@ export function KiTuPageView({ page }: { page: ToolPage }) {
       <Breadcrumb items={breadcrumbs} />
       <PageHero eyebrow={page.slug ? HUB_NAME : "Chữ đẹp & ký hiệu"} title={page.h1} subtitle={page.intro} />
 
+      {/* Most visitors want a ready-made name to copy, not to type their
+          own: the best samples go on the first iPhone screen, the tool
+          follows, the rest of the list after it. */}
+      <section aria-labelledby="kitu-top" className="mb-10">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <SectionHeading id="kitu-top" eyebrow="Copy 1 chạm">Mẫu hay, bấm là copy</SectionHeading>
+          <a href="#tao-ten" className="text-sm font-semibold text-primary">Tự tạo tên của bạn ↓</a>
+        </div>
+        <SampleList samples={top} />
+      </section>
+
+      <div id="tao-ten" className="scroll-mt-20" />
       <FancyTool
         config={{
           slug: page.slug,
@@ -66,26 +103,13 @@ export function KiTuPageView({ page }: { page: ToolPage }) {
         </section>
       ) : null}
 
-      <section aria-labelledby="kitu-samples" className="mt-12">
-        <SectionHeading id="kitu-samples" eyebrow="Copy 1 chạm">{page.samples.length} mẫu có sẵn</SectionHeading>
-        <p className="mt-2 max-w-3xl leading-7 text-muted">Bấm vào một mẫu để copy, rồi dán vào nơi bạn cần.</p>
-        <CopyArea className="mt-5">
-          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {page.samples.map((sample) => (
-              <li key={sample}>
-                <button
-                  type="button"
-                  data-copy={sample}
-                  className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-2.5 text-left transition-colors hover:border-gold active:bg-ivory"
-                >
-                  <span className="min-w-0 text-lg leading-snug text-night [overflow-wrap:anywhere]">{sample}</span>
-                  <span className="shrink-0 text-xs font-semibold text-primary">Copy</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </CopyArea>
-      </section>
+      {rest.length ? (
+        <section aria-labelledby="kitu-samples" className="mt-12">
+          <SectionHeading id="kitu-samples" eyebrow="Copy 1 chạm">Thêm {rest.length} mẫu có sẵn</SectionHeading>
+          <p className="mt-2 max-w-3xl leading-7 text-muted">Bấm vào một mẫu để copy, rồi dán vào nơi bạn cần.</p>
+          <SampleList samples={rest} />
+        </section>
+      ) : null}
 
       {symbolGroups.length ? (
         <section aria-labelledby="kitu-symbols" className="mt-12">

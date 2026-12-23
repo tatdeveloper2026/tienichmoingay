@@ -126,17 +126,31 @@ export function TodayHero({
           ) : null}
         </Card>
 
-        <Card className="double-frame-dark pattern-coins relative overflow-hidden border-night bg-night! p-5 pt-7 text-ivory sm:p-6 sm:pt-8">
+        {/* Mobile: âm lịch first — people search "âm lịch hôm nay", so the
+            lunar date must be on the first iPhone screen. Desktop keeps the
+            dương | âm order. */}
+        <Card className="double-frame-dark pattern-coins relative overflow-hidden border-night bg-night! p-5 pt-7 text-ivory max-md:order-first sm:p-6 sm:pt-8">
           <div aria-hidden="true" className="calendar-perforation absolute inset-x-4 top-1.5 h-2.5 opacity-50" />
           <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gold" />
           <p className="text-xs font-bold tracking-[0.18em] text-gold uppercase">
             Âm lịch
           </p>
-          <p className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
-            {lunarDayLabel}
-            <span className="font-semibold text-gold">
-              {" "}· tháng {detail.lunar.month}
-              {detail.lunar.leap ? " nhuận" : ""} âm lịch
+          <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <p className="font-serif text-7xl leading-none font-bold text-gold sm:text-8xl" aria-hidden="true">
+              {detail.lunar.day}
+            </p>
+            <p className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+              {lunarDayLabel}
+              <span className="font-semibold text-gold">
+                {" "}· tháng {detail.lunar.month}
+                {detail.lunar.leap ? " nhuận" : ""} âm lịch
+              </span>
+            </p>
+          </div>
+          <p className="mt-2 text-sm font-semibold text-ivory/90">
+            {formatSolarLong(detail.solar, detail.weekday)} ·{" "}
+            <span className={detail.than.hoangDao ? "text-emerald-300" : "text-gold"}>
+              {thanLabel(detail.than)}
             </span>
           </p>
           <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold">

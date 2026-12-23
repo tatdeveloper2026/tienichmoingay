@@ -60,7 +60,7 @@ for (const path of PATHS) {
     }
 
     // Copy 1 mẫu có sẵn.
-    const sample = page.locator('section[aria-labelledby="kitu-samples"] button[data-copy]').first();
+    const sample = page.locator('section[aria-labelledby="kitu-top"] button[data-copy]').first();
     const sampleText = (await sample.getAttribute("data-copy")) ?? "";
     expect(sampleText.length).toBeGreaterThan(0);
     await sample.click();
@@ -84,7 +84,7 @@ for (const path of PATHS) {
       // Vùng chạm ≥ 44 px cho nút Copy / ⭐ / mẫu (Apple HIG).
       const targets = [
         ...(await results.getByRole("button").all()),
-        ...(await page.locator('section[aria-labelledby="kitu-samples"] button[data-copy]').all()).slice(0, 10),
+        ...(await page.locator('section[aria-labelledby="kitu-top"] button[data-copy]').all()).slice(0, 10),
       ];
       const small: string[] = [];
       for (const t of targets) {

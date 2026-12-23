@@ -13,7 +13,7 @@ import { MonthLinks } from "@/features/lunar-calendar/MonthLinks";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { calendarService } from "@/lib/services/calendar-service";
 import { faqJsonLd, webPageJsonLd } from "@/lib/seo/jsonld";
-import { indexableYearRange, yearMetadata } from "@/lib/seo/site";
+import { indexableYearRange, isIndexableYear, yearMetadata } from "@/lib/seo/site";
 import { yearParamSchema } from "@/lib/validation/schemas";
 import { formatSolar } from "@/lib/calendar/format";
 import { isGoodDay, scoreDay } from "@/lib/calendar/detail";
@@ -129,6 +129,7 @@ export default async function LichAmYearPage({
             <Link
               key={adjacent}
               href={`/lich-am/${adjacent}`}
+              rel={isIndexableYear(adjacent, today.year) ? undefined : "nofollow"}
               className={buttonLinkClass("secondary")}
             >
               {adjacent < year ? "←" : ""} Lịch âm {adjacent} {adjacent > year ? "→" : ""}
@@ -138,6 +139,7 @@ export default async function LichAmYearPage({
             <Link
               key={adjacent}
               href={`/lich-am/${adjacent}`}
+              rel={isIndexableYear(adjacent, today.year) ? undefined : "nofollow"}
               className={buttonLinkClass("ghost")}
             >
               {adjacent}

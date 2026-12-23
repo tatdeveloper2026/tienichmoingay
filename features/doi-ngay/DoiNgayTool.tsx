@@ -10,7 +10,7 @@ import {
 } from "@/lib/calendar/use-vietnam-today";
 import { calendarService } from "@/lib/services/calendar-service";
 import { dayDetail } from "@/lib/calendar/detail";
-import { formatLunarLong, formatSolar, toIsoDate } from "@/lib/calendar/format";
+import { WEEKDAYS, formatLunarLong, formatSolar, toIsoDate } from "@/lib/calendar/format";
 import {
   isoDateSchema,
   lunarDateInputSchema,
@@ -32,7 +32,7 @@ export function DoiNgayTool({ today: serverToday }: { today: SolarDate }) {
   // Server value may be stale (ISR cache, UTC server); corrected after
   // hydration.
   const today = useVietnamToday(serverToday);
-  const [mode, setMode] = useState<Mode>("am-sang-duong");
+  const [mode, setMode] = useState<Mode>("duong-sang-am");
   const serverLunar = useMemo(
     () => calendarService.solarToLunar(serverToday),
     [serverToday],
@@ -161,19 +161,19 @@ export function DoiNgayTool({ today: serverToday }: { today: SolarDate }) {
         <div className="flex flex-wrap gap-2" role="group" aria-label="Chiều đổi ngày">
           <Button
             type="button"
-            variant={mode === "am-sang-duong" ? "primary" : "secondary"}
-            aria-pressed={mode === "am-sang-duong"}
-            onClick={() => setMode("am-sang-duong")}
-          >
-            Âm → Dương
-          </Button>
-          <Button
-            type="button"
             variant={mode === "duong-sang-am" ? "primary" : "secondary"}
             aria-pressed={mode === "duong-sang-am"}
             onClick={() => setMode("duong-sang-am")}
           >
             Dương → Âm
+          </Button>
+          <Button
+            type="button"
+            variant={mode === "am-sang-duong" ? "primary" : "secondary"}
+            aria-pressed={mode === "am-sang-duong"}
+            onClick={() => setMode("am-sang-duong")}
+          >
+            Âm → Dương
           </Button>
           <Button type="button" variant="ghost" onClick={swapMode}>
             <ToolIcon name="repeat" className="h-4 w-4" /> Hoán đổi
@@ -237,10 +237,28 @@ export function DoiNgayTool({ today: serverToday }: { today: SolarDate }) {
               min="1900-01-01"
               max="2100-12-31"
               value={solarInput}
-              onChange={(e) => setSolarInput(e.target.value)}
+              onChange={(e) => {
+                // Convert as soon as a full date is picked: on iPhone the
+                // native date wheel already is the "submit".
+                setSolarInput(e.target.value);
+                setCopied(false);
+                const parsed = isoDateSchema.safeParse(e.target.value);
+                if (parsed.success) {
+                  setError(null);
+                  setResult(parsed.data);
+                }
+              }}
             />
           </div>
         )}
+
+        {detail ? (
+          <p className="mt-4 rounded-2xl border border-gold/60 bg-gold/10 px-4 py-3 font-semibold text-night" aria-live="polite">
+            {mode === "duong-sang-am"
+              ? `${formatSolar(detail.solar)} dương lịch → ${formatLunarLong(detail.lunar)}, năm ${detail.yearCanChi.label}`
+              : `${formatLunarLong(detail.lunar)} → ${formatSolar(detail.solar)} dương lịch (${WEEKDAYS[detail.weekday] ?? ""})`}
+          </p>
+        ) : null}
 
         <div className="mt-5 flex flex-wrap gap-2">
           <Button type="button" onClick={convert}>

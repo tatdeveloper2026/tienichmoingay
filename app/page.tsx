@@ -57,7 +57,7 @@ export default function HomePage() {
       <PageHero
         eyebrow="Lịch vạn niên Việt Nam"
         title="Lịch Âm Hôm Nay"
-        subtitle="Hôm nay là ngày âm nào, giờ nào đẹp, sắp tới có Rằm hay lễ gì — xem nhanh tại đây, tính theo giờ Việt Nam."
+        subtitle={<TodayText kind="homeSubtitle" serverToday={today} />}
       />
       <TodayHero detail={detail} variant="home" />
 

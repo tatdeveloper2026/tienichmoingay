@@ -185,7 +185,7 @@ export function absoluteUrl(path: string): string {
 /**
  * /lich-am/[year] pages exist for 1900–2100 but only a small window
  * around the current Vietnam year is indexable and listed in the
- * sitemap; the rest are noindex,follow to avoid hundreds of thin pages.
+ * sitemap; the rest are noindex,nofollow to avoid hundreds of thin pages.
  */
 export const YEAR_PAGE_LAST_MODIFIED = CONTENT_UPDATED;
 
@@ -226,7 +226,7 @@ export function buildMetadata(seo: RouteSeo): Metadata {
 }
 
 /** Metadata for a dynamic /lich-am/[year] page. Years outside the
- * indexable window get noindex,follow. */
+ * indexable window get noindex,nofollow. */
 export function yearMetadata(
   year: number,
   canChiLabel: string,
@@ -251,5 +251,7 @@ export function yearMetadata(
   });
   return indexable
     ? metadata
-    : { ...metadata, robots: { index: false, follow: true } };
+    // nofollow: stops Googlebot walking year → year+1 → … → 2100 (seen
+    // 20–23/12: ~25 crawls of /lich-am/2072…2100, 0 of new pages).
+    : { ...metadata, robots: { index: false, follow: false } };
 }
