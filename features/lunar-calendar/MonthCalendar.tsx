@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { SolarDate } from "@/lib/calendar/types";
 import { addDays, weekdayOf } from "@/lib/calendar/lunar";
@@ -13,6 +14,7 @@ import { parseMonthYear } from "@/lib/validation/month-year";
 import { Button, Card, Select } from "@/components/ui/primitives";
 import { dayDetail } from "@/lib/calendar/detail";
 import { DayDetailCard } from "./DayDetailCard";
+import { dayPath } from "@/lib/calendar/day-page";
 import { cn } from "@/components/ui/primitives";
 import { useVietnamToday } from "@/lib/calendar/use-vietnam-today";
 
@@ -296,6 +298,11 @@ export function MonthCalendar({
       {showDetail ? (
         <div className={layout === "side" ? "min-w-0 lg:sticky lg:top-24" : undefined}>
           <DayDetailCard detail={dayDetail(selected)} />
+          <p className="mt-3 text-sm">
+            <Link href={dayPath(selected)} className="font-semibold text-primary">
+              Xem trang ngày {formatSolar(selected)}: tốt xấu, việc nên làm, tuổi xung →
+            </Link>
+          </p>
         </div>
       ) : null}
     </div>

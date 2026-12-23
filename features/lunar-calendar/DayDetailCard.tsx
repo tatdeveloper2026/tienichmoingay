@@ -2,7 +2,7 @@ import type { DayDetail } from "@/lib/calendar/types";
 import { formatLunarLong, formatSolar, formatSolarLong } from "@/lib/calendar/format";
 import { Badge, Card } from "@/components/ui/primitives";
 import { thanLabel } from "@/lib/calendar/than";
-import { dayQuality } from "./TodayHero";
+import { dayQuality } from "@/lib/calendar/day-quality";
 
 /** Presentational day-detail card; usable from server or client trees. */
 export function DayDetailCard({ detail }: { detail: DayDetail }) {

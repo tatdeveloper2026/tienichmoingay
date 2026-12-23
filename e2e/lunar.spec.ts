@@ -161,6 +161,14 @@ test.describe("'Hôm nay' theo đồng hồ máy khách (trang ISR có thể cũ
     expect(log.site).toEqual([]);
   });
 
+  test("/lich-am/ngay-mai: hôm nay 25/12/2026 → ngày mai 26/12/2026 = 18/11 âm", async ({ page }) => {
+    const log = watchErrors(page);
+    await open(page, "/lich-am/ngay-mai");
+    await expect(page.getByText(/Ngày mai: Thứ bảy, 26\/12\/2026 dương lịch là ngày 18 tháng 11 năm Bính Ngọ/)).toBeVisible();
+    await expect(page.getByText("Thứ bảy, 26/12/2026").first()).toBeVisible();
+    expect(log.site).toEqual([]);
+  });
+
   test("/lich-am: ô hôm nay + chi tiết = 25/12/2026, 17/11 âm", async ({ page }) => {
     const log = watchErrors(page);
     await open(page, "/lich-am");
@@ -254,4 +262,19 @@ test("Liên hệ: thiếu thông tin → báo lỗi, không mở mailto", async 
   await expect(page.locator('[aria-invalid="true"]').first()).toBeVisible();
   await page.waitForTimeout(500);
   expect(opened).toBe(false);
+});
+
+test("Trang 1 ngày: 06/02/2027 = mùng 1 Tết Đinh Mùi; ngày sai → 404; năm xa → noindex", async ({ page, request }) => {
+  const log = watchErrors(page);
+  await open(page, "/lich-am/2027/thang-2/ngay-6");
+  await expect(page.locator("h1")).toHaveText("Lịch Âm Ngày 06/02/2027");
+  await expect(page.getByText(/mùng 1 tháng Giêng năm Đinh Mùi/).first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: /hợp việc gì/ })).toBeVisible();
+  await expect(page.getByText(/Tuổi xung với ngày/)).toBeVisible();
+  expect(log.site).toEqual([]);
+
+  expect((await request.get("/lich-am/2027/thang-2/ngay-30")).status()).toBe(404);
+  expect((await request.get("/lich-am/2027/thang-2/ngay-06")).status()).toBe(404);
+  const far = await (await request.get("/lich-am/2095/thang-1/ngay-1")).text();
+  expect(far).toMatch(/<meta name="robots" content="noindex, nofollow"/);
 });

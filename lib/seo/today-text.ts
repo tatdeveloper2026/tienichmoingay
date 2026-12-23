@@ -4,6 +4,8 @@ import { diffDays, lunarYearInfo } from "@/lib/calendar/lunar";
 import { formatLunar, formatLunarLong, formatSolar } from "@/lib/calendar/format";
 import { holidayService } from "@/lib/services/holiday-service";
 import { lichAmTodayView, tetView } from "@/lib/calendar/today-views";
+import { addDays } from "@/lib/calendar/lunar";
+import { dayAnswer } from "@/lib/calendar/day-page";
 
 /**
  * "Today"-dependent sentences shown on ISR pages. Pure functions of the
@@ -20,6 +22,8 @@ export const TODAY_TEXT = {
     const name = day === 1 ? "mùng 1" : day === 15 ? "Rằm (15)" : `ngày ${day}`;
     return `Hôm nay ${formatSolar(t)} là ${name} tháng ${month}${leap ? " nhuận" : ""} âm lịch, năm ${d.yearCanChi.label}. Giờ tốt, ngày tốt và lễ sắp tới ở ngay bên dưới.`;
   },
+
+  tomorrowSubtitle: (t: SolarDate) => `Ngày mai: ${dayAnswer(dayDetail(addDays(t, 1)))}`,
 
   homeFaqToday: (t: SolarDate) => {
     const d = dayDetail(t);

@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
-import { BASE_HOST, PROD_HOST, sitemapPaths } from "./helpers";
+import { BASE_HOST, PROD_HOST, sampleDayPages, sitemapPaths } from "./helpers";
 
 // Kiểm bằng HTTP (không cần trình duyệt) → chỉ chạy ở 1 project.
 test.skip(({ browserName }) => browserName !== "chromium", "kiểm HTTP, chỉ cần chạy 1 project");
 
 test("mọi link nội bộ trên các trang sitemap trả 200, không trỏ localhost/workers.dev", async ({ request }) => {
   test.setTimeout(240_000);
-  const pages = await sitemapPaths(request);
+  const pages = sampleDayPages(await sitemapPaths(request));
   const internal = new Map<string, string>(); // path → trang tìm thấy đầu tiên
   const badHosts: string[] = [];
 

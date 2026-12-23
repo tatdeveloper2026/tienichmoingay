@@ -60,6 +60,11 @@ export default function HomePage() {
         subtitle={<TodayText kind="homeSubtitle" serverToday={today} />}
       />
       <TodayHero detail={detail} variant="home" />
+      <p className="mt-4 text-sm">
+        <Link href="/lich-am/ngay-mai" className="font-semibold text-primary">
+          Lịch âm ngày mai: ngày bao nhiêu âm, tốt hay xấu →
+        </Link>
+      </p>
 
       <UpcomingStrip serverToday={today} />
 

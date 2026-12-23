@@ -60,6 +60,14 @@ export const ROUTES: Record<string, RouteSeo> = {
     lastModified: CONTENT_UPDATED,
     inSitemap: true, priority: 0.9, changeFrequency: "weekly",
   },
+  lichAmNgayMai: {
+    path: "/lich-am/ngay-mai",
+    title: "Lịch Âm Ngày Mai — Ngày Mai Là Ngày Bao Nhiêu Âm Lịch?",
+    description:
+      "Ngày mai là ngày bao nhiêu âm lịch, thứ mấy, tốt hay xấu: Can Chi, giờ hoàng đạo, việc nên làm, tuổi xung, theo giờ Việt Nam.",
+    lastModified: "2026-12-23",
+    inSitemap: true, priority: 0.8, changeFrequency: "daily",
+  },
   ngayTot: {
     path: "/ngay-tot",
     title: "Xem Ngày Tốt — Cưới Hỏi, Khai Trương, Động Thổ",

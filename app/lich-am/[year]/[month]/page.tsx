@@ -18,6 +18,7 @@ import {
   parseMonthParam,
 } from "@/lib/calendar/month-view";
 import { calendarService } from "@/lib/services/calendar-service";
+import { dayPath, isIndexableDay } from "@/lib/calendar/day-page";
 import { faqJsonLd, webPageJsonLd } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/site";
 import { yearParamSchema } from "@/lib/validation/schemas";
@@ -238,6 +239,27 @@ export default async function LichAmMonthPage({
           </ul>
         </section>
       ) : null}
+
+      <section aria-labelledby="month-days" className="mt-12">
+        <SectionHeading id="month-days">Xem từng ngày tháng {month}/{year}</SectionHeading>
+        <p className="mt-2 max-w-3xl leading-7 text-muted">
+          Mỗi ngày có trang riêng: ngày âm, tốt hay xấu, việc nên làm, tuổi xung, giờ hoàng đạo.
+        </p>
+        <ul className="mt-5 grid grid-cols-4 gap-2 sm:grid-cols-7">
+          {view.days.map((d) => (
+            <li key={d.solar.day}>
+              <Link
+                href={dayPath(d.solar)}
+                rel={isIndexableDay(d.solar, today) ? undefined : "nofollow"}
+                className="flex min-h-11 flex-col items-center justify-center rounded-xl border border-line bg-paper px-1 py-1.5 text-center hover:border-gold"
+              >
+                <span className="text-sm font-bold">{d.solar.day}/{month}</span>
+                <span className="text-xs text-muted">{lunarShort(d)}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <MonthLinks year={year} current={month} />
 

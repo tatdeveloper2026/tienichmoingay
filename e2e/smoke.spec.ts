@@ -5,6 +5,7 @@ import {
   PROD_HOST,
   PROD_ORIGIN,
   reportNoise,
+  sampleDayPages,
   settle,
   sitemapPaths,
   watchErrors,
@@ -16,7 +17,7 @@ const CHUNKS = 6;
 for (let chunk = 0; chunk < CHUNKS; chunk += 1) {
   test(`sitemap pages — nhóm ${chunk + 1}/${CHUNKS}`, async ({ page, request }, testInfo) => {
     test.setTimeout(180_000);
-    const paths = (await sitemapPaths(request)).filter((_, i) => i % CHUNKS === chunk);
+    const paths = sampleDayPages(await sitemapPaths(request)).filter((_, i) => i % CHUNKS === chunk);
     const isPhone = testInfo.project.name === "iphone";
 
     for (const path of paths) {

@@ -22,6 +22,15 @@ export async function sitemapPaths(request: APIRequestContext): Promise<string[]
   });
 }
 
+/** Trang từng ngày (/lich-am/<năm>/thang-<m>/ngay-<d>) — sitemap có ~200 trang cùng khuôn. */
+export const isDayPath = (path: string) => /^\/lich-am\/\d{4}\/thang-\d+\/ngay-\d+$/.test(path);
+
+/** Giữ mọi trang khác + 1/30 trang ngày (đủ kiểm khuôn, nhẹ cho Worker). */
+export function sampleDayPages(paths: string[]): string[] {
+  let dayIndex = 0;
+  return paths.filter((p) => !isDayPath(p) || dayIndex++ % 30 === 0);
+}
+
 /** Lỗi bên thứ ba không phải lỗi của site (beacon Cloudflare, quảng cáo). */
 const NOISE = [
   /cloudflareinsights\.com/i,

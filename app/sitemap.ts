@@ -9,6 +9,7 @@ import { todayInVietnam } from "@/lib/calendar/lunar";
 import { monthPath } from "@/lib/calendar/month-view";
 import { PUBLISHED_TOOL_PAGES, toolPath } from "@/lib/ki-tu/pages";
 import { NGAY_TOT_PAGES, ngayTotPagePath } from "@/lib/calendar/ngay-tot-pages";
+import { dayPath, indexableDays } from "@/lib/calendar/day-page";
 
 /**
  * Sitemap generated from the central route inventory. lastModified is
@@ -20,6 +21,7 @@ import { NGAY_TOT_PAGES, ngayTotPagePath } from "@/lib/calendar/ngay-tot-pages";
 export const revalidate = 86400;
 
 const MONTH_PAGE_LAST_MODIFIED = "2026-12-21";
+const DAY_PAGE_LAST_MODIFIED = "2026-12-23";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = Object.values(ROUTES)
@@ -71,5 +73,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...yearRoutes, ...monthRoutes, ...ngayTotRoutes, ...kiTuRoutes];
+  // Trang từng ngày: cửa sổ index quanh hôm nay (DAY_INDEX_WINDOW).
+  const dayRoutes = indexableDays(todayInVietnam()).map((solar) => ({
+    url: absoluteUrl(dayPath(solar)),
+    lastModified: DAY_PAGE_LAST_MODIFIED,
+    changeFrequency: "yearly" as const,
+    priority: 0.5,
+  }));
+
+  return [...staticRoutes, ...yearRoutes, ...monthRoutes, ...ngayTotRoutes, ...kiTuRoutes, ...dayRoutes];
 }
