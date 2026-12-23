@@ -175,12 +175,13 @@ Agent mới: `.claude/agents/` (pm, seo, content, dev, tester, product) + `CLAUD
 Vì sao: Google Suggest 23/12 có nhiều truy vấn theo ngày cụ thể ("ngày 25/12/2026 là ngày bao nhiêu âm lịch / có tốt không / là thứ mấy", "lịch âm ngày 23 12 2026", "ngày 1 tháng 1 năm 2027 âm lịch", "lịch âm ngày mai", "ngày mai là ngày bao nhiêu âm lịch"); site chưa có trang ngày.
 
 - `/lich-am/<năm>/thang-<m>/ngay-<d>` (`app/lich-am/[year]/[month]/[day]/page.tsx`, logic `lib/calendar/day-page.ts`): câu trả lời ngay subtitle (thứ, ngày âm, Can Chi, tốt/bình thường/xấu), thẻ kết quả, hợp 5 việc (cùng luật `/ngay-tot`), nên làm/nên tránh theo 12 trực, tuổi xung (lục xung), chi tiết ngày, FAQ 4 câu theo Suggest, link ngày trước/sau.
-  - Index **30 ngày trước → 180 ngày sau** hôm nay (`DAY_INDEX_WINDOW`, ~211 URL trong sitemap). Ngoài cửa sổ: `noindex,nofollow`, link kề `rel=nofollow`. `ngay-06` / ngày không tồn tại → 404. ISR 1 ngày, không dựng sẵn.
+  - Index **30 ngày trước → 180 ngày sau** hôm nay (`DAY_INDEX_WINDOW`, ~211 URL trong sitemap). Ngoài cửa sổ: `noindex,nofollow`, link kề `rel=nofollow`. `ngay-06` / ngày không tồn tại → 404. ISR **7 ngày** (KV free 1.000 ghi/ngày chung cả tài khoản), không dựng sẵn.
 - `/lich-am/ngay-mai` (`TomorrowView`, client tự tính theo giờ VN như trang chủ).
 - Link vào: trang tháng có lưới "Xem từng ngày", ô chi tiết của lịch tháng có link sang trang ngày, trang chủ có link "Lịch âm ngày mai".
 - `dayQuality` chuyển từ `TodayHero.tsx` ("use client") sang `lib/calendar/day-quality.ts` — gọi hàm export từ file client trong server component làm trang 500.
 - e2e: smoke/links chỉ lấy mẫu 1/30 trang ngày (`sampleDayPages`), thêm test trang ngày + ngày mai.
 - Đo (dev, iPhone 13): câu trả lời y=286, ô tốt/xấu y=583 (màn hình 1), 0 tràn, 0 lỗi JS. 30 trang ngày mới mở song song: 30/30 200. Ngay sau deploy có vài lượt 500 lần đầu rồi hết.
+- ⚠️ 23/12 tối: deploy prod bị chặn — tài khoản chạm trần **KV free 1.000 ghi/ngày** (mã 10048; dev deploy + e2e nhiều lần trong ngày). Reset 07:00 VN. Prod vẫn chạy bình thường (ghi KV lỗi chỉ làm trang dựng lại). Bài học: hạn chế deploy dev/e2e dev nhiều lần/ngày.
 - **Đánh giá lại ~06/01**: GSC tab Trang lọc `/lich-am/20` — số trang ngày được index, truy vấn "ngày …/… âm lịch". Index ít/không có hiển thị sau 3 tuần → thu cửa sổ lại (vd 60 ngày) thay vì mở rộng.
 
 ## 4. Việc còn dở

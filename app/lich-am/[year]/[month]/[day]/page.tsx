@@ -25,9 +25,12 @@ import { faqJsonLd, webPageJsonLd } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/site";
 import { yearParamSchema } from "@/lib/validation/schemas";
 
-// Dữ liệu 1 ngày không đổi; chỉ cửa sổ index (theo hôm nay) đổi mỗi ngày.
+// Dữ liệu 1 ngày không đổi; chỉ cửa sổ index (theo hôm nay) dịch dần.
+// Làm mới 1 lần/tuần: ~211 trang × ghi KV mỗi lần làm mới, mà KV free chỉ
+// 1.000 lần ghi/ngày cho CẢ tài khoản (dev + prod; 23/12 đã chạm trần).
+// Đổi lại: ngày vừa vào/ra cửa sổ có thể giữ robots cũ tới 7 ngày.
 export const dynamicParams = true;
-export const revalidate = 86400;
+export const revalidate = 604800;
 
 export function generateStaticParams(): Array<{ year: string; month: string; day: string }> {
   return [];
