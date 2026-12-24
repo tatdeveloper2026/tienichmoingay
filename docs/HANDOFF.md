@@ -184,6 +184,14 @@ Vì sao: Google Suggest 23/12 có nhiều truy vấn theo ngày cụ thể ("ng�
 - ⚠️ 23/12 tối: deploy prod bị chặn — tài khoản chạm trần **KV free 1.000 ghi/ngày** (mã 10048; dev deploy + e2e nhiều lần trong ngày). Reset 07:00 VN. Prod vẫn chạy bình thường (ghi KV lỗi chỉ làm trang dựng lại). Bài học: hạn chế deploy dev/e2e dev nhiều lần/ngày.
 - **Đánh giá lại ~06/01**: GSC tab Trang lọc `/lich-am/20` — số trang ngày được index, truy vấn "ngày …/… âm lịch". Index ít/không có hiển thị sau 3 tuần → thu cửa sổ lại (vd 60 ngày) thay vì mở rộng.
 
+## 3j. 24/12: lên prod trang ngày + chuyển cache KV → R2
+
+- Deploy 0f2f5fbe (cache KV): `/ki-tu-dac-biet`, `/lich-van-nien` (2 entry lớn nhất ~780 KB) **treo** gần như mọi lượt trên prod (HTML trả 1 phần rồi đứng), dev không bị → rollback 2 lần về 72cadef7.
+- Sửa: ISR cache **R2** (`tienichmoingay-cache`, dev `tienichmoingay-dev-cache`; `open-next.config.ts` r2IncrementalCache; deploy = `opennextjs-cloudflare build && opennextjs-cloudflare deploy` để nạp 97 trang dựng sẵn vào R2). R2 free 1 triệu ghi/tháng (KV chỉ 1.000/ngày chung tài khoản). Sau deploy prod 3c62f1a7: 35/35 lượt 200, hết treo. KV `10de583d…`/`3b32d6b8…` không còn dùng (để đó, xoá sau).
+- Prod e2e: 129 đạt, 1 lỗi + 5 flaky — đều 503 mã 1102 (Worker free vượt CPU khi e2e dựng nhiều trang mới cùng lúc). Lỗi này có từ trước (vài lượt/giờ, vọt lên khi tải). Khách thật ít nên chưa đáng kể; traffic lên → Workers Paid $5.
+- Links e2e chỉ kiểm 1/30 link trang ngày.
+- WAF chặn bot dò file (1.731 lượt 404/ngày từ 1 bot ở Bỉ): chờ user tạo token `Zone WAF Edit` → `.dev.vars` `CF_WAF_TOKEN`.
+
 ## 4. Việc còn dở
 
 ### User làm
