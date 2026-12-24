@@ -192,6 +192,14 @@ Vì sao: Google Suggest 23/12 có nhiều truy vấn theo ngày cụ thể ("ng�
 - Links e2e chỉ kiểm 1/30 link trang ngày.
 - WAF chặn bot dò file (1.731 lượt 404/ngày từ 1 bot ở Bỉ): chờ user tạo token `Zone WAF Edit` → `.dev.vars` `CF_WAF_TOKEN`.
 
+## 3k. 24/12 chiều: nguyên nhân treo + cache biên + WAF
+
+- **Nguyên nhân treo (log):** lượt dựng trang bị Worker free cắt CPU (503/1102) khi tải cao → Next gộp request cùng trang nên các lượt sau chờ promise của lượt đã chết (wall 55 s, CPU 4 ms, "waitUntil tasks cancelled"), kẹt tới khi isolate khởi động lại (deploy/rollback thì hết). R2/KV không phải gốc.
+- **Tải thật 23–24/12:** ~22k lượt là e2e/curl của Claude (Chrome 161 Playwright, iPhone iOS 15, HeadlessChrome) → hạn chế chạy e2e toàn bộ trên prod; bot dò file Bỉ ~2,4k; SERanking 130; ElevenLabs 28.
+- **Cache biên** (`cf-worker.ts`, Cache API, free): GET trang tĩnh/ISR (có `x-nextjs-cache`), 200, không cookie → giữ 10 phút ở colo; bỏ qua RSC/prefetch/`_rsc`/`/_next`/revalidate nội bộ. Header `x-edge-cache: HIT|MISS`. Không chạy trên workers.dev (dev luôn qua Next).
+- **WAF** (token `CF_WAF_TOKEN` trong `.dev.vars`, chỉ Zone WAF): "Chặn dò file bí mật" (.env/.git/wp-/.php/.pem/.yml/.zip/.bak/.swp…) + "Chặn bot SEO/AI vô ích" (Ahrefs, Semrush, SERanking, MJ12, DotBot, PetalBot, Bytespider, ElevenLabs, DataForSeo, BLEX…). Không chặn Googlebot/Bing/Cốc Cốc/Facebook/GPTBot/ClaudeBot.
+- Prod 842eeef6: e2e lunar + kitu 115/115 đạt. Nếu còn treo khi có traffic thật → Workers Paid $5.
+
 ## 4. Việc còn dở
 
 ### User làm
