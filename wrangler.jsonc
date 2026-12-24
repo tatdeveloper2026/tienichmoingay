@@ -10,8 +10,8 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public", "no_handle_cross_request_promise_resolution"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS", "html_handling": "none" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "tienichmoingay" }],
-  // Cache ISR (trang "hôm nay" revalidate 30 phút) — KV free 1.000 lượt ghi/ngày
-  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "10de583d5f7649f19d207101ef524e6e" }],
+  // Cache ISR: R2 (24/12, trước là KV 10de583d… — KV free chỉ 1.000 ghi/ngày chung tài khoản)
+  "r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "tienichmoingay-cache" }],
   "vars": { "APP_ENV": "production" },
   "observability": { "enabled": true },
   "routes": [
@@ -23,7 +23,7 @@
     "dev": {
       "name": "tienichmoingay-dev",
       "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "tienichmoingay-dev" }],
-      "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "3b32d6b8e43349e183b630315be138bb" }],
+      "r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "tienichmoingay-dev-cache" }],
       "vars": { "APP_ENV": "dev" },
       "routes": []
     }
