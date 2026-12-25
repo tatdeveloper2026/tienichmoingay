@@ -200,6 +200,13 @@ Vì sao: Google Suggest 23/12 có nhiều truy vấn theo ngày cụ thể ("ng�
 - **WAF** (token `CF_WAF_TOKEN` trong `.dev.vars`, chỉ Zone WAF): "Chặn dò file bí mật" (.env/.git/wp-/.php/.pem/.yml/.zip/.bak/.swp…) + "Chặn bot SEO/AI vô ích" (Ahrefs, Semrush, SERanking, MJ12, DotBot, PetalBot, Bytespider, ElevenLabs, DataForSeo, BLEX…). Không chặn Googlebot/Bing/Cốc Cốc/Facebook/GPTBot/ClaudeBot.
 - Prod 842eeef6: e2e lunar + kitu 115/115 đạt. Nếu còn treo khi có traffic thật → Workers Paid $5.
 
+## 3l. 25/12: dựng sẵn trang ngày
+
+- **504 trong analytics KHÔNG phải lỗi:** `requestSource = edgeWorkerCacheAPI` (Cache API `match` trượt được ghi 504, `put` = 204). Lọc lỗi thật: `requestSource: "eyeball"`, status ≥ 500.
+- Lỗi thật 24h tới 25/12: 60 × 503 (1102), toàn **GPTBot** quét trang ngày chưa dựng.
+- Sửa: `generateStaticParams` trang ngày = cửa sổ index + 21 ngày (~232 trang) dựng lúc build → R2 (deploy nạp 329 mục). Trang ngoài cửa sổ vẫn dựng theo yêu cầu. **Nên deploy lại ~2 tuần/lần** để cửa sổ dựng sẵn trượt theo ngày.
+- Prod bcd4690c: trang ngày chưa ai mở trả `x-nextjs-cache: HIT`, 30 song song 30/30 = 200.
+
 ## 4. Việc còn dở
 
 ### User làm

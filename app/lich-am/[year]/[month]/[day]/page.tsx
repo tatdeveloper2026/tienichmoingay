@@ -14,26 +14,32 @@ import {
   dayFaqs,
   dayPath,
   dayTitle,
+  indexableDays,
   isIndexableDay,
   isValidDay,
   parseDayParam,
 } from "@/lib/calendar/day-page";
 import { monthPath, parseMonthParam } from "@/lib/calendar/month-view";
 import type { SolarDate } from "@/lib/calendar/types";
+import { addDays, todayInVietnam } from "@/lib/calendar/lunar";
 import { calendarService } from "@/lib/services/calendar-service";
 import { faqJsonLd, webPageJsonLd } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/site";
 import { yearParamSchema } from "@/lib/validation/schemas";
 
 // Dữ liệu 1 ngày không đổi; chỉ cửa sổ index (theo hôm nay) dịch dần.
-// Làm mới 1 lần/tuần: ~211 trang × ghi KV mỗi lần làm mới, mà KV free chỉ
-// 1.000 lần ghi/ngày cho CẢ tài khoản (dev + prod; 23/12 đã chạm trần).
-// Đổi lại: ngày vừa vào/ra cửa sổ có thể giữ robots cũ tới 7 ngày.
+// Làm mới 1 lần/tuần. Đổi lại: ngày vừa vào/ra cửa sổ có thể giữ robots cũ tới 7 ngày.
+// 25/12: dựng sẵn lúc build cả cửa sổ index (+21 ngày dư) — bot (GPTBot…) quét trang
+// chưa dựng → Worker free bị cắt CPU (503/1102), lượt bị cắt còn làm treo trang khác.
 export const dynamicParams = true;
 export const revalidate = 604800;
 
 export function generateStaticParams(): Array<{ year: string; month: string; day: string }> {
-  return [];
+  const today = todayInVietnam();
+  const days = indexableDays(today);
+  const last = days[days.length - 1] ?? today;
+  for (let i = 1; i <= 21; i++) days.push(addDays(last, i));
+  return days.map((d) => ({ year: String(d.year), month: `thang-${d.month}`, day: `ngay-${d.day}` }));
 }
 
 type Params = Promise<{ year: string; month: string; day: string }>;
