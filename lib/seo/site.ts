@@ -93,6 +93,22 @@ export const ROUTES: Record<string, RouteSeo> = {
     lastModified: CONTENT_UPDATED,
     inSitemap: true, priority: 0.7, changeFrequency: "weekly",
   },
+  lichNghiTet2027: {
+    path: "/lich-nghi-tet-2027",
+    title: "Lịch Nghỉ Tết 2027 Chính Thức: Nghỉ 7 Ngày, Từ 28 Tháng Chạp",
+    description:
+      "Lịch nghỉ Tết 2027: 7 ngày, thứ Năm 04/02 đến hết 10/02/2027 (28 Chạp – mùng 5 Tết). Ngày âm, nghỉ bù, công ty tư, học sinh.",
+    lastModified: "2026-12-25",
+    inSitemap: true, priority: 0.8, changeFrequency: "weekly",
+  },
+  nam2027: {
+    path: "/nam-2027-la-nam-con-gi",
+    title: "Năm 2027 Là Năm Con Gì? Đinh Mùi Mệnh Gì, Hợp Tuổi Nào",
+    description:
+      "Năm 2027 là năm Đinh Mùi (con Dê), mệnh Thiên Hà Thủy, từ 06/02/2027 đến 25/01/2028. Hợp tuổi, màu hợp mệnh, tam tai, các năm tuổi Mùi.",
+    lastModified: "2026-12-25",
+    inSitemap: true, priority: 0.7, changeFrequency: "monthly",
+  },
   tienIch: {
     path: "/tien-ich",
     title: "Tiện Ích Lịch — Công Cụ Tra Cứu Lịch Âm Miễn Phí",

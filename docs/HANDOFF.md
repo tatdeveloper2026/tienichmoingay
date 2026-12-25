@@ -207,6 +207,13 @@ Vì sao: Google Suggest 23/12 có nhiều truy vấn theo ngày cụ thể ("ng�
 - Sửa: `generateStaticParams` trang ngày = cửa sổ index + 21 ngày (~232 trang) dựng lúc build → R2 (deploy nạp 329 mục). Trang ngoài cửa sổ vẫn dựng theo yêu cầu. **Nên deploy lại ~2 tuần/lần** để cửa sổ dựng sẵn trượt theo ngày.
 - Prod bcd4690c: trang ngày chưa ai mở trả `x-nextjs-cache: HIT`, 30 song song 30/30 = 200.
 
+## 3m. 25/12: 2 trang Tết 2027 theo Google Suggest
+
+- `/lich-nghi-tet-2027`: công chức nghỉ 7 ngày 04/02 → 10/02/2027 (28 Chạp → mùng 5), đi làm lại 11/02. Nguồn: TB 11483/TB-BNV 09/10/2026 theo Tạp chí Công Thương, Lao Động, Dân trí (link cuối trang; CHƯA đọc văn bản gốc). Doanh nghiệp: Điều 112/98 BLLĐ 2019. Học sinh: theo từng tỉnh (không đưa số).
+- `/nam-2027-la-nam-con-gi`: Đinh Mùi, Dê, Thiên Hà Thủy, 06/02/2027 → 25/01/2028; hợp/kỵ tuổi, màu, tam tai (dân gian), bảng tuổi Mùi 1943–2027.
+- Dữ liệu tính bằng bộ lịch (`lib/calendar/tet-2027.ts`, test `tests/tet-2027.test.ts`). Link từ khối "Ngày tốt theo dịp". Tĩnh hoàn toàn. Sitemap 305, IndexNow 305 → 200.
+- Suggest còn: "lịch nghỉ tết 2027 học sinh/tphcm/hà nội" (chờ Sở GD công bố), "ngày tốt tháng 1 2027", "cúng ông công ông táo 2027 ngày nào đẹp", "giao thừa 2027 cúng màu gì".
+
 ## 4. Việc còn dở
 
 ### User làm
