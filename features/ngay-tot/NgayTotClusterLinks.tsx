@@ -5,6 +5,7 @@ import { NGAY_TOT_PAGES, ngayTotPagePath } from "@/lib/calendar/ngay-tot-pages";
 const EXTRA_LINKS = [
   { href: "/lich-nghi-tet-2027", label: "Lịch nghỉ Tết 2027" },
   { href: "/nam-2027-la-nam-con-gi", label: "Năm 2027 là năm con gì?" },
+  { href: "/cung-ong-cong-ong-tao-2027", label: "Cúng ông Công ông Táo 2027" },
 ];
 
 /** Link nội bộ cụm "ngày tốt theo dịp" (Tết 2027, cưới hỏi, khai trương…). */

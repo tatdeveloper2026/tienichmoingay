@@ -1,5 +1,5 @@
 import { napAmOf, yearCanChi } from "./canchi";
-import { dayPath, lunarPhrase } from "./day-page";
+import { dayPath, dayVerdict as dayVerdictOf, lunarPhrase } from "./day-page";
 import { dayDetail } from "./detail";
 import { formatSolar, WEEKDAYS } from "./format";
 import { addDays, diffDays, lunarToSolar, solarToLunar, weekdayOf } from "./lunar";
@@ -139,3 +139,48 @@ export function muiBirthYears(): Array<{ year: number; canChi: string; napAm: st
   return out;
 }
 
+
+// ---------- Cúng ông Công ông Táo 2027 (23 tháng Chạp năm Bính Ngọ) ----------
+
+export interface OngTaoDay {
+  solar: SolarDate;
+  solarText: string;
+  weekday: string;
+  lunarDay: number;
+  verdict: string;
+  reason: string;
+  /** Giờ hoàng đạo ban ngày (05:00–19:00), dễ cúng nhất. */
+  dayHours: string[];
+  allHours: string[];
+  href: string;
+  main: boolean;
+}
+
+/** Các ngày 20 → 23 tháng Chạp năm Bính Ngọ (nhiều nhà cúng sớm vài ngày). */
+export function ongTaoDays(): OngTaoDay[] {
+  const main = lunarToSolar({ day: 23, month: 12, year: 2026, leap: false });
+  if (!main) return [];
+  return [-3, -2, -1, 0].map((offset) => {
+    const solar = addDays(main, offset);
+    const d = dayDetail(solar);
+    const v = dayVerdictOf(d);
+    const fmt = (h: { chi: string; range: string }) => `${h.chi} (${h.range})`;
+    return {
+      solar,
+      solarText: formatSolar(solar),
+      weekday: weekdayName(solar),
+      lunarDay: d.lunar.day,
+      verdict: v.label,
+      reason: v.reason,
+      dayHours: d.hoangDaoHours
+        .filter((h) => {
+          const start = Number(h.range.slice(0, 2));
+          return start >= 5 && start < 19;
+        })
+        .map(fmt),
+      allHours: d.hoangDaoHours.map(fmt),
+      href: dayPath(solar),
+      main: offset === 0,
+    };
+  });
+}

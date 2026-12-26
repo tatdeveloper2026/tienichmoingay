@@ -101,6 +101,14 @@ export const ROUTES: Record<string, RouteSeo> = {
     lastModified: "2026-12-25",
     inSitemap: true, priority: 0.8, changeFrequency: "weekly",
   },
+  ongTao2027: {
+    path: "/cung-ong-cong-ong-tao-2027",
+    title: "Cúng Ông Công Ông Táo 2027 Ngày Nào, Giờ Nào Đẹp?",
+    description:
+      "Cúng ông Công ông Táo 2027: 23 tháng Chạp là thứ Bảy 30/01/2027. Giờ hoàng đạo các ngày 20–23 Chạp, mâm cúng, thả cá chép.",
+    lastModified: "2026-12-26",
+    inSitemap: true, priority: 0.7, changeFrequency: "monthly",
+  },
   nam2027: {
     path: "/nam-2027-la-nam-con-gi",
     title: "Năm 2027 Là Năm Con Gì? Đinh Mùi Mệnh Gì, Hợp Tuổi Nào",

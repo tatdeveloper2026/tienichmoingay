@@ -107,3 +107,48 @@ export const NAM_2027_SEO: SeoBlock[] = [
     ],
   },
 ];
+
+export const ONG_TAO_2027_FAQ: FaqItem[] = [
+  {
+    question: "Cúng ông Công ông Táo 2027 vào ngày nào?",
+    answer:
+      "Ngày 23 tháng Chạp năm Bính Ngọ, tức thứ Bảy 30/01/2027 dương lịch. Nhiều gia đình bận việc cúng sớm hơn, từ 20 đến 23 tháng Chạp (27–30/01/2027).",
+  },
+  {
+    question: "Nên cúng ông Táo trước mấy giờ?",
+    answer:
+      "Theo quan niệm dân gian, nên cúng trong buổi sáng hoặc trước giữa trưa ngày 23 tháng Chạp, vì tin rằng ông Táo lên trời vào giờ Ngọ (11:00–13:00). Nếu muốn chọn giờ, hãy xem giờ hoàng đạo của ngày bạn cúng trong bảng trên trang.",
+  },
+  {
+    question: "Ngày 23 tháng Chạp năm 2027 là ngày tốt hay xấu?",
+    answer:
+      "Theo cách tính 12 thần trực nhật, 23 tháng Chạp năm Bính Ngọ (30/01/2027) là ngày hắc đạo. Tuy vậy, lễ ông Công ông Táo theo phong tục gắn với đúng ngày 23 tháng Chạp, nên đa số gia đình vẫn cúng ngày này và chọn giờ hoàng đạo trong ngày.",
+  },
+  {
+    question: "Mâm cúng ông Công ông Táo gồm những gì?",
+    answer:
+      "Thường có bộ mũ áo ông Công ông Táo (hai mũ đàn ông, một mũ đàn bà, kèm áo và hia), cá chép (cá sống thả sau lễ hoặc cá giấy), hương, hoa, trầu cau, nước, rượu và mâm cỗ mặn hoặc chay tùy vùng miền.",
+  },
+  {
+    question: "Thả cá chép ở đâu cho đúng?",
+    answer:
+      "Thả ở ao, hồ hoặc sông nước sạch, thả nhẹ cá xuống nước. Không ném cả túi nilon, không thả từ trên cao và không thả xuống nơi nước bẩn để cá sống được và không gây ô nhiễm.",
+  },
+];
+
+export const ONG_TAO_2027_SEO: SeoBlock[] = [
+  {
+    heading: "Ông Công ông Táo là ai?",
+    paragraphs: [
+      "Theo tín ngưỡng dân gian Việt Nam, Táo Quân gồm hai ông một bà, là các vị thần cai quản bếp núc và việc trong nhà. Hằng năm vào ngày 23 tháng Chạp, Táo Quân cưỡi cá chép lên trời báo cáo với Ngọc Hoàng mọi chuyện của gia đình trong năm qua, rồi trở về vào đêm giao thừa.",
+      "Vì thế lễ tiễn ông Táo thường gắn với việc dọn dẹp bếp, nhà cửa sạch sẽ, mở đầu chuỗi ngày chuẩn bị đón Tết.",
+    ],
+  },
+  {
+    heading: "Lịch chuẩn bị Tết sau ngày ông Táo",
+    paragraphs: [
+      "Sau 23 tháng Chạp (30/01/2027) là những ngày dọn nhà, tảo mộ, gói bánh. Năm nay tháng Chạp chỉ có 29 ngày nên giao thừa là đêm 29 tháng Chạp (thứ Sáu 05/02/2027) và mùng 1 Tết là thứ Bảy 06/02/2027.",
+      "Công chức, viên chức bắt đầu nghỉ Tết từ thứ Năm 04/02/2027 (28 tháng Chạp).",
+    ],
+  },
+];

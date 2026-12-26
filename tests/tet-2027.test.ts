@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   muiBirthYears,
+  ongTaoDays,
   otherHolidays2027,
   tamTaiGroupsOf,
   tet2027HolidayRows,
@@ -44,5 +45,14 @@ describe("năm 2027 là năm con gì", () => {
     expect(y.find((x) => x.year === 1991)).toMatchObject({ canChi: "Tân Mùi", napAm: "Lộ Bàng Thổ", tuoiMu: 37 });
     expect(y.find((x) => x.year === 1979)).toMatchObject({ canChi: "Kỷ Mùi", napAm: "Thiên Thượng Hỏa" });
     expect(y.at(-1)).toMatchObject({ year: 2027, canChi: "Đinh Mùi" });
+  });
+});
+
+describe("cúng ông Công ông Táo 2027", () => {
+  it("23 tháng Chạp = thứ Bảy 30/01/2027, bảng 20 → 23 Chạp", () => {
+    const days = ongTaoDays();
+    expect(days.map((d) => d.lunarDay)).toEqual([20, 21, 22, 23]);
+    expect(days[3]).toMatchObject({ solarText: "30/01/2027", weekday: "Thứ bảy", main: true });
+    for (const d of days) expect(d.allHours).toHaveLength(6);
   });
 });
