@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 import {
   IS_DEV_WORKER,
   IS_PROD,

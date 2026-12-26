@@ -219,6 +219,7 @@ Vì sao: Google Suggest 23/12 có nhiều truy vấn theo ngày cụ thể ("ng�
 
 - 25/12 22h → 26/12 09h VN: **~3.100 lượt 503** (eyeball). Thủ phạm: IP Meta `2a03:2880::/32` (ASN 32934), UA giả Chrome Mac/Windows, hàng chục IP, quét cả trang ngày ngoài cửa sổ (2000, 2056…) → dựng theo yêu cầu → Worker free bị cắt CPU, kéo theo trang đã cache cũng 503.
 - WAF luật 3 "Chặn crawler Meta giả trình duyệt": `ip.src.asnum eq 32934` trừ UA `facebookexternalhit` / `facebookcatalog` / `meta-externalfetcher` (xem trước link khi chia sẻ vẫn chạy, đã thử → 200). Sau khi bật (~09:55 VN): 503 → 0, Meta nhận 403.
+- e2e giờ import `test` từ `e2e/test.ts` (chặn beacon Cloudflare Web Analytics) → RUM chỉ còn khách thật. Trước 26/12, các ngày 20–24/12 có 400–1.000 lượt là e2e; khách thật ~3–6 lượt/ngày, Google 9 lượt/7 ngày.
 - Còn mở: trang ngày ngoài cửa sổ vẫn dựng theo yêu cầu (người dùng tra ngày sinh cần) → nếu bot khác lặp lại, cân nhắc rate limit rule (free 1 luật) cho `/lich-am/*/thang-*/ngay-*`.
 
 ## 4. Việc còn dở

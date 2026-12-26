@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./test";
 import { PUBLISHED_TOOL_PAGES, toolPath } from "@/lib/ki-tu/pages";
 import { settle, sitemapPaths, watchErrors } from "./helpers";
 

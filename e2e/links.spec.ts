@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 import { BASE_HOST, PROD_HOST, isDayPath, sampleDayPages, sitemapPaths } from "./helpers";
 
 // Kiểm bằng HTTP (không cần trình duyệt) → chỉ chạy ở 1 project.
