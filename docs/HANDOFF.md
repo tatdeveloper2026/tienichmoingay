@@ -215,6 +215,12 @@ Vì sao: Google Suggest 23/12 có nhiều truy vấn theo ngày cụ thể ("ng�
 - 26/12: `/cung-ong-cong-ong-tao-2027` (23 Chạp = T7 30/01/2027, ngày HẮC ĐẠO → trang nói rõ, chọn giờ hoàng đạo; bảng 20→23 Chạp, mâm cúng, thả cá). Test trong `tests/tet-2027.test.ts`.
 - Suggest còn: "lịch nghỉ tết 2027 học sinh/tphcm/hà nội" (chờ Sở GD công bố), "ngày tốt tháng 1 2027", "giao thừa 2027 cúng màu gì".
 
+## 3n. 26/12: crawler Meta làm sập Worker free
+
+- 25/12 22h → 26/12 09h VN: **~3.100 lượt 503** (eyeball). Thủ phạm: IP Meta `2a03:2880::/32` (ASN 32934), UA giả Chrome Mac/Windows, hàng chục IP, quét cả trang ngày ngoài cửa sổ (2000, 2056…) → dựng theo yêu cầu → Worker free bị cắt CPU, kéo theo trang đã cache cũng 503.
+- WAF luật 3 "Chặn crawler Meta giả trình duyệt": `ip.src.asnum eq 32934` trừ UA `facebookexternalhit` / `facebookcatalog` / `meta-externalfetcher` (xem trước link khi chia sẻ vẫn chạy, đã thử → 200). Sau khi bật (~09:55 VN): 503 → 0, Meta nhận 403.
+- Còn mở: trang ngày ngoài cửa sổ vẫn dựng theo yêu cầu (người dùng tra ngày sinh cần) → nếu bot khác lặp lại, cân nhắc rate limit rule (free 1 luật) cho `/lich-am/*/thang-*/ngay-*`.
+
 ## 4. Việc còn dở
 
 ### User làm
