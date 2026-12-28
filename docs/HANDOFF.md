@@ -231,6 +231,12 @@ Vì sao: Google Suggest 23/12 có nhiều truy vấn theo ngày cụ thể ("ng�
 - Không dùng rate limit: ~220 IP quét chậm nên không bắt được. Còn hở: trang ngày 2026–2027 chưa dựng sẵn.
 - `e2e-prod` trên GitHub hỏng ở bước cài package các lần 23–27/12 (e2e không chạy): `bun.lock` v2 cần bun 1.4, workflow ghim 1.3 → đổi 1.4.x.
 - Test `links` + `lunar` chấp nhận 403 có header `cf-mitigated: challenge` ở các trang trên.
+- User đã mở trang năm 1990 và qua được bước xác minh (28/12).
+
+### Mốc GSC 7 ngày (20–26/12, user gửi ảnh 28/12)
+
+- **9 click / 732 hiển thị, CTR 1,2%, vị trí TB 24,9.** Click theo ngày: 3, 0, 2, 3, 1, 0, 0. Hiển thị theo ngày (ước từ biểu đồ): 96, 163, 139, 137, 103, 45, 49.
+- Hiển thị giảm từ 24/12, còn khoảng 1/3 vào 25–26/12. Chưa rõ nguyên nhân (nhu cầu sau Rằm 23/12, đợt treo/503 24–26/12, hoặc Google thử hạng site mới) → cần tab Cụm từ + Trang và số trang đã index.
 
 ## 4. Việc còn dở
 
