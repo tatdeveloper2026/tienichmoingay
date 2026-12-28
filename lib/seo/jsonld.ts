@@ -45,6 +45,9 @@ export function webPageJsonLd(options: {
   application?: boolean;
 }): JsonLdObject {
   const url = absoluteUrl(options.path);
+  // Breadcrumb chỉ khi trang có hiển thị breadcrumb (≥ 2 mục) — trang chủ không có.
+  // Tham chiếu @id cũng phải bỏ theo, không GSC báo "itemListElement bị thiếu" (28/12).
+  const hasBreadcrumb = options.breadcrumbs.length > 1;
   const graph: JsonLdObject[] = [
     {
       "@type": options.application ? "WebApplication" : "WebPage",
@@ -54,7 +57,7 @@ export function webPageJsonLd(options: {
       description: options.description,
       inLanguage: "vi-VN",
       isPartOf: { "@id": `${SITE_URL}/#website` },
-      breadcrumb: { "@id": `${url}#breadcrumb` },
+      ...(hasBreadcrumb ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),
       ...(options.application
         ? {
             applicationCategory: "UtilitiesApplication",
@@ -64,8 +67,7 @@ export function webPageJsonLd(options: {
           }
         : {}),
     },
-    // Breadcrumb chỉ khi trang có hiển thị breadcrumb (≥ 2 mục) — trang chủ không có
-    ...(options.breadcrumbs.length > 1
+    ...(hasBreadcrumb
       ? [
           {
             "@type": "BreadcrumbList",

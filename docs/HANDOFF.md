@@ -239,6 +239,8 @@ Vì sao: Google Suggest 23/12 có nhiều truy vấn theo ngày cụ thể ("ng�
 - Hiển thị giảm từ 24/12, còn khoảng 1/3 vào 25–26/12. Chưa rõ nguyên nhân (nhu cầu sau Rằm 23/12, đợt treo/503 24–26/12, hoặc Google thử hạng site mới) → cần tab Cụm từ + Trang và số trang đã index.
 - Cụm từ 7 ngày (nhấp/hiển thị): âm lịch hôm nay 1/10, am lich hom nay 1/6, lịch 1/5, hnay bao nhiêu âm 1/4, nay bao nhiêu âm lịch 1/3, âm lich hôm nay 1/3, lich tay 1/1, gio dep hom nay 1/1, **nay là ngày gì âm lịch 0/46**.
 - Đã làm: trang chủ thêm 2 FAQ tính theo ngày hôm nay (`homeFaqWhatDay`, `homeFaqGoodHours` trong `lib/seo/today-text.ts`, test `tests/home-faq.test.ts`); giữ nguyên title + bố cục. Xem lại cụm "nay là ngày gì âm lịch" ~06/01.
+- GSC báo `BreadcrumbList` thiếu `itemListElement` ở trang chủ: `webPageJsonLd` trỏ `@id` tới breadcrumb không tồn tại → chỉ khai báo khi có ≥ 2 mục (test `tests/jsonld.test.ts`). Chỉ ảnh hưởng kết quả nhiều định dạng, không phải lý do mất index.
+- **Mốc lập chỉ mục (dữ liệu tới 25/12): 6 trang được index** (từ ~18, giảm từ ~22/12); 129 chưa: 86 noindex, 22 đã thu thập chưa index, 21 đã phát hiện. Kiểm 306 URL sitemap: 200 hết, 0 noindex nhầm, canonical đúng. Đề xuất thu cửa sổ trang ngày 30/180 → 7/60 (chờ user duyệt).
 
 ## 4. Việc còn dở
 
