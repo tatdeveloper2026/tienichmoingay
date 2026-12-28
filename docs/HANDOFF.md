@@ -237,6 +237,8 @@ Vì sao: Google Suggest 23/12 có nhiều truy vấn theo ngày cụ thể ("ng�
 
 - **9 click / 732 hiển thị, CTR 1,2%, vị trí TB 24,9.** Click theo ngày: 3, 0, 2, 3, 1, 0, 0. Hiển thị theo ngày (ước từ biểu đồ): 96, 163, 139, 137, 103, 45, 49.
 - Hiển thị giảm từ 24/12, còn khoảng 1/3 vào 25–26/12. Chưa rõ nguyên nhân (nhu cầu sau Rằm 23/12, đợt treo/503 24–26/12, hoặc Google thử hạng site mới) → cần tab Cụm từ + Trang và số trang đã index.
+- Cụm từ 7 ngày (nhấp/hiển thị): âm lịch hôm nay 1/10, am lich hom nay 1/6, lịch 1/5, hnay bao nhiêu âm 1/4, nay bao nhiêu âm lịch 1/3, âm lich hôm nay 1/3, lich tay 1/1, gio dep hom nay 1/1, **nay là ngày gì âm lịch 0/46**.
+- Đã làm: trang chủ thêm 2 FAQ tính theo ngày hôm nay (`homeFaqWhatDay`, `homeFaqGoodHours` trong `lib/seo/today-text.ts`, test `tests/home-faq.test.ts`); giữ nguyên title + bố cục. Xem lại cụm "nay là ngày gì âm lịch" ~06/01.
 
 ## 4. Việc còn dở
 

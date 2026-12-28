@@ -32,7 +32,11 @@ export const metadata: Metadata = buildMetadata(ROUTES.home!);
 export default function HomePage() {
   const today = calendarService.today();
   const detail = calendarService.dayDetail(today);
-  const faqs = LICH_AM_FAQ.map((faq) =>
+  const todayFaqs = [
+    { question: "Nay là ngày gì âm lịch, mùng mấy?", kind: "homeFaqWhatDay" },
+    { question: "Hôm nay giờ nào đẹp?", kind: "homeFaqGoodHours" },
+  ] as const;
+  const baseFaqs = LICH_AM_FAQ.map((faq) =>
     faq.question.startsWith("Lịch âm hôm nay")
       ? {
           ...faq,
@@ -41,6 +45,14 @@ export default function HomePage() {
         }
       : faq,
   );
+  const faqs = [
+    ...todayFaqs.map(({ question, kind }) => ({
+      question,
+      answer: TODAY_TEXT[kind](today),
+      answerNode: <TodayText kind={kind} serverToday={today} />,
+    })),
+    ...baseFaqs,
+  ];
 
   return (
     <>

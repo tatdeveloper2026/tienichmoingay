@@ -41,7 +41,7 @@ export const ROUTES: Record<string, RouteSeo> = {
     description:
       "Xem lịch âm hôm nay, lịch vạn niên, can chi, tiết khí, giờ hoàng đạo và đổi ngày âm dương nhanh, chính xác theo múi giờ Việt Nam.",
     ogImage: "/og/home.jpg",
-    lastModified: "2026-12-18",
+    lastModified: "2026-12-28",
     inSitemap: true, priority: 1, changeFrequency: "daily",
   },
   lichAm: {

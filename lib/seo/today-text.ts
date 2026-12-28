@@ -30,6 +30,21 @@ export const TODAY_TEXT = {
     return `Hôm nay là ${formatLunarLong(d.lunar)}, năm ${d.yearCanChi.label}, ngày ${d.dayCanChi.label}, tiết khí ${d.solarTerm} (múi giờ Việt Nam UTC+7).`;
   },
 
+  // GSC 20–26/12: "nay là ngày gì âm lịch" 46 hiển thị / 0 click, "hnay bao nhiêu âm", "gio dep hom nay".
+  homeFaqWhatDay: (t: SolarDate) => {
+    const d = dayDetail(t);
+    const { day, month, leap } = d.lunar;
+    const name = day === 15 ? "Rằm (15)" : day <= 10 ? `mùng ${day}` : `ngày ${day}`;
+    const next = upcomingRamMung1(addDays(t, 1), 1)[0];
+    const nextText = next
+      ? ` Còn ${diffDays(t, next.solar)} ngày nữa là ${next.lunar.day === 15 ? "Rằm" : "mùng 1"} tháng ${next.lunar.month}${next.lunar.leap ? " nhuận" : ""} âm lịch (${next.weekdayLabel.toLowerCase()} ${formatSolar(next.solar)}).`
+      : "";
+    return `Hôm nay ${d.weekdayLabel.toLowerCase()} ${formatSolar(t)} là ${name} tháng ${month}${leap ? " nhuận" : ""} âm lịch, ngày ${d.dayCanChi.label}.${nextText}`;
+  },
+
+  homeFaqGoodHours: (t: SolarDate) =>
+    `Giờ đẹp (giờ hoàng đạo) hôm nay ${formatSolar(t)}: ${dayDetail(t).hoangDaoHours.map((h) => `${h.chi} (${h.range})`).join(", ")}. Thông tin mang tính tham khảo theo lịch vạn niên.`,
+
   lichAmSubtitle: (t: SolarDate) =>
     `Lịch âm dương tháng ${t.month}/${t.year}: xem ngày âm từng ô, mùng 1, Rằm, tháng đủ hay thiếu và tháng nhuận. Chuyển sang tháng bất kỳ từ 1900 đến 2100.`,
 
