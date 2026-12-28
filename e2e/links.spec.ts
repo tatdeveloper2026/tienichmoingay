@@ -39,7 +39,10 @@ test("mọi link nội bộ trên các trang sitemap trả 200, không trỏ loc
       for (let item = queue.shift(); item; item = queue.shift()) {
         const [path, from] = item;
         const res = await request.get(path, { maxRedirects: 0 });
-        if (res.status() !== 200) broken.push(`${path} (${res.status()}) — có trên ${from}`);
+        // WAF prod xác minh bot lạ ở trang tháng/ngày ngoài 2026–2027 (HANDOFF 3o) — không phải link gãy.
+        const challenged =
+          res.headers()["cf-mitigated"] === "challenge" && /^\/lich-am\/\d{4}\/thang-/.test(path);
+        if (res.status() !== 200 && !challenged) broken.push(`${path} (${res.status()}) — có trên ${from}`);
       }
     }),
   );

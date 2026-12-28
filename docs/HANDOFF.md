@@ -222,6 +222,16 @@ Vì sao: Google Suggest 23/12 có nhiều truy vấn theo ngày cụ thể ("ng�
 - e2e giờ import `test` từ `e2e/test.ts` (chặn beacon Cloudflare Web Analytics) → RUM chỉ còn khách thật. Trước 26/12, các ngày 20–24/12 có 400–1.000 lượt là e2e; khách thật ~3–6 lượt/ngày, Google 9 lượt/7 ngày.
 - Còn mở: trang ngày ngoài cửa sổ vẫn dựng theo yêu cầu (người dùng tra ngày sinh cần) → nếu bot khác lặp lại, cân nhắc rate limit rule (free 1 luật) cho `/lich-am/*/thang-*/ngay-*`.
 
+## 3o. 28/12: bot nhiều IP ngày 27/12 + WAF luật 4 + e2e GitHub hỏng
+
+- 27/12 ~05:40–08:15 VN: **6.206 lượt 503**, bot giả Chrome 152, ~220 IP nhiều nước (1 IP Mỹ chiếm 57%), ~96% vào trang ngày. Trang ngoài `/lich-am/…` không thấy 503.
+- User 28/12: bot Google/Facebook/nền tảng thì cho, bot độc + bot lạ thì chặn.
+- **WAF luật 4 "Xác minh bot lạ ở trang ngày/tháng xa"** (Managed Challenge): `/lich-am/<năm>/thang-…` ngoài 2026 và 2027, trừ bot Cloudflare đã xác minh (`cf.client.bot`) + UA facebookexternalhit, coccocbot, Zalo, TelegramBot, Twitterbot. Người thật có thể phải chờ xác minh vài giây. **Cuối 2027 phải thêm năm 2028 vào phần miễn.**
+- **WAF luật 3 (Meta) thu hẹp**: chỉ còn chặn ở `/lich-am/…`; các trang khác crawler Meta vào được.
+- Không dùng rate limit: ~220 IP quét chậm nên không bắt được. Còn hở: trang ngày 2026–2027 chưa dựng sẵn.
+- `e2e-prod` trên GitHub hỏng ở bước cài package các lần 23–27/12 (e2e không chạy): `bun.lock` v2 cần bun 1.4, workflow ghim 1.3 → đổi 1.4.x.
+- Test `links` + `lunar` chấp nhận 403 có header `cf-mitigated: challenge` ở các trang trên.
+
 ## 4. Việc còn dở
 
 ### User làm

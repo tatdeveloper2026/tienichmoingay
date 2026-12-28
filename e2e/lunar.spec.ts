@@ -278,6 +278,8 @@ test("Trang 1 ngày: 06/02/2027 = mùng 1 Tết Đinh Mùi; ngày sai → 404; n
 
   expect((await request.get("/lich-am/2027/thang-2/ngay-30")).status()).toBe(404);
   expect((await request.get("/lich-am/2027/thang-2/ngay-06")).status()).toBe(404);
-  const far = await (await request.get("/lich-am/2095/thang-1/ngay-1")).text();
-  expect(far).toMatch(/<meta name="robots" content="noindex, nofollow"/);
+  const far = await request.get("/lich-am/2095/thang-1/ngay-1");
+  // Prod: WAF bắt bot lạ xác minh ở trang năm xa (HANDOFF 3o) nên request máy nhận 403 challenge.
+  if (far.headers()["cf-mitigated"] === "challenge") expect(far.status()).toBe(403);
+  else expect(await far.text()).toMatch(/<meta name="robots" content="noindex, nofollow"/);
 });
