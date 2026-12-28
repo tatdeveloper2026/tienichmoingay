@@ -240,7 +240,9 @@ Vì sao: Google Suggest 23/12 có nhiều truy vấn theo ngày cụ thể ("ng�
 - Cụm từ 7 ngày (nhấp/hiển thị): âm lịch hôm nay 1/10, am lich hom nay 1/6, lịch 1/5, hnay bao nhiêu âm 1/4, nay bao nhiêu âm lịch 1/3, âm lich hôm nay 1/3, lich tay 1/1, gio dep hom nay 1/1, **nay là ngày gì âm lịch 0/46**.
 - Đã làm: trang chủ thêm 2 FAQ tính theo ngày hôm nay (`homeFaqWhatDay`, `homeFaqGoodHours` trong `lib/seo/today-text.ts`, test `tests/home-faq.test.ts`); giữ nguyên title + bố cục. Xem lại cụm "nay là ngày gì âm lịch" ~06/01.
 - GSC báo `BreadcrumbList` thiếu `itemListElement` ở trang chủ: `webPageJsonLd` trỏ `@id` tới breadcrumb không tồn tại → chỉ khai báo khi có ≥ 2 mục (test `tests/jsonld.test.ts`). Chỉ ảnh hưởng kết quả nhiều định dạng, không phải lý do mất index.
-- **Mốc lập chỉ mục (dữ liệu tới 25/12): 6 trang được index** (từ ~18, giảm từ ~22/12); 129 chưa: 86 noindex, 22 đã thu thập chưa index, 21 đã phát hiện. Kiểm 306 URL sitemap: 200 hết, 0 noindex nhầm, canonical đúng. Đề xuất thu cửa sổ trang ngày 30/180 → 7/60 (chờ user duyệt).
+- **Mốc lập chỉ mục (dữ liệu tới 25/12): 6 trang được index** (từ ~18, giảm từ ~22/12); 129 chưa: 86 noindex, 22 đã thu thập chưa index, 21 đã phát hiện. Kiểm 306 URL sitemap: 200 hết, 0 noindex nhầm, canonical đúng. Không có Thao tác thủ công (user kiểm 28/12).
+- **Thu cửa sổ trang ngày (user duyệt 28/12):** sitemap + link follow 7 ngày trước → 60 ngày sau (68 trang, trước là 211); thẻ robots index rộng thêm 21 ngày để không dính noindex cũ; vẫn dựng sẵn 232 trang để tránh 503. **Phải deploy lại trong vòng 21 ngày.** Số "noindex" trong GSC sẽ tăng, là chủ ý. Tạm ngừng thêm trang mới tới khi index tăng; so lại với mốc 6 trang ~06/01.
+- **Kiểm tra sau deploy:** cache biên (`cf-worker.ts`, chạy cả trên workers.dev — §3k ghi "không" là sai) giữ HTML theo URL 10 phút. Mở trang quá sớm sau deploy sẽ ghim bản cũ → chờ ~30 s, thêm tham số ngẫu nhiên `?x=<số mới>`; `bun run indexnow` nên chạy sau deploy > 10 phút (script đọc sitemap prod).
 
 ## 4. Việc còn dở
 

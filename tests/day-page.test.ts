@@ -3,7 +3,9 @@ import { TRUC } from "@/lib/calendar/canchi";
 import { dayDetail } from "@/lib/calendar/detail";
 import {
   DAY_INDEX_WINDOW,
+  DAY_ROBOTS_MARGIN,
   TRUC_ADVICE,
+  allowsIndexRobots,
   clashChiOfDay,
   dayAnswer,
   dayDescription,
@@ -16,6 +18,7 @@ import {
   isValidDay,
   lunarPhrase,
   parseDayParam,
+  prerenderDays,
 } from "@/lib/calendar/day-page";
 import { addDays } from "@/lib/calendar/lunar";
 
@@ -44,6 +47,20 @@ describe("trang lịch âm từng ngày", () => {
     const days = indexableDays(TODAY);
     expect(days).toHaveLength(DAY_INDEX_WINDOW.before + DAY_INDEX_WINDOW.after + 1);
     expect(new Set(days.map(dayPath)).size).toBe(days.length);
+  });
+
+  it("robots index rộng hơn sitemap; trang dựng sẵn phủ hết cả hai", () => {
+    const edge = DAY_INDEX_WINDOW.after + DAY_ROBOTS_MARGIN;
+    expect(allowsIndexRobots(addDays(TODAY, edge), TODAY)).toBe(true);
+    expect(allowsIndexRobots(addDays(TODAY, edge + 1), TODAY)).toBe(false);
+    expect(allowsIndexRobots(addDays(TODAY, -DAY_INDEX_WINDOW.before - 1), TODAY)).toBe(false);
+    // Deploy cách nhau ≤ 21 ngày: trang dựng ở lần trước, nay vừa vào sitemap, vẫn mang thẻ index.
+    const later = addDays(TODAY, DAY_ROBOTS_MARGIN);
+    const built = new Set(prerenderDays(TODAY).map(dayPath));
+    for (const day of indexableDays(later)) {
+      expect(allowsIndexRobots(day, TODAY)).toBe(true);
+      expect(built.has(dayPath(day))).toBe(true);
+    }
   });
 
   it("Tết 2027: 06/02/2027 là mùng 1 tháng Giêng năm Đinh Mùi, thứ Bảy", () => {

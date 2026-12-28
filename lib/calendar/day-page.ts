@@ -10,8 +10,20 @@ import type { DayDetail, GoodDayPurpose, SolarDate } from "./types";
  * là thứ mấy", "lịch âm ngày 23 12 2026" (Google Suggest 23/12).
  */
 
-/** Cửa sổ index: từ 30 ngày trước tới 180 ngày sau hôm nay (giờ VN). */
-export const DAY_INDEX_WINDOW = { before: 30, after: 180 } as const;
+/**
+ * Cửa sổ index (sitemap + link nội bộ follow): 7 ngày trước → 60 ngày sau hôm nay (giờ VN).
+ * 28/12: thu từ 30/180 vì GSC chỉ còn 6 trang được index, trang ngày chiếm 211/306 sitemap.
+ */
+export const DAY_INDEX_WINDOW = { before: 7, after: 60 } as const;
+
+/**
+ * Thẻ robots cho index sớm hơn sitemap 21 ngày: trang dựng sẵn/ISR có thể giữ thẻ cũ,
+ * nên ngày vừa vào sitemap không được còn dính noindex. Cần deploy lại trong vòng 21 ngày.
+ */
+export const DAY_ROBOTS_MARGIN = 21;
+
+/** Dựng sẵn lúc build — rộng hơn cửa sổ index để bot quét không làm Worker free quá tải (503). */
+export const DAY_PRERENDER_WINDOW = { before: 30, after: 201 } as const;
 
 export function dayPath(solar: SolarDate): string {
   return `/lich-am/${solar.year}/thang-${solar.month}/ngay-${solar.day}`;
@@ -34,11 +46,22 @@ export function isIndexableDay(solar: SolarDate, today: SolarDate): boolean {
   return diff >= -DAY_INDEX_WINDOW.before && diff <= DAY_INDEX_WINDOW.after;
 }
 
-/** Các ngày trong cửa sổ index (dùng cho sitemap). */
-export function indexableDays(today: SolarDate): SolarDate[] {
-  const total = DAY_INDEX_WINDOW.before + DAY_INDEX_WINDOW.after + 1;
-  return Array.from({ length: total }, (_, i) => addDays(today, i - DAY_INDEX_WINDOW.before));
+/** Trang ngày có được để thẻ robots index không (cửa sổ index + biên). */
+export function allowsIndexRobots(solar: SolarDate, today: SolarDate): boolean {
+  const diff = diffDays(today, solar);
+  return diff >= -DAY_INDEX_WINDOW.before && diff <= DAY_INDEX_WINDOW.after + DAY_ROBOTS_MARGIN;
 }
+
+function daysInWindow(today: SolarDate, window: { before: number; after: number }): SolarDate[] {
+  const total = window.before + window.after + 1;
+  return Array.from({ length: total }, (_, i) => addDays(today, i - window.before));
+}
+
+/** Các ngày trong cửa sổ index (dùng cho sitemap). */
+export const indexableDays = (today: SolarDate) => daysInWindow(today, DAY_INDEX_WINDOW);
+
+/** Các ngày dựng sẵn lúc build. */
+export const prerenderDays = (today: SolarDate) => daysInWindow(today, DAY_PRERENDER_WINDOW);
 
 /**
  * Việc nên làm / nên tránh theo thập nhị trực (lịch vạn niên dân gian).

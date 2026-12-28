@@ -14,14 +14,15 @@ import {
   dayFaqs,
   dayPath,
   dayTitle,
-  indexableDays,
+  allowsIndexRobots,
+  prerenderDays,
   isIndexableDay,
   isValidDay,
   parseDayParam,
 } from "@/lib/calendar/day-page";
 import { monthPath, parseMonthParam } from "@/lib/calendar/month-view";
 import type { SolarDate } from "@/lib/calendar/types";
-import { addDays, todayInVietnam } from "@/lib/calendar/lunar";
+import { todayInVietnam } from "@/lib/calendar/lunar";
 import { calendarService } from "@/lib/services/calendar-service";
 import { faqJsonLd, webPageJsonLd } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/site";
@@ -29,17 +30,13 @@ import { yearParamSchema } from "@/lib/validation/schemas";
 
 // Dữ liệu 1 ngày không đổi; chỉ cửa sổ index (theo hôm nay) dịch dần.
 // Làm mới 1 lần/tuần. Đổi lại: ngày vừa vào/ra cửa sổ có thể giữ robots cũ tới 7 ngày.
-// 25/12: dựng sẵn lúc build cả cửa sổ index (+21 ngày dư) — bot (GPTBot…) quét trang
+// 25/12: dựng sẵn lúc build DAY_PRERENDER_WINDOW, rộng hơn cửa sổ index — bot (GPTBot…) quét trang
 // chưa dựng → Worker free bị cắt CPU (503/1102), lượt bị cắt còn làm treo trang khác.
 export const dynamicParams = true;
 export const revalidate = 604800;
 
 export function generateStaticParams(): Array<{ year: string; month: string; day: string }> {
-  const today = todayInVietnam();
-  const days = indexableDays(today);
-  const last = days[days.length - 1] ?? today;
-  for (let i = 1; i <= 21; i++) days.push(addDays(last, i));
-  return days.map((d) => ({ year: String(d.year), month: `thang-${d.month}`, day: `ngay-${d.day}` }));
+  return prerenderDays(todayInVietnam()).map((d) => ({ year: String(d.year), month: `thang-${d.month}`, day: `ngay-${d.day}` }));
 }
 
 type Params = Promise<{ year: string; month: string; day: string }>;
@@ -66,7 +63,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     priority: 0.5,
     changeFrequency: "yearly",
   });
-  return isIndexableDay(solar, calendarService.today())
+  return allowsIndexRobots(solar, calendarService.today())
     ? metadata
     : { ...metadata, robots: { index: false, follow: false } };
 }
